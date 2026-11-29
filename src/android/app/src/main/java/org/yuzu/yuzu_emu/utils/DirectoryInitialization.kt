@@ -40,22 +40,22 @@ object DirectoryInitialization {
             initializeInternalStorage()
             try {
                 NativeConfig.initializeGlobalConfig()
-                val stormExternalDir = File(Environment.getExternalStorageDirectory(), "STORM SWITCH").canonicalPath
+                val stormExternalDir = File(Environment.getExternalStorageDirectory(), "Null Switch").canonicalPath
                 val defaultNand = "$stormExternalDir/nand"
                 val defaultSdmc = "$stormExternalDir/sdmc"
                 var pathsUpdated = false
                 val curNand = NativeConfig.getNandDir()
-                if (curNand.isBlank() || curNand.contains("dev.storm_switch/files")) {
+                if (curNand.isBlank() || curNand.contains("official.null.switch/files")) {
                     NativeConfig.setNandDir(defaultNand)
                     pathsUpdated = true
                 }
                 val curSdmc = NativeConfig.getSdmcDir()
-                if (curSdmc.isBlank() || curSdmc.contains("dev.storm_switch/files")) {
+                if (curSdmc.isBlank() || curSdmc.contains("official.null.switch/files")) {
                     NativeConfig.setSdmcDir(defaultSdmc)
                     pathsUpdated = true
                 }
                 val curSave = NativeConfig.getSaveDir()
-                if (curSave.contains("dev.storm_switch/files")) {
+                if (curSave.contains("official.null.switch/files")) {
                     NativeConfig.setSaveDir(defaultNand)
                     pathsUpdated = true
                 }
@@ -87,12 +87,12 @@ object DirectoryInitialization {
             if (!areDirectoriesReady && !isInitializing) {
                 start()
             }
-            return userPath ?: (File(Environment.getExternalStorageDirectory(), "STORM SWITCH").canonicalPath)
+            return userPath ?: (File(Environment.getExternalStorageDirectory(), "Null Switch").canonicalPath)
         }
 
     fun initializeSharedStorage() {
         try {
-            val rootExternal = File(Environment.getExternalStorageDirectory(), "STORM SWITCH")
+            val rootExternal = File(Environment.getExternalStorageDirectory(), "Null Switch")
             if (sharedStorageInitialized && areDirectoriesReady && rootExternal.exists() && userPath == rootExternal.canonicalPath) {
                 return
             }
@@ -131,17 +131,17 @@ object DirectoryInitialization {
                 val defaultSdmc = "${userPath}/sdmc"
                 var pathsUpdated = false
                 val curNand = NativeConfig.getNandDir()
-                if (curNand.isBlank() || curNand.contains("dev.storm_switch/files")) {
+                if (curNand.isBlank() || curNand.contains("official.null.switch/files")) {
                     NativeConfig.setNandDir(defaultNand)
                     pathsUpdated = true
                 }
                 val curSdmc = NativeConfig.getSdmcDir()
-                if (curSdmc.isBlank() || curSdmc.contains("dev.storm_switch/files")) {
+                if (curSdmc.isBlank() || curSdmc.contains("official.null.switch/files")) {
                     NativeConfig.setSdmcDir(defaultSdmc)
                     pathsUpdated = true
                 }
                 val curSave = NativeConfig.getSaveDir()
-                if (curSave.contains("dev.storm_switch/files")) {
+                if (curSave.contains("official.null.switch/files")) {
                     NativeConfig.setSaveDir(defaultNand)
                     pathsUpdated = true
                 }
@@ -183,7 +183,7 @@ object DirectoryInitialization {
                     }
                 }
             }
-            if (sourceDir.canonicalPath.contains("dev.storm_switch/files") || sourceDir.canonicalPath.contains("Android/data/dev.storm_switch")) {
+            if (sourceDir.canonicalPath.contains("official.null.switch/files") || sourceDir.canonicalPath.contains("Android/data/official.null.switch")) {
                 try {
                     sourceDir.deleteRecursively()
                 } catch (t: Throwable) {}
@@ -192,7 +192,7 @@ object DirectoryInitialization {
     }
 
     private fun initializeInternalStorage() {
-        val stormExternalDir = File(Environment.getExternalStorageDirectory(), "STORM SWITCH")
+        val stormExternalDir = File(Environment.getExternalStorageDirectory(), "Null Switch")
         try {
             if (!stormExternalDir.exists()) {
                 stormExternalDir.mkdirs()
@@ -217,7 +217,7 @@ object DirectoryInitialization {
                 File(stormExternalDir, subdir).mkdirs()
             }
         } catch (e: Exception) {
-            android.util.Log.e("STORM_SWITCH", "Failed to initialize /sdcard/STORM SWITCH/: ${e.message}")
+            android.util.Log.e("STORM_SWITCH", "Failed to initialize /sdcard/Null Switch/: ${e.message}")
         }
 
         userPath = stormExternalDir.canonicalPath

@@ -335,7 +335,7 @@ TranslatorHUDOverlay::TranslatorHUDOverlay(QWidget* parent)
     setAttribute(Qt::WA_TranslucentBackground);
     setAttribute(Qt::WA_ShowWithoutActivating);
     resize(820, 130);
-    setWindowTitle(QStringLiteral("STORM SWITCH HUD"));
+    setWindowTitle(QStringLiteral("Null Switch HUD"));
     setCursor(Qt::PointingHandCursor);
     setToolTip(tr("Клик: скрыть перевод и остановить озвучку | Перетаскивание: переместить HUD"));
 }
@@ -468,7 +468,7 @@ void TranslatorHUDOverlay::mouseReleaseEvent(QMouseEvent* event) {
 
 GameTranslator::GameTranslator(Core::System& system, QWidget* parent)
     : QDialog(parent), m_system(system) {
-    setWindowTitle(tr("STORM SWITCH - Авто-переводчик"));
+    setWindowTitle(tr("Null Switch - Авто-переводчик"));
     resize(1160, 700);
     setMinimumSize(680, 460);
 

@@ -128,17 +128,17 @@ NotificationThemePalette ResolveActiveThemePalette(const QColor& requested_accen
 
 QString DefaultLocalizedBadgeText() {
     return StormLang11(
-        QStringLiteral("STORM SWITCH • УВЕДОМЛЕНИЕ"),
-        QStringLiteral("STORM SWITCH • NOTIFICATION"),
-        QStringLiteral("STORM SWITCH • HINWEIS"),
-        QStringLiteral("STORM SWITCH • NOTIFICATION"),
-        QStringLiteral("STORM SWITCH • NOTIFICACIÓN"),
-        QStringLiteral("STORM SWITCH • NOTIFICA"),
-        QStringLiteral("STORM SWITCH • NOTIFICAÇÃO"),
-        QStringLiteral("STORM SWITCH • 系统通知"),
-        QStringLiteral("STORM SWITCH • 通知"),
-        QStringLiteral("STORM SWITCH • 알림"),
-        QStringLiteral("STORM SWITCH • إشعار"));
+        QStringLiteral("Null Switch • УВЕДОМЛЕНИЕ"),
+        QStringLiteral("Null Switch • NOTIFICATION"),
+        QStringLiteral("Null Switch • HINWEIS"),
+        QStringLiteral("Null Switch • NOTIFICATION"),
+        QStringLiteral("Null Switch • NOTIFICACIÓN"),
+        QStringLiteral("Null Switch • NOTIFICA"),
+        QStringLiteral("Null Switch • NOTIFICAÇÃO"),
+        QStringLiteral("Null Switch • 系统通知"),
+        QStringLiteral("Null Switch • 通知"),
+        QStringLiteral("Null Switch • 알림"),
+        QStringLiteral("Null Switch • إشعار"));
 }
 
 } // namespace

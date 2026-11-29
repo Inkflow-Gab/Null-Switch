@@ -108,7 +108,7 @@ void ConfigureGeneral::SetResetCallback(std::function<void()> callback) {
 
 void ConfigureGeneral::ResetDefaults() {
     QMessageBox::StandardButton answer = QMessageBox::question(
-        this, QStringLiteral("STORM SWITCH"),
+        this, QStringLiteral("Null Switch"),
         StormLang(
             QStringLiteral("Сбросить все настройки к значениям по умолчанию и удалить персональные конфигурации игр? Каталоги игр, профили и профили управления затронуты не будут. Продолжить?"),
             QStringLiteral("This will reset all settings and remove all per-game configurations. This will not delete game directories, profiles, or input profiles. Proceed?")),

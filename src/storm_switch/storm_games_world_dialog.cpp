@@ -531,7 +531,7 @@ public:
     StormWorldDlcListDialog(QWidget* parent, const StormWorldGame& game)
         : QDialog(parent) {
         const QString disp_title = game.final_title.isEmpty() ? game.title : game.final_title;
-        setWindowTitle(tr("STORM SWITCH - Дополнения: %1").arg(disp_title));
+        setWindowTitle(tr("Null Switch - Дополнения: %1").arg(disp_title));
         resize(740, 500);
         setMinimumSize(620, 380);
 
@@ -1821,7 +1821,7 @@ bool StormGamesWorldDialog::IsGameDownloaded(const StormWorldGame bitand game, c
 }
 
 void StormGamesWorldDialog::SetupUI() {
-    setWindowTitle(tr("STORM SWITCH - Каталог и менеджер игр STORM GAMES WORLD"));
+    setWindowTitle(tr("Null Switch - Каталог и менеджер игр STORM GAMES WORLD"));
 
     const auto pal = StormTheme::GetThemePalette();
 
@@ -3290,7 +3290,7 @@ void StormGamesWorldDialog::LoadCover(const StormWorldGame bitand game) {
         return;
     }
 
-    // 3. Build multi-source candidate URLs matching STORM SWITCH BOX CoverCacheService
+    // 3. Build multi-source candidate URLs matching Null Switch BOX CoverCacheService
     current_cover_candidates.clear();
     current_cover_candidate_index = 0;
 

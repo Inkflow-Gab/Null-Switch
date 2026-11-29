@@ -103,7 +103,7 @@ class SaveStateManagerDialogFragment : DialogFragment() {
         }
         binding.root.requestApplyInsets()
         val currentGame = game ?: arguments?.getParcelable(ARG_GAME)
-        val gameTitle = currentGame?.title ?: "STORM SWITCH"
+        val gameTitle = currentGame?.title ?: "Null Switch"
         binding.textGameTitle.text = "$gameTitle • SESS v2"
 
         // Remember last played game in QuickResumeStore

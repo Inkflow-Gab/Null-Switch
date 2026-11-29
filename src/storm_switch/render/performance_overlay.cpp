@@ -259,7 +259,7 @@ void PerformanceOverlay::SetupUI() {
 
     // Header bar
     auto* exp_header = new QHBoxLayout();
-    auto* exp_title = new QLabel(tr("STORM SWITCH - Tesla OSD"), m_expanded_widget);
+    auto* exp_title = new QLabel(tr("Null Switch - Tesla OSD"), m_expanded_widget);
     exp_title->setStyleSheet(QStringLiteral("font-size: 14px; font-weight: bold; color: #00D2FF;"));
     exp_header->addWidget(exp_title);
 

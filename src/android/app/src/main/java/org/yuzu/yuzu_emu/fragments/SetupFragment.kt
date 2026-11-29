@@ -589,7 +589,7 @@ class SetupFragment : Fragment() {
     private fun areKeysInstalled(): Boolean {
         val candidates = listOfNotNull(
             DirectoryInitialization.userDirectory?.let { File(it, "keys/prod.keys") },
-            File(android.os.Environment.getExternalStorageDirectory(), "STORM SWITCH/keys/prod.keys"),
+            File(android.os.Environment.getExternalStorageDirectory(), "Null Switch/keys/prod.keys"),
             context?.getExternalFilesDir(null)?.let { File(it, "keys/prod.keys") },
             context?.filesDir?.let { File(it, "keys/prod.keys") }
         )
@@ -609,7 +609,7 @@ class SetupFragment : Fragment() {
             context?.getExternalFilesDir(null)?.let { File(it, "nand/system/Contents/registered") },
             DirectoryInitialization.userDirectory?.let { File(it, "nand/system/Contents/registered") },
             if (nandDir.isNotBlank()) File(nandDir, "system/Contents/registered") else null,
-            File(android.os.Environment.getExternalStorageDirectory(), "STORM SWITCH/nand/system/Contents/registered")
+            File(android.os.Environment.getExternalStorageDirectory(), "Null Switch/nand/system/Contents/registered")
         ).distinctBy { it.canonicalPath }
         val filesExist = candidates.any { dir ->
             dir.exists() && dir.isDirectory && (dir.listFiles { f -> f.extension.equals("nca", ignoreCase = true) }?.isNotEmpty() == true)

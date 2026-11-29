@@ -51,7 +51,7 @@ void SetActiveNandProfileName(const std::string& name) {
 
 NandManagerDialog::NandManagerDialog(QWidget* parent, Core::System& system_)
     : QDialog(parent), system{system_} {
-    setWindowTitle(tr("STORM SWITCH - Менеджер профилей NAND"));
+    setWindowTitle(tr("Null Switch - Менеджер профилей NAND"));
     resize(1160, 700);
     setMinimumSize(680, 460);
 

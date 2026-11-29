@@ -255,7 +255,7 @@ int main(int argc, char* argv[]) {
             }
             wchar_t title[256];
             if (GetWindowTextW(hwnd, title, 256) > 0) {
-                if (wcsstr(title, L"STORM SWITCH") != nullptr) {
+                if (wcsstr(title, L"Null Switch") != nullptr) {
                     *reinterpret_cast<HWND*>(lParam) = hwnd;
                     return FALSE;
                 }
@@ -288,8 +288,8 @@ int main(int argc, char* argv[]) {
 #endif
 
     // Init settings params
-    QCoreApplication::setOrganizationName(QStringLiteral("STORM SWITCH"));
-    QCoreApplication::setApplicationName(QStringLiteral("STORM SWITCH"));
+    QCoreApplication::setOrganizationName(QStringLiteral("Null Switch"));
+    QCoreApplication::setApplicationName(QStringLiteral("Null Switch"));
 
     // Increases the maximum open file limit.
     // TODO: This should be common to all frontends.

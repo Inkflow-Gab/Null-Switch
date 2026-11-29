@@ -296,7 +296,7 @@ static std::vector<Release> ParseStormGamesWorldReleases(const std::string& body
                 rel.tag = rel.tag.substr(1);
             if (rel.tag.empty())
                 continue;
-            rel.title = rj.value("title", "STORM SWITCH " + rel.tag);
+            rel.title = rj.value("title", "Null Switch " + rel.tag);
             rel.id = std::hash<std::string>{}(rel.title);
             rel.published = ParseIsoTimestamp(rj.value("publishedAt", std::string{}));
             rel.prerelease = (rj.value("channel", std::string{"stable"}) != "stable");

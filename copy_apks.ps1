@@ -74,27 +74,27 @@ function Sign-ApkWithRotation([string]$apkPath) {
     }
 }
 
-Write-Host "Copying and signing APKs with canonical STORM_SWITCH_$version naming to $filesDir and $assemblingDir..."
+Write-Host "Copying and signing APKs with canonical NullSwitch_$version naming to $filesDir and $assemblingDir..."
 
 if (Test-Path $mainline) {
-    $dst1 = "$filesDir\STORM_SWITCH_$version.apk"
+    $dst1 = "$filesDir\NullSwitch_$version.apk"
     Copy-Item $mainline $dst1 -Force
     Sign-ApkWithRotation $dst1
-    Copy-Item $dst1 "$assemblingDir\STORM_SWITCH_$version.apk" -Force
+    Copy-Item $dst1 "$assemblingDir\NullSwitch_$version.apk" -Force
 }
 
 if (Test-Path $legacy) {
-    $dst2 = "$filesDir\STORM_SWITCH_${version}_LEGACY.apk"
+    $dst2 = "$filesDir\NullSwitch_${version}_LEGACY.apk"
     Copy-Item $legacy $dst2 -Force
     Sign-ApkWithRotation $dst2
-    Copy-Item $dst2 "$assemblingDir\STORM_SWITCH_${version}_LEGACY.apk" -Force
+    Copy-Item $dst2 "$assemblingDir\NullSwitch_${version}_LEGACY.apk" -Force
 }
 
 if (Test-Path $sdk27) {
-    $dst3 = "$filesDir\STORM_SWITCH_${version}_SDK27.apk"
+    $dst3 = "$filesDir\NullSwitch_${version}_SDK27.apk"
     Copy-Item $sdk27 $dst3 -Force
     Sign-ApkWithRotation $dst3
-    Copy-Item $dst3 "$assemblingDir\STORM_SWITCH_${version}_SDK27.apk" -Force
+    Copy-Item $dst3 "$assemblingDir\NullSwitch_${version}_SDK27.apk" -Force
 }
 
 Get-ChildItem -Path $filesDir -Filter "*.idsig" | Remove-Item -Force -ErrorAction SilentlyContinue

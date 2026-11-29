@@ -143,7 +143,7 @@ android {
 
     defaultConfig {
 
-        applicationId = "dev.storm_switch"
+        applicationId = "official.null.switch"
 
         minSdk = 24
 
@@ -467,7 +467,7 @@ android {
 
     // appNameBase is used for the primary identifier
 
-    // this should be "STORM SWITCH <flavorName>"
+    // this should be "Null Switch <flavorName>"
 
     flavorDimensions.add("version")
 
@@ -483,9 +483,9 @@ android {
 
 
 
-            manifestPlaceholders += mapOf("appNameBase" to "STORM SWITCH")
+            manifestPlaceholders += mapOf("appNameBase" to "Null Switch")
 
-            resValue("string", "app_name_suffixed", "STORM SWITCH")
+            resValue("string", "app_name_suffixed", "Null Switch")
 
 
 
@@ -505,9 +505,9 @@ android {
 
             minSdk = 35
 
-            manifestPlaceholders += mapOf("appNameBase" to "STORM SWITCH Optimized")
+            manifestPlaceholders += mapOf("appNameBase" to "Null Switch Optimized")
 
-            resValue("string", "app_name_suffixed", "STORM SWITCH Optimized")
+            resValue("string", "app_name_suffixed", "Null Switch Optimized")
 
             applicationId = "com.miHoYo.Yuanshen"
 
@@ -541,11 +541,11 @@ android {
 
             minSdk = 26
 
-            manifestPlaceholders += mapOf("appNameBase" to "STORM SWITCH Legacy")
+            manifestPlaceholders += mapOf("appNameBase" to "Null Switch Legacy")
 
-            resValue("string", "app_name_suffixed", "STORM SWITCH Legacy")
+            resValue("string", "app_name_suffixed", "Null Switch Legacy")
 
-            applicationId = "dev.storm_switch.legacy"
+            applicationId = "official.null.switch.legacy"
 
 
 
@@ -589,11 +589,11 @@ android {
 
             minSdk = 27
 
-            manifestPlaceholders += mapOf("appNameBase" to "STORM SWITCH SDK27")
+            manifestPlaceholders += mapOf("appNameBase" to "Null Switch SDK27")
 
-            resValue("string", "app_name_suffixed", "STORM SWITCH SDK27")
+            resValue("string", "app_name_suffixed", "Null Switch SDK27")
 
-            applicationId = "dev.storm_switch.sdk27"
+            applicationId = "official.null.switch.sdk27"
 
 
 
@@ -635,9 +635,9 @@ android {
 
             dimension = "version"
 
-            manifestPlaceholders += mapOf("appNameBase" to "STORM SWITCH ChromeOS")
+            manifestPlaceholders += mapOf("appNameBase" to "Null Switch ChromeOS")
 
-            resValue("string", "app_name_suffixed", "STORM SWITCH ChromeOS")
+            resValue("string", "app_name_suffixed", "Null Switch ChromeOS")
 
 
 
@@ -679,7 +679,7 @@ android {
 
     productFlavors.all {
 
-        val currentName = manifestPlaceholders["appNameBase"] as? String ?: "STORM SWITCH"
+        val currentName = manifestPlaceholders["appNameBase"] as? String ?: "Null Switch"
 
         val suffix = if (isNightly) " Nightly" else ""
 
@@ -689,7 +689,7 @@ android {
 
         resValue("string", "app_name_suffixed", "$currentName$suffix")
 
-        resValue("string", "app_name", "STORM SWITCH$suffix")
+        resValue("string", "app_name", "Null Switch$suffix")
 
     }
 

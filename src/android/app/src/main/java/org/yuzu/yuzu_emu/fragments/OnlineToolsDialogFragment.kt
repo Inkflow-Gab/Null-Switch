@@ -302,7 +302,7 @@ class OnlineToolsDialogFragment : DialogFragment() {
         val targetDirs = listOfNotNull(
             ctx.filesDir?.let { File(it, "keys") },
             DirectoryInitialization.userDirectory?.let { File(it, "keys") },
-            File(android.os.Environment.getExternalStorageDirectory(), "STORM SWITCH/keys"),
+            File(android.os.Environment.getExternalStorageDirectory(), "Null Switch/keys"),
             ctx.getExternalFilesDir(null)?.let { File(it, "keys") }
         ).distinctBy { it.canonicalPath }
 
@@ -753,7 +753,7 @@ class OnlineToolsDialogFragment : DialogFragment() {
                         appContext.filesDir?.let { File(it, "nand/system/Contents/registered") },
                         appContext.getExternalFilesDir(null)?.let { File(it, "nand/system/Contents/registered") },
                         DirectoryInitialization.userDirectory?.let { File(it, "nand/system/Contents/registered") },
-                        File(android.os.Environment.getExternalStorageDirectory(), "STORM SWITCH/nand/system/Contents/registered")
+                        File(android.os.Environment.getExternalStorageDirectory(), "Null Switch/nand/system/Contents/registered")
                     ).distinctBy { it.canonicalPath }
 
                     for (targetDir in targetFirmwareDirs) {
@@ -788,7 +788,7 @@ class OnlineToolsDialogFragment : DialogFragment() {
                     val targetDirs = listOfNotNull(
                         appContext.filesDir?.let { File(it, "keys") },
                         DirectoryInitialization.userDirectory?.let { File(it, "keys") },
-                        File(android.os.Environment.getExternalStorageDirectory(), "STORM SWITCH/keys"),
+                        File(android.os.Environment.getExternalStorageDirectory(), "Null Switch/keys"),
                         appContext.getExternalFilesDir(null)?.let { File(it, "keys") }
                     ).distinctBy { it.canonicalPath }
 
@@ -808,7 +808,7 @@ class OnlineToolsDialogFragment : DialogFragment() {
                             if (isProd || isTitle) {
                                 val rawBytes = zipFile.getInputStream(entry).use { it.readBytes() }
                                 val content = if (isProd) {
-                                    val header = "# STORM SWITCH KEYS: ${asset.version}\n".toByteArray(Charsets.UTF_8)
+                                    val header = "# Null Switch KEYS: ${asset.version}\n".toByteArray(Charsets.UTF_8)
                                     header + rawBytes
                                 } else {
                                     rawBytes

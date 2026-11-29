@@ -706,7 +706,7 @@
     <string name="clear_shader_cache_warning_description">重新編譯著色器快取的過程中可能會導致遊戲有些微卡頓</string>
     <string name="cleared_shaders_successfully">著色器快取已成功清除</string>
     <string name="driver_shader_wipe_dialog_title">已刪除著色器快取</string>
-    <string name="driver_shader_wipe_dialog_message">為了維持Vulkan管線驗證，STORM SWITCH已自動清除所有著色器快取。為了預防閃退和圖形錯誤，這是必須的動作。因為著色器需要重新編譯，您在遊戲過程中可能會遇到些微卡頓的情況</string>
+    <string name="driver_shader_wipe_dialog_message">為了維持Vulkan管線驗證，Null Switch已自動清除所有著色器快取。為了預防閃退和圖形錯誤，這是必須的動作。因為著色器需要重新編譯，您在遊戲過程中可能會遇到些微卡頓的情況</string>
     <string name="addons_game">附加元件：%1$s</string>
     <string name="save_data">儲存資料</string>
     <string name="save_data_description">管理此遊戲的儲存資料</string>
@@ -918,7 +918,7 @@
     <string name="change_app_theme">變更應用程式主題</string>
     <string name="theme_default">預設</string>
     <string name="theme_material_you">質感設計3</string>
-    <string name="app_settings">STORM SWITCH介面設定</string>
+    <string name="app_settings">Null Switch介面設定</string>
     <string name="theme_and_color">主題和顏色</string>
     <!-- Theme Modes -->
     <string name="change_theme_mode">變更主題模式</string>
@@ -1033,7 +1033,7 @@
     <string name="memory_12gb_not_enough_ram">12GB DRAM 模式需要至少 12GB 實體記憶體的裝置。</string>
     <string name="game_fix_apply_and_launch">套用修復並啟動</string>
     <string name="game_fix_dont_ask_again">對此遊戲不再提示</string>
-    <string name="game_fix_recommended_header">STORM SWITCH 推薦設定</string>
+    <string name="game_fix_recommended_header">Null Switch 推薦設定</string>
     <string name="game_fix_skip_and_launch">直接啟動（不修改）</string>
     <string name="game_fix_issues_header">⚠️ 已知問題與錯誤</string>
     <string name="memory_12gb">12GB (極高風險)</string>
@@ -1057,8 +1057,8 @@
     <string name="auto_correction_issues_content">• High GPU thermal load: high resolution rendering heats SoC above 40°C\n• Thermal throttling: SoC clock scaling triggers when device temperature exceeds 40°C, dropping FPS below 30\n• Memory bus saturation: uncompressed ASTC textures increase DRAM bandwidth and heat dissipation\n• Pipeline stalls: reactive flushing and strict synchronization stall render threads</string>
     <string name="auto_correction_recommendations_content">✓ Resolution: 0.75X (540p / 810p) (reduces SoC temperature by 4–6°C and boosts FPS)\n✓ ASTC Recompression: Uncompressed (maximum texture quality with zero missing textures)\n✓ GPU Timings: Boost (eliminates GPU command latency and keeps stable 30+ FPS)\n✓ Reactive Flushing: Disabled (reduces GPU load and micro-stutter)\n✓ Host MMU Emulation (Fastmem): Enabled (maximum CPU performance with reduced heat)\n✓ Eco Thermal Mode and Pacing: Enabled (prevents SoC thermal throttling spikes)\n✓ Anisotropic Filtering: Default (eliminates redundant texture sampling overhead)</string>
     <string name="storage_permission">All files access (Required)</string>
-    <string name="storage_permission_description">Grant access to manage all files to create and use the shared STORM SWITCH directory</string>
-    <string name="storage_permission_required_notice">All files access is required to continue setup and run STORM SWITCH</string>
+    <string name="storage_permission_description">Grant access to manage all files to create and use the shared Null Switch directory</string>
+    <string name="storage_permission_required_notice">All files access is required to continue setup and run Null Switch</string>
     <string name="frame_gen">Frame generation</string>
     <string name="frame_gen_per_game_description">Configure frame generation for this game</string>
     <string name="frame_gen_description">Insert interpolated frames between rendered ones using Lossless Scaling. Forces FIFO presentation while enabled.</string>
@@ -1126,7 +1126,7 @@
     <string name="online_install_keys_description">Download and install prod.keys and title.keys directly without saving archives to storage</string>
     <string name="resolution_change_warning">Changing resolution in-game may cause visual artifacts. Restarting the game is recommended.</string>
     <string name="about_fork_title">Eden Project Fork</string>
-    <string name="about_fork_description">STORM SWITCH is a performance-focused fork of the Eden emulator. It integrates dedicated ARM64 NCE optimizations, custom GPU driver management (Turnip/Mesa), full GameBanana mod support, TitleDB metadata integration, and 10 exclusive STORM themes.</string>
+    <string name="about_fork_description">Null Switch is a performance-focused fork of the Eden emulator. It integrates dedicated ARM64 NCE optimizations, custom GPU driver management (Turnip/Mesa), full GameBanana mod support, TitleDB metadata integration, and 10 exclusive STORM themes.</string>
     <string name="special_thanks_title">Special Thanks &amp; Acknowledgements</string>
     <string name="special_thanks_description">• Eden Project &amp; Team — original project &amp; core emulator foundation\n• Yuzu &amp; Citra Teams — groundbreaking emulation codebase\n• Ryujinx Team — invaluable reverse engineering &amp; Switch HLE research\n• Skyline / Strato Team — ARM64 NCE and Android performance techniques\n• Mesa, Freedreno &amp; Turnip Teams — open-source Vulkan driver development\n• Global open-source emulation contributors</string>
     <string name="astc_recompression">ASTC Texture Recompression</string>
@@ -1801,9 +1801,9 @@ Atmosphere DMNT VM Cheat Engine: Active (60Hz / I-Cache Sync)</string>
     <string name="log_viewer_toast_save_err_fmt">Failed to save log: %1$s</string>
     <string name="log_viewer_suffix_errors"> (Errors only)</string>
     <string name="log_viewer_suffix_warnings"> (Warnings only)</string>
-    <string name="log_viewer_share_title">Share STORM SWITCH Log</string>
+    <string name="log_viewer_share_title">Share Null Switch Log</string>
     <string name="log_viewer_toast_share_err_fmt">Share failed: %1$s</string>
-    <string name="log_viewer_share_header_fmt">📊 STORM SWITCH Runtime Log (Game: %1$s)
+    <string name="log_viewer_share_header_fmt">📊 Null Switch Runtime Log (Game: %1$s)
 
 </string>
     <string name="log_viewer_share_tg_title">🚀 Send log to Telegram / MAX</string>

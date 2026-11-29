@@ -17,7 +17,7 @@
    </size>
   </property>
   <property name="windowTitle">
-   <string>STORM SWITCH Configuration</string>
+   <string>Null Switch Configuration</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>

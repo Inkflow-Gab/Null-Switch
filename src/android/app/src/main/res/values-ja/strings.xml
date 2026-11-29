@@ -757,7 +757,7 @@
     <string name="memory_12gb_not_enough_ram">12GB DRAMモードには、12GB以上の物理RAMを搭載したデバイスが必要です。</string>
     <string name="game_fix_apply_and_launch">修正を適用して起動</string>
     <string name="game_fix_dont_ask_again">このゲームで再確認しない</string>
-    <string name="game_fix_recommended_header">STORM SWITCH 推奨設定</string>
+    <string name="game_fix_recommended_header">Null Switch 推奨設定</string>
     <string name="game_fix_skip_and_launch">変更せずに起動</string>
     <string name="game_fix_issues_header">⚠️ 既知の問題と不具合</string>
 
@@ -844,10 +844,10 @@
     <string name="error_lossless_translation_failed">シェーダーの変換に失敗しました。</string>
     <string name="error_lossless_cache_failed">シェーダーを保存できませんでした。</string>
     <string name="about_fork_title">Edenプロジェクトのフォーク</string>
-    <string name="about_fork_description">STORM SWITCHはEdenエミュレータの高性能フォークであり、ARM64 NCE最適化、カスタムドライバ管理、10種類の独自テーマを統合しています。</string>
+    <string name="about_fork_description">Null SwitchはEdenエミュレータの高性能フォークであり、ARM64 NCE最適化、カスタムドライバ管理、10種類の独自テーマを統合しています。</string>
     <string name="special_thanks_title">スペシャルサンクス</string>
     <string name="special_thanks_description">• Eden Projectとチーム — コアエミュレータの基盤\n• Yuzu &amp; Citraチーム — 画期的なコードベース\n• Ryujinxチーム — リバースエンジニアリングとSwitch HLE研究\n• Skyline / Stratoチーム — ARM64 NCE技術\n• Mesa、Freedreno、Turnipチーム — オープンソースVulkanドライバ\n• 世界中のオープンソースエミュレーション貢献者</string>
-    <string name="contributors_description">STORM SWITCHとEdenを支える開発者</string>
+    <string name="contributors_description">Null SwitchとEdenを支える開発者</string>
     <string name="turbo_speed_limit_description">ターボモード有効時の動作速度。</string>
     <string name="slow_speed_limit_description">スローモード有効時の動作速度。</string>
     <string name="program_args">自作ソフト引数</string>
@@ -1312,8 +1312,8 @@
     <string name="apply_driver_keep_custom">カスタム設定を変更しない</string>
     <string name="game_fix_manual_override_warning">⚠️ 手動設定を優先しました: %s。自動修正が一部上書きされました。</string>
     <string name="storage_permission">すべてのファイルへのアクセス (必須)</string>
-    <string name="storage_permission_description">STORM SWITCH 共有ディレクトリを作成・使用するためにすべてのファイルへのアクセスを許可してください</string>
-    <string name="storage_permission_required_notice">STORM SWITCH を使用するには、すべてのファイルへのアクセスが必要です</string>
+    <string name="storage_permission_description">Null Switch 共有ディレクトリを作成・使用するためにすべてのファイルへのアクセスを許可してください</string>
+    <string name="storage_permission_required_notice">Null Switch を使用するには、すべてのファイルへのアクセスが必要です</string>
     <string name="online_install_recommended">オンラインインストール (推奨)</string>
     <string name="select_keys_file">端末からキーファイルを選択</string>
     <string name="select_keys_folder">キーフォルダを選択</string>
@@ -1358,8 +1358,8 @@
     <string name="ratio_auto_window">画面比率に自動適応 (3D ネイティブ)</string>
 
     <string name="app_disclaimer">This software will run games for the Nintendo Switch game console. No game titles or keys are included.&lt;br /&gt;&lt;br /&gt;Before you begin, please locate your &lt;b&gt; prod.keys &lt;/b&gt; file on your device storage.&lt;br /&gt;&lt;br /&gt;&lt;a href=\"https://yuzu-mirror.github.io/help/quickstart\"&gt;Learn more&lt;/a&gt;</string>
-    <string name="app_notification_channel_description">STORM SWITCH Switch emulator notifications</string>
-    <string name="app_notification_running">STORM SWITCH is Running</string>
+    <string name="app_notification_channel_description">Null Switch Switch emulator notifications</string>
+    <string name="app_notification_running">Null Switch is Running</string>
     <string name="seconds">Seconds</string>
     <string name="increment">Increment</string>
     <string name="decrement">Decrement</string>
@@ -1449,7 +1449,7 @@
     <string name="online_install_keys">Online keys installation</string>
     <string name="online_install_keys_description">Download and install prod.keys and title.keys directly without saving archives to storage</string>
     <string name="share_gpu_log">Share GPU logs</string>
-    <string name="share_gpu_log_description">Share STORM SWITCH\'s GPU log file to debug graphics issues</string>
+    <string name="share_gpu_log_description">Share Null Switch\'s GPU log file to debug graphics issues</string>
     <string name="share_gpu_log_missing">No GPU log file found</string>
     <string name="install_game_content_help_link">https://yuzu-mirror.github.io/help/quickstart/#dumping-installed-updates</string>
     <string name="resolution_change_warning">Changing resolution in-game may cause visual artifacts. Restarting the game is recommended.</string>
@@ -1665,7 +1665,7 @@
     <string name="apply_driver_current_game">For the current game</string>
     <string name="storm_tier2_compiler">STORM Tier-2 JIT Compiler</string>
     <string name="storm_tier2_compiler_description">Zero-overhead instruction pre-optimizer and superblock JIT tuner (canonicalizes ARMv8.3 PAC/BTI hints and accelerates CNTVCT_EL0 counter reads)</string>
-    <string name="storm_notif_channel_name">STORM SWITCH ゲームダウンロード</string>
+    <string name="storm_notif_channel_name">Null Switch ゲームダウンロード</string>
     <string name="storm_notif_channel_desc">STORM GAMES WORLD カタログからのバックグラウンドダウンロード</string>
     <string name="storm_sync_subtitle">キーを使用してPCとスマートフォン間でセーブデータを同期</string>
     <string name="storm_sync_refresh">更新</string>
@@ -1901,9 +1901,9 @@ Atmosphere DMNT VM Cheat Engine: Active (60Hz / I-Cache Sync)</string>
     <string name="log_viewer_toast_save_err_fmt">Failed to save log: %1$s</string>
     <string name="log_viewer_suffix_errors"> (Errors only)</string>
     <string name="log_viewer_suffix_warnings"> (Warnings only)</string>
-    <string name="log_viewer_share_title">Share STORM SWITCH Log</string>
+    <string name="log_viewer_share_title">Share Null Switch Log</string>
     <string name="log_viewer_toast_share_err_fmt">Share failed: %1$s</string>
-    <string name="log_viewer_share_header_fmt">📊 STORM SWITCH Runtime Log (Game: %1$s)
+    <string name="log_viewer_share_header_fmt">📊 Null Switch Runtime Log (Game: %1$s)
 
 </string>
     <string name="log_viewer_share_tg_title">🚀 Send log to Telegram / MAX</string>

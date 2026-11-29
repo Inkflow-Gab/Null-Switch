@@ -2,12 +2,12 @@
 setlocal enabledelayedexpansion
 
 echo ===================================================
-echo STORM SWITCH - Low-Load Automated Build Script
+echo Null Switch - Low-Load Automated Build Script
 echo ===================================================
 
 powershell -NoProfile -Command "try { $ppid = (Get-CimInstance Win32_Process -Filter \"ProcessId=$PID\").ParentProcessId; (Get-Process -Id $ppid).PriorityClass = 'BelowNormal' } catch {}" 2>nul
 
-taskkill /F /IM STORM_SWITCH.exe /IM STORM_SWITCH-cli.exe /IM STORM_SWITCH-room.exe 2>nul
+taskkill /F /IM NullSwitch.exe /IM NullSwitch-cli.exe /IM NullSwitch-room.exe 2>nul
 
 set "CMAKE_BUILD_PARALLEL_LEVEL=4"
 call "C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Auxiliary\Build\vcvarsall.bat" amd64
@@ -60,7 +60,7 @@ if not exist "%BUILD_DIR%\build.ninja" (
     "%CMAKE%" -DGIT_TAG="17.5.0" -DGIT_RELEASE="17.5.0" -DBUILD_VERSION="17.5.0" -DSRC_DIR="%SRC_DIR%" -P "%SRC_DIR%\CMakeModules\GenerateSCMRev.cmake" 2>nul
 )
 
-echo [2/3] Compiling STORM SWITCH with Low-Load Ninja (-j 4, BelowNormal)...
+echo [2/3] Compiling Null Switch with Low-Load Ninja (-j 4, BelowNormal)...
 "%NINJA%" -j 4
 if errorlevel 1 (
     echo [ERROR] Compilation failed.
@@ -95,11 +95,11 @@ if not exist "%OUTPUT_DIR%\user" (
 )
 
 if exist "M:\CONSOLES\Nintendo Switch\STORM SWITCH" (
-    echo Syncing executables to M:\CONSOLES\Nintendo Switch\STORM SWITCH...
-    copy /Y "%OUTPUT_DIR%\STORM_SWITCH*.exe" "M:\CONSOLES\Nintendo Switch\STORM SWITCH\" >nul 2>nul
-    copy /Y "%OUTPUT_DIR%\STORM_SWITCH*.pdb" "M:\CONSOLES\Nintendo Switch\STORM SWITCH\" >nul 2>nul
+    echo Syncing executables to M:\CONSOLES\Nintendo Switch\Null Switch...
+    copy /Y "%OUTPUT_DIR%\NullSwitch*.exe" "M:\CONSOLES\Nintendo Switch\STORM SWITCH\" >nul 2>nul
+    copy /Y "%OUTPUT_DIR%\NullSwitch*.pdb" "M:\CONSOLES\Nintendo Switch\STORM SWITCH\" >nul 2>nul
 )
 
 echo ===================================================
-echo STORM SWITCH build and assembly completed successfully!
+echo Null Switch build and assembly completed successfully!
 echo ===================================================

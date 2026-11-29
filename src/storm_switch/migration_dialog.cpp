@@ -12,7 +12,7 @@
 #include "storm_switch/configuration/storm_ui_structure_helper.h"
 
 MigrationDialog::MigrationDialog(QWidget* parent) : QDialog(parent) {
-    setWindowTitle(tr("Миграция данных STORM SWITCH"));
+    setWindowTitle(tr("Миграция данных Null Switch"));
     setMinimumWidth(540);
     setModal(true);
 

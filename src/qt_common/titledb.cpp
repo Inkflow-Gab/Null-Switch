@@ -96,7 +96,7 @@ static std::string ExtractDlcTitleFromDesc(std::string_view desc) {
 void TitleDatabase::LoadDataSync() {
     std::vector<std::filesystem::path> candidate_paths;
 
-    // 1. Check userprofile ~/.switch/titledb.json (from STORM SWITCH BOX)
+    // 1. Check userprofile ~/.switch/titledb.json (from Null Switch BOX)
 #ifdef _WIN32
     const char* userprofile = std::getenv("USERPROFILE");
     if (userprofile) {
@@ -122,13 +122,13 @@ void TitleDatabase::LoadDataSync() {
     candidate_paths.push_back(Common::FS::GetEdenPath(Common::FS::EdenPath::KeysDir) / "nutdb.json");
     candidate_paths.push_back(Common::FS::GetEdenPath(Common::FS::EdenPath::CacheDir) / "titledb.json");
     candidate_paths.push_back(Common::FS::GetEdenPath(Common::FS::EdenPath::CacheDir) / "titles.json");
-    candidate_paths.push_back("F:/STORM SWITCH BOX/tools/nscb/zconfig/DB/nutdb_America.json");
-    candidate_paths.push_back("F:/STORM SWITCH BOX/tools/nscb/zconfig/DB/nutdb.json");
-    candidate_paths.push_back("F:/STORM SWITCH BOX/Assembling/tools/nscb/zconfig/DB/nutdb_America.json");
-    candidate_paths.push_back("F:/STORM SWITCH BOX/Assembling/tools/nscb/zconfig/DB/nutdb.json");
-    candidate_paths.push_back("E:/STORM SWITCH BOX/tools/nscb/zconfig/DB/nutdb_America.json");
-    candidate_paths.push_back("E:/STORM SWITCH BOX/tools/nscb/zconfig/DB/nutdb.json");
-    candidate_paths.push_back("E:/STORM SWITCH BOX/tools/nscb/zconfig/DB/titledb.json");
+    candidate_paths.push_back("F:/Null Switch BOX/tools/nscb/zconfig/DB/nutdb_America.json");
+    candidate_paths.push_back("F:/Null Switch BOX/tools/nscb/zconfig/DB/nutdb.json");
+    candidate_paths.push_back("F:/Null Switch BOX/Assembling/tools/nscb/zconfig/DB/nutdb_America.json");
+    candidate_paths.push_back("F:/Null Switch BOX/Assembling/tools/nscb/zconfig/DB/nutdb.json");
+    candidate_paths.push_back("E:/Null Switch BOX/tools/nscb/zconfig/DB/nutdb_America.json");
+    candidate_paths.push_back("E:/Null Switch BOX/tools/nscb/zconfig/DB/nutdb.json");
+    candidate_paths.push_back("E:/Null Switch BOX/tools/nscb/zconfig/DB/titledb.json");
 
     std::filesystem::path found_path;
     for (const auto& p : candidate_paths) {

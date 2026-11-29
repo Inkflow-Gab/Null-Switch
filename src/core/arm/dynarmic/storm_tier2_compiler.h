@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 STORM SWITCH Project
+// SPDX-FileCopyrightText: Copyright 2026 Null Switch Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
@@ -16,7 +16,7 @@ namespace Core {
 
 /**
  * StormTier2Compiler:
- * Tier-2 AArch64/AArch32 Instruction Stream Pre-Optimizer & Superblock JIT Tuner for STORM SWITCH.
+ * Tier-2 AArch64/AArch32 Instruction Stream Pre-Optimizer & Superblock JIT Tuner for Null Switch.
  *
  * Works alongside Dynarmic JIT and NCE to:
  * 1. Pre-optimize 4 KiB guest code pages before Dynarmic IR lifting:

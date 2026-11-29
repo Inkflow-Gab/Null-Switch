@@ -48,21 +48,21 @@ AboutDialog::AboutDialog(QWidget* parent)
     const bool is_ru = (lang.rfind("ru", 0) == 0 || lang.rfind("be", 0) == 0 || lang.rfind("uk", 0) == 0);
 
     setWindowTitle(StormLangStorm11(
-        QStringLiteral("О программе — STORM SWITCH"),
-        QStringLiteral("About — STORM SWITCH"),
-        QStringLiteral("Über — STORM SWITCH"),
-        QStringLiteral("À propos — STORM SWITCH"),
-        QStringLiteral("关于 — STORM SWITCH"),
-        QStringLiteral("정보 — STORM SWITCH"),
-        QStringLiteral("バージョン情報 — STORM SWITCH"),
-        QStringLiteral("Acerca de — STORM SWITCH"),
-        QStringLiteral("Informazioni — STORM SWITCH"),
-        QStringLiteral("Sobre — STORM SWITCH"),
-        QStringLiteral("के बारे में — STORM SWITCH")
+        QStringLiteral("О программе — Null Switch"),
+        QStringLiteral("About — Null Switch"),
+        QStringLiteral("Über — Null Switch"),
+        QStringLiteral("À propos — Null Switch"),
+        QStringLiteral("关于 — Null Switch"),
+        QStringLiteral("정보 — Null Switch"),
+        QStringLiteral("バージョン情報 — Null Switch"),
+        QStringLiteral("Acerca de — Null Switch"),
+        QStringLiteral("Informazioni — Null Switch"),
+        QStringLiteral("Sobre — Null Switch"),
+        QStringLiteral("के बारे में — Null Switch")
     ));
 
     ui->labelYuzu->setText(QStringLiteral(
-        "<html><head/><body><p><span style='font-size:24pt; font-weight:800; color:%1;'>STORM SWITCH</span></p></body></html>")
+        "<html><head/><body><p><span style='font-size:24pt; font-weight:800; color:%1;'>Null Switch</span></p></body></html>")
         .arg(pal.accent));
 
     ui->labelBuildInfo->setText(
@@ -70,29 +70,29 @@ AboutDialog::AboutDialog(QWidget* parent)
                                        QString::fromUtf8(Common::g_build_date).left(10)));
 
     const QString about_body = StormLangStorm11(
-        QStringLiteral("STORM SWITCH — высокопроизводительный мультиплатформенный эмулятор Nintendo Switch и Nintendo Switch 2 на базе Eden, созданный для максимальной производительности, стабильности конвейера Vulkan, потокового запуска сжатых архивов (NSZ/NCZ/XCZ и .nup), облачной синхронизации сохранений STORM SAVE SYNC и глубокой кастомизации.<br/><br/>"
-                       "STORM SWITCH распространяется под открытой лицензией GPLv3.0+ и включает расширенную базу автопрофилей GameFix Database, поддержку модов GameBanana, менеджер читов и Amiibo.<br/><br/>"
+        QStringLiteral("Null Switch — высокопроизводительный мультиплатформенный эмулятор Nintendo Switch и Nintendo Switch 2 на базе Eden, созданный для максимальной производительности, стабильности конвейера Vulkan, потокового запуска сжатых архивов (NSZ/NCZ/XCZ и .nup), облачной синхронизации сохранений STORM SAVE SYNC и глубокой кастомизации.<br/><br/>"
+                       "Null Switch распространяется под открытой лицензией GPLv3.0+ и включает расширенную базу автопрофилей GameFix Database, поддержку модов GameBanana, менеджер читов и Amiibo.<br/><br/>"
                        "Данное программное обеспечение предназначено исключительно для запуска легально полученных копий игр."),
-        QStringLiteral("STORM SWITCH is an advanced high-performance multi-platform Nintendo Switch and Nintendo Switch 2 emulator built atop Eden for maximum speed, Vulkan pipeline stability, on-the-fly compressed container streaming (NSZ/NCZ/XCZ and .nup), STORM SAVE SYNC cloud synchronization, and deep customization.<br/><br/>"
-                       "STORM SWITCH is distributed under the open-source GPLv3.0+ license and integrates an expanded GameFix Database, GameBanana mods, Cheats Manager, and Amiibo Manager.<br/><br/>"
+        QStringLiteral("Null Switch is an advanced high-performance multi-platform Nintendo Switch and Nintendo Switch 2 emulator built atop Eden for maximum speed, Vulkan pipeline stability, on-the-fly compressed container streaming (NSZ/NCZ/XCZ and .nup), STORM SAVE SYNC cloud synchronization, and deep customization.<br/><br/>"
+                       "Null Switch is distributed under the open-source GPLv3.0+ license and integrates an expanded GameFix Database, GameBanana mods, Cheats Manager, and Amiibo Manager.<br/><br/>"
                        "This software is intended exclusively for running legally obtained copies of games."),
-        QStringLiteral("STORM SWITCH ist ein fortschrittlicher Hochleistungs-Emulator für Nintendo Switch und Nintendo Switch 2 auf Basis von Eden, entwickelt für maximale Performance, Vulkan-Stabilität und tiefe Anpassbarkeit.<br/><br/>"
-                       "STORM SWITCH wird unter der GPLv3.0+-Lizenz veröffentlicht und dient ausschließlich dem Ausführen legal erworbener Spielkopien."),
-        QStringLiteral("STORM SWITCH est un émulateur haute performance pour Nintendo Switch et Nintendo Switch 2 basé sur Eden, conçu pour des performances maximales, la stabilité Vulkan et une personnalisation poussée.<br/><br/>"
+        QStringLiteral("Null Switch ist ein fortschrittlicher Hochleistungs-Emulator für Nintendo Switch und Nintendo Switch 2 auf Basis von Eden, entwickelt für maximale Performance, Vulkan-Stabilität und tiefe Anpassbarkeit.<br/><br/>"
+                       "Null Switch wird unter der GPLv3.0+-Lizenz veröffentlicht und dient ausschließlich dem Ausführen legal erworbener Spielkopien."),
+        QStringLiteral("Null Switch est un émulateur haute performance pour Nintendo Switch et Nintendo Switch 2 basé sur Eden, conçu pour des performances maximales, la stabilité Vulkan et une personnalisation poussée.<br/><br/>"
                        "Distribué sous licence GPLv3.0+, ce logiciel est destiné exclusivement à l'exécution de copies de jeux légalement acquises."),
-        QStringLiteral("STORM SWITCH 是基于 Eden 打造的高性能 Nintendo Switch 与 Nintendo Switch 2 模拟器，专注于极致性能、Vulkan 稳定性、压缩格式直读与云存档同步。<br/><br/>"
+        QStringLiteral("Null Switch 是基于 Eden 打造的高性能 Nintendo Switch 与 Nintendo Switch 2 模拟器，专注于极致性能、Vulkan 稳定性、压缩格式直读与云存档同步。<br/><br/>"
                        "本软件基于 GPLv3.0+ 许可证发布，仅可用于运行合法获得的游戏副本。"),
-        QStringLiteral("STORM SWITCH는 최고의 성능과 Vulkan 안정성, 압축 포맷 스트리밍 및 클라우드 세이브 동기화를 위해 제작된 Eden 기반의 고성능 Nintendo Switch / Switch 2 에뮬레이터입니다.<br/><br/>"
+        QStringLiteral("Null Switch는 최고의 성능과 Vulkan 안정성, 압축 포맷 스트리밍 및 클라우드 세이브 동기화를 위해 제작된 Eden 기반의 고성능 Nintendo Switch / Switch 2 에뮬레이터입니다.<br/><br/>"
                        "GPLv3.0+ 라이선스로 배포되며 합법적으로 취득한 게임 사본 실행 전용입니다."),
-        QStringLiteral("STORM SWITCH は、最高性能・Vulkan 安定性・圧縮アーカイブ直接再生・クラウドセーブ同期を追求して設計された Eden ベースの Nintendo Switch / Switch 2 エミュレータです。<br/><br/>"
+        QStringLiteral("Null Switch は、最高性能・Vulkan 安定性・圧縮アーカイブ直接再生・クラウドセーブ同期を追求して設計された Eden ベースの Nintendo Switch / Switch 2 エミュレータです。<br/><br/>"
                        "GPLv3.0+ ライセンスの下で配布され、合法的に取得したゲームバックアップの実行のみを目的としています。"),
-        QStringLiteral("STORM SWITCH es un emulador de alto rendimiento para Nintendo Switch y Nintendo Switch 2 basado en Eden, diseñado para ofrecer máxima velocidad, estabilidad Vulkan y sincronización en la nube.<br/><br/>"
+        QStringLiteral("Null Switch es un emulador de alto rendimiento para Nintendo Switch y Nintendo Switch 2 basado en Eden, diseñado para ofrecer máxima velocidad, estabilidad Vulkan y sincronización en la nube.<br/><br/>"
                        "Distribuido bajo licencia GPLv3.0+, destinado exclusivamente a copias legales de juegos."),
-        QStringLiteral("STORM SWITCH è un emulatore ad alte prestazioni per Nintendo Switch e Nintendo Switch 2 basato su Eden, progettato per massima velocità, stabilità Vulkan e sincronizzazione cloud.<br/><br/>"
+        QStringLiteral("Null Switch è un emulatore ad alte prestazioni per Nintendo Switch e Nintendo Switch 2 basato su Eden, progettato per massima velocità, stabilità Vulkan e sincronizzazione cloud.<br/><br/>"
                        "Distribuito con licenza GPLv3.0+, destinato esclusivamente a copie di giochi legalmente ottenute."),
-        QStringLiteral("STORM SWITCH é um emulador de alto desempenho para Nintendo Switch e Nintendo Switch 2 baseado no Eden, desenvolvido para máxima velocidade, estabilidade Vulkan e sincronização na nuvem.<br/><br/>"
+        QStringLiteral("Null Switch é um emulador de alto desempenho para Nintendo Switch e Nintendo Switch 2 baseado no Eden, desenvolvido para máxima velocidade, estabilidade Vulkan e sincronização na nuvem.<br/><br/>"
                        "Distribuído sob licença GPLv3.0+, destinado exclusivamente a cópias legais de jogos."),
-        QStringLiteral("STORM SWITCH ईडन पर आधारित एक उच्च-प्रदर्शन Nintendo Switch और Nintendo Switch 2 एमुलेटर है, जो अधिकतम गति और Vulkan स्थिरता के लिए बनाया गया है।<br/><br/>"
+        QStringLiteral("Null Switch ईडन पर आधारित एक उच्च-प्रदर्शन Nintendo Switch और Nintendo Switch 2 एमुलेटर है, जो अधिकतम गति और Vulkan स्थिरता के लिए बनाया गया है।<br/><br/>"
                        "GPLv3.0+ लाइसेंस के अंतर्गत वितरित, केवल कानूनी रूप से प्राप्त गेम प्रतियों के लिए।")
     );
 
@@ -122,17 +122,17 @@ AboutDialog::AboutDialog(QWidget* parent)
         .arg(pal.accent, link_source, link_license));
 
     const QString liability_text = StormLangStorm11(
-        QStringLiteral("&quot;Nintendo Switch&quot; является зарегистрированным товарным знаком Nintendo. STORM SWITCH не связан с Nintendo."),
-        QStringLiteral("&quot;Nintendo Switch&quot; is a registered trademark of Nintendo. STORM SWITCH is not affiliated with Nintendo."),
-        QStringLiteral("&quot;Nintendo Switch&quot; ist eine eingetragene Marke von Nintendo. STORM SWITCH steht in keiner Verbindung zu Nintendo."),
-        QStringLiteral("&quot;Nintendo Switch&quot; est une marque déposée de Nintendo. STORM SWITCH n'est pas affilié à Nintendo."),
-        QStringLiteral("&quot;Nintendo Switch&quot; 是任天堂的注册商标。STORM SWITCH 与任天堂无任何关联。"),
-        QStringLiteral("&quot;Nintendo Switch&quot;는 Nintendo의 등록 상표입니다. STORM SWITCH는 Nintendo와 관련이 없습니다."),
-        QStringLiteral("&quot;Nintendo Switch&quot; は任天堂の登録商標です。STORM SWITCH は任天堂とは一切関係ありません。"),
-        QStringLiteral("&quot;Nintendo Switch&quot; es una marca registrada de Nintendo. STORM SWITCH no está afiliado a Nintendo."),
-        QStringLiteral("&quot;Nintendo Switch&quot; è un marchio registrato di Nintendo. STORM SWITCH non è affiliato a Nintendo."),
-        QStringLiteral("&quot;Nintendo Switch&quot; é uma marca registrada da Nintendo. STORM SWITCH não é afiliado à Nintendo."),
-        QStringLiteral("&quot;Nintendo Switch&quot; निन्टेंडो का पंजीकृत ट्रेडमार्क है। STORM SWITCH निन्टेंडो से संबद्ध नहीं है।")
+        QStringLiteral("&quot;Nintendo Switch&quot; является зарегистрированным товарным знаком Nintendo. Null Switch не связан с Nintendo."),
+        QStringLiteral("&quot;Nintendo Switch&quot; is a registered trademark of Nintendo. Null Switch is not affiliated with Nintendo."),
+        QStringLiteral("&quot;Nintendo Switch&quot; ist eine eingetragene Marke von Nintendo. Null Switch steht in keiner Verbindung zu Nintendo."),
+        QStringLiteral("&quot;Nintendo Switch&quot; est une marque déposée de Nintendo. Null Switch n'est pas affilié à Nintendo."),
+        QStringLiteral("&quot;Nintendo Switch&quot; 是任天堂的注册商标。Null Switch 与任天堂无任何关联。"),
+        QStringLiteral("&quot;Nintendo Switch&quot;는 Nintendo의 등록 상표입니다. Null Switch는 Nintendo와 관련이 없습니다."),
+        QStringLiteral("&quot;Nintendo Switch&quot; は任天堂の登録商標です。Null Switch は任天堂とは一切関係ありません。"),
+        QStringLiteral("&quot;Nintendo Switch&quot; es una marca registrada de Nintendo. Null Switch no está afiliado a Nintendo."),
+        QStringLiteral("&quot;Nintendo Switch&quot; è un marchio registrato di Nintendo. Null Switch non è affiliato a Nintendo."),
+        QStringLiteral("&quot;Nintendo Switch&quot; é uma marca registrada da Nintendo. Null Switch não é afiliado à Nintendo."),
+        QStringLiteral("&quot;Nintendo Switch&quot; निन्टेंडो का पंजीकृत ट्रेडमार्क है। Null Switch निन्टेंडो से संबद्ध नहीं है।")
     );
 
     ui->labelLiability->setText(QStringLiteral(
@@ -162,7 +162,7 @@ AboutDialog::AboutDialog(QWidget* parent)
 
     const QString credits_ru = QStringLiteral(
         "<div style='font-size:9.5pt; line-height:1.45; color:%1;'>"
-        "<p>Проект <b>STORM SWITCH</b> создан благодаря многолетнему труду, открытым исследованиям и инженерному мастерству разработчиков мирового сообщества эмуляции и свободного ПО. Выражаем глубокую признательность всем авторам, командам и участникам:</p>"
+        "<p>Проект <b>Null Switch</b> создан благодаря многолетнему труду, открытым исследованиям и инженерному мастерству разработчиков мирового сообщества эмуляции и свободного ПО. Выражаем глубокую признательность всем авторам, командам и участникам:</p>"
         "<h4 style='color:%2; margin-bottom:4px;'>1. Базовые эмуляторы и фундамент архитектуры</h4><ul>"
         "<li><b>Команда Eden Emulator (Camille LaVey, Crueter и все контрибьюторы Eden)</b> — за открытую кодовую базу, независимое развитие ядра, продвинутые оптимизации компилятора, графического стека и системных сервисов.</li>"
         "<li><b>Команда Yuzu и Citra (Bunnei, Lioncache, Subv, BreadFish64, Blinkhawk, Morph, Rodrigo, MerryMage, byte[], FearlessTobi, ogniK, german77, toastUnlimited и контрибьюторы)</b> — за создание фундаментальной открытой архитектуры эмуляции Nintendo Switch и Nintendo 3DS.</li>"
@@ -208,7 +208,7 @@ AboutDialog::AboutDialog(QWidget* parent)
 
     const QString credits_en = QStringLiteral(
         "<div style='font-size:9.5pt; line-height:1.45; color:%1;'>"
-        "<p><b>STORM SWITCH</b> is made possible by the dedication, open research, and engineering excellence of the global emulation and open-source software community. We extend our sincere gratitude to all teams, researchers, and contributors:</p>"
+        "<p><b>Null Switch</b> is made possible by the dedication, open research, and engineering excellence of the global emulation and open-source software community. We extend our sincere gratitude to all teams, researchers, and contributors:</p>"
         "<h4 style='color:%2; margin-bottom:4px;'>1. Core Emulators &amp; Architectural Foundation</h4><ul>"
         "<li><b>Eden Emulator Team (Camille LaVey, Crueter, and all Eden contributors)</b> — open-source foundation, independent core evolution, compiler optimizations, graphics stack, and HLE services.</li>"
         "<li><b>Yuzu &amp; Citra Teams (Bunnei, Lioncache, Subv, BreadFish64, Blinkhawk, Morph, Rodrigo, MerryMage, byte[], FearlessTobi, ogniK, german77, toastUnlimited, and contributors)</b> — pioneering open-source Nintendo Switch and 3DS emulation architecture.</li>"

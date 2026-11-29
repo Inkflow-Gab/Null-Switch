@@ -280,7 +280,7 @@ add_executable(yuzu
     online_tools_dialog.h online_tools_dialog.cpp
 )
 
-set_target_properties(yuzu PROPERTIES OUTPUT_NAME "STORM_SWITCH")
+set_target_properties(yuzu PROPERTIES OUTPUT_NAME "NullSwitch")
 add_executable(storm_switch ALIAS yuzu)
 
 if (YUZU_CRASH_DUMPS)

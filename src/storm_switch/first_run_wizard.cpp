@@ -33,12 +33,12 @@ FirstRunWizard::FirstRunWizard(QWidget* parent, Core::System& system_,
                                InputCommon::InputSubsystem& input_subsystem_)
     : QWizard(parent), system(system_), input_subsystem(input_subsystem_) {
     setWindowTitle(StormLang(
-        QStringLiteral("STORM SWITCH - Мастер первоначальной настройки"),
-        QStringLiteral("STORM SWITCH - Initial Setup Wizard"),
-        QStringLiteral("STORM SWITCH - Ersteinrichtungsassistent"),
-        QStringLiteral("STORM SWITCH - Assistant de configuration initiale"),
-        QStringLiteral("STORM SWITCH - 初始设置向导"),
-        QStringLiteral("STORM SWITCH - 初期セットアップウィザード")
+        QStringLiteral("Null Switch - Мастер первоначальной настройки"),
+        QStringLiteral("Null Switch - Initial Setup Wizard"),
+        QStringLiteral("Null Switch - Ersteinrichtungsassistent"),
+        QStringLiteral("Null Switch - Assistant de configuration initiale"),
+        QStringLiteral("Null Switch - 初始设置向导"),
+        QStringLiteral("Null Switch - 初期セットアップウィザード")
     ));
 
     setWizardStyle(QWizard::ModernStyle);
@@ -73,8 +73,8 @@ void FirstRunWizard::SetupPages() {
     // -------------------------------------------------------------------------
     m_page_lang = new QWizardPage(this);
     m_page_lang->setTitle(StormLang(
-        QStringLiteral("Добро пожаловать в STORM SWITCH!"),
-        QStringLiteral("Welcome to STORM SWITCH!")));
+        QStringLiteral("Добро пожаловать в Null Switch!"),
+        QStringLiteral("Welcome to Null Switch!")));
     m_page_lang->setSubTitle(StormLang(
         QStringLiteral("Выберите предпочитаемый язык интерфейса и визуальную тему оформления эмулятора:"),
         QStringLiteral("Select your preferred interface language and visual theme:")));

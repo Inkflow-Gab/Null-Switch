@@ -45,7 +45,7 @@ void InstallFirmware(const QString& location, bool recursive) {
     // Initialize a progress dialog.
     auto progress =
         QtCommon::Frontend::newProgressDialog(tr("Установка прошивки..."), tr("Отмена"), 0, 100);
-    progress->setTitle(QStringLiteral("STORM SWITCH"));
+    progress->setTitle(QStringLiteral("Null Switch"));
     progress->show();
 
     QGuiApplication::processEvents();

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 STORM SWITCH Project
+// SPDX-FileCopyrightText: Copyright 2026 Null Switch Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 package org.yuzu.yuzu_emu.fragments

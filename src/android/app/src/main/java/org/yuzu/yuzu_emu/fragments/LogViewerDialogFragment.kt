@@ -107,7 +107,7 @@ class LogViewerDialogFragment : DialogFragment() {
         binding.root.requestApplyInsets()
 
         val isRunning = NativeLibrary.isRunning()
-        val gameName = game?.title?.ifBlank { null } ?: game?.programIdHex ?: "STORM SWITCH"
+        val gameName = game?.title?.ifBlank { null } ?: game?.programIdHex ?: "Null Switch"
         val progId = game?.programIdHex ?: ""
         binding.textLogSubtitle.text = "$gameName ${if (progId.isNotEmpty()) "[$progId]" else ""} | ${if (isRunning) getString(R.string.log_viewer_status_ingame) else getString(R.string.log_viewer_status_offline)}"
 
@@ -264,7 +264,7 @@ class LogViewerDialogFragment : DialogFragment() {
         }
 
         val clipboard = requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        val clip = ClipData.newPlainText("STORM SWITCH Log", text)
+        val clip = ClipData.newPlainText("Null Switch Log", text)
         clipboard.setPrimaryClip(clip)
         Toast.makeText(requireContext(), getString(R.string.log_viewer_toast_copied_fmt, filteredLogLines.size), Toast.LENGTH_SHORT).show()
     }
@@ -337,7 +337,7 @@ class LogViewerDialogFragment : DialogFragment() {
                     val intent = Intent(Intent.ACTION_SEND).apply {
                         type = "text/plain"
                         putExtra(Intent.EXTRA_STREAM, uri)
-                        putExtra(Intent.EXTRA_SUBJECT, "STORM SWITCH Log - ${game?.title ?: "Switch"}$filterSuffix")
+                        putExtra(Intent.EXTRA_SUBJECT, "Null Switch Log - ${game?.title ?: "Switch"}$filterSuffix")
                         putExtra(Intent.EXTRA_TEXT, textToShare.take(4000))
                         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                     }
@@ -394,7 +394,7 @@ class LogViewerDialogFragment : DialogFragment() {
                     val intent = Intent(Intent.ACTION_SEND).apply {
                         type = "text/plain"
                         putExtra(Intent.EXTRA_STREAM, uri)
-                        putExtra(Intent.EXTRA_SUBJECT, "STORM SWITCH Log - ${game?.title ?: "Switch"}")
+                        putExtra(Intent.EXTRA_SUBJECT, "Null Switch Log - ${game?.title ?: "Switch"}")
                         putExtra(Intent.EXTRA_TEXT, getString(R.string.log_viewer_share_header_fmt, game?.title ?: "Switch") + textToShare.take(3000))
                         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                     }

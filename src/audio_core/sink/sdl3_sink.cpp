@@ -34,7 +34,7 @@ namespace {
         // caused them be identified as different applications by the OS."
         //
         // Keep in sync with cubeb_sink.cpp name.
-        SDL_SetHint("SDL_AUDIO_DEVICE_APP_NAME", "STORM SWITCH");
+        SDL_SetHint("SDL_AUDIO_DEVICE_APP_NAME", "Null Switch");
 #if defined(__ANDROID__)
         auto get_prop_lower = [](const char* key) {
             char buf[PROP_VALUE_MAX]{};

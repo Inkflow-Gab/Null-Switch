@@ -278,7 +278,7 @@ void LogSettings() {
             }
         }
     }
-    LOG_INFO(Config, "STORM SWITCH Configuration:");
+    LOG_INFO(Config, "Null Switch Configuration:");
     for (auto const& e : settings_list)
         LOG_INFO(Config, "{}", e);
 #define LOG_PATH(NAME) \

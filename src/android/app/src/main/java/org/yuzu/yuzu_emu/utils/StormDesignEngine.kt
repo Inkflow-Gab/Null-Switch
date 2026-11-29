@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 STORM SWITCH Project
+// SPDX-FileCopyrightText: Copyright 2026 Null Switch Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 package org.yuzu.yuzu_emu.utils
@@ -40,7 +40,7 @@ import java.util.WeakHashMap
 import kotlin.math.roundToInt
 
 /**
- * Clean 17.1.0 Design Engine for STORM SWITCH with zero border-stroke glow.
+ * Clean 17.1.0 Design Engine for Null Switch with zero border-stroke glow.
  */
 object StormDesignEngine {
 

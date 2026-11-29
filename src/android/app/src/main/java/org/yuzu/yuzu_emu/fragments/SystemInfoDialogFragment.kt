@@ -96,7 +96,7 @@ class SystemInfoDialogFragment : DialogFragment() {
 
     private fun populateSystemInfo() {
         val buildVer = try { NativeLibrary.getBuildVersion() } catch (_: Throwable) { "9.1.0" }
-        binding.textAppBuild.text = "STORM SWITCH $buildVer"
+        binding.textAppBuild.text = "Null Switch $buildVer"
 
         // 1. Device Info
         val deviceInfo = buildString {
@@ -167,7 +167,7 @@ class SystemInfoDialogFragment : DialogFragment() {
     private fun copyDiagnosticsToClipboard() {
         val buildVer = try { NativeLibrary.getBuildVersion() } catch (_: Throwable) { "9.1.0" }
         val fullInfo = buildString {
-            appendLine("=== STORM SWITCH v$buildVer System Diagnostics ===")
+            appendLine("=== Null Switch v$buildVer System Diagnostics ===")
             appendLine("Date: ${java.util.Date()}")
             appendLine("Device: ${Build.MANUFACTURER} ${Build.MODEL} (${Build.DEVICE})")
             appendLine("Android: ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}), Patch: ${Build.VERSION.SECURITY_PATCH}")
@@ -176,7 +176,7 @@ class SystemInfoDialogFragment : DialogFragment() {
             appendLine("RAM: ${binding.textRamInfo.text}")
         }
         val clipboard = requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
-        val clip = android.content.ClipData.newPlainText("STORM SWITCH System Info", fullInfo)
+        val clip = android.content.ClipData.newPlainText("Null Switch System Info", fullInfo)
         clipboard.setPrimaryClip(clip)
         android.widget.Toast.makeText(requireContext(), R.string.copied_to_clipboard, android.widget.Toast.LENGTH_SHORT).show()
     }

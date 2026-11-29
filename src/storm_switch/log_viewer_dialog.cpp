@@ -122,7 +122,7 @@ QString LogViewerDialog::FindActiveLogPath() const {
 
 void LogViewerDialog::SetupUI() {
     const auto pal = StormTheme::GetThemePalette();
-    setWindowTitle(tr("Журнал работы (Логи) - STORM SWITCH"));
+    setWindowTitle(tr("Журнал работы (Логи) - Null Switch"));
     resize(1040, 680);
     setMinimumSize(640, 440);
 

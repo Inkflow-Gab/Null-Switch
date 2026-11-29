@@ -222,17 +222,17 @@ static void RefreshDashboardTexts(LoadingDashboardWidgets& dash) {
                 "QLabel { background: rgba(16, 185, 129, 0.16); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 6px; padding: 3px 10px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.5px; }"));
         } else {
             dash.engine_badge->setText(StormLang(
-                QStringLiteral("⚡ ДВИЖОК STORM SWITCH"),
-                QStringLiteral("⚡ STORM SWITCH ENGINE"),
-                QStringLiteral("⚡ STORM SWITCH ENGINE"),
-                QStringLiteral("⚡ MOTEUR STORM SWITCH"),
-                QStringLiteral("⚡ STORM SWITCH 高速引擎"),
-                QStringLiteral("⚡ STORM SWITCH エンジン"),
-                QStringLiteral("⚡ محرك STORM SWITCH"),
-                QStringLiteral("⚡ MOTOR STORM SWITCH"),
-                QStringLiteral("⚡ MOTORE STORM SWITCH"),
-                QStringLiteral("⚡ MOTOR STORM SWITCH"),
-                QStringLiteral("⚡ STORM SWITCH 엔진")));
+                QStringLiteral("⚡ ДВИЖОК Null Switch"),
+                QStringLiteral("⚡ Null Switch ENGINE"),
+                QStringLiteral("⚡ Null Switch ENGINE"),
+                QStringLiteral("⚡ MOTEUR Null Switch"),
+                QStringLiteral("⚡ Null Switch 高速引擎"),
+                QStringLiteral("⚡ Null Switch エンジン"),
+                QStringLiteral("⚡ محرك Null Switch"),
+                QStringLiteral("⚡ MOTOR Null Switch"),
+                QStringLiteral("⚡ MOTORE Null Switch"),
+                QStringLiteral("⚡ MOTOR Null Switch"),
+                QStringLiteral("⚡ Null Switch 엔진")));
             dash.engine_badge->setStyleSheet(QStringLiteral(
                 "QLabel { background: rgba(0, 210, 255, 0.14); color: #38BDF8; border: 1px solid rgba(0, 210, 255, 0.40); border-radius: 6px; padding: 3px 10px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.5px; }"));
         }

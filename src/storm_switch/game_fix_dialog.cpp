@@ -235,10 +235,10 @@ GameFixDialog::GameFixDialog(QWidget* parent, u64 title_id_, const QString& game
     }
 
     setWindowTitle(StormLang(
-        QStringLiteral("STORM SWITCH - Авто-настройка и оптимизация"),
-        QStringLiteral("STORM SWITCH - Auto-Configuration & Optimization"),
-        QStringLiteral("STORM SWITCH - Auto-Konfiguration & Optimierung"),
-        QStringLiteral("STORM SWITCH - Auto-configuration et optimisation")));
+        QStringLiteral("Null Switch - Авто-настройка и оптимизация"),
+        QStringLiteral("Null Switch - Auto-Configuration & Optimization"),
+        QStringLiteral("Null Switch - Auto-Konfiguration & Optimierung"),
+        QStringLiteral("Null Switch - Auto-configuration et optimisation")));
 
     resize(860, 680);
     setMinimumSize(720, 540);
@@ -755,7 +755,7 @@ void GameFixDialog::SetupUI() {
         gbadge_row->addWidget(tid_btn);
 
         auto* prof_status = new QLabel(StormLang(
-            QStringLiteral("Профиль проверен STORM SWITCH"),
+            QStringLiteral("Профиль проверен Null Switch"),
             QStringLiteral("Verified STORM Profile")), target_row);
         prof_status->setStyleSheet(QStringLiteral(
             "background-color: %1; color: %2; border: none; border-radius: 6px; padding: 4px 10px; font-weight: bold; font-size: 11px;"
@@ -1210,8 +1210,8 @@ void GameFixDialog::SaveAsSettingsProfile() {
     root[QStringLiteral("id")] = id;
     root[QStringLiteral("name")] = name.trimmed();
     root[QStringLiteral("description")] = StormLang(
-        QStringLiteral("Профиль автоматической оптимизации STORM SWITCH"),
-        QStringLiteral("STORM SWITCH Auto-Configuration Profile"));
+        QStringLiteral("Профиль автоматической оптимизации Null Switch"),
+        QStringLiteral("Null Switch Auto-Configuration Profile"));
     root[QStringLiteral("version")] = QStringLiteral("17.1.0");
     root[QStringLiteral("timestamp")] = static_cast<double>(ts);
 

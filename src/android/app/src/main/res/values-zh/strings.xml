@@ -256,8 +256,8 @@
     <string name="permissions">授予权限</string>
     <string name="permissions_description">授予使用模拟器特定功能所需的权限</string>
     <string name="storage_permission">所有文件访问权限 (必需)</string>
-    <string name="storage_permission_description">授予所有文件访问权限以管理 STORM SWITCH 共享目录</string>
-    <string name="storage_permission_required_notice">使用 STORM SWITCH 需要所有文件访问权限</string>
+    <string name="storage_permission_description">授予所有文件访问权限以管理 Null Switch 共享目录</string>
+    <string name="storage_permission_required_notice">使用 Null Switch 需要所有文件访问权限</string>
     <string name="install_firmware_warning_description">许多游戏需要访问固件才能正常运行。</string>
     <string name="install_firmware_warning_help">https://yuzu-mirror.github.io/help/quickstart/#guide-introduction</string>
     <string name="notifications">通知</string>
@@ -806,7 +806,7 @@
     <string name="clear_shader_cache_warning_description">由于着色器缓存需要重新生成，您将遇到更多卡顿</string>
     <string name="cleared_shaders_successfully">着色器缓存清除成功</string>
     <string name="driver_shader_wipe_dialog_title">已清理着色器</string>
-    <string name="driver_shader_wipe_dialog_message">STORM SWITCH 已自动清空所有着色器缓存，以维持 Vulkan 管线验证流程。在切换 GPU 驱动程序时，此操作是必要的，可防止崩溃和画面异常。在着色器重构期间，您可能会感受到些许卡顿。</string>
+    <string name="driver_shader_wipe_dialog_message">Null Switch 已自动清空所有着色器缓存，以维持 Vulkan 管线验证流程。在切换 GPU 驱动程序时，此操作是必要的，可防止崩溃和画面异常。在着色器重构期间，您可能会感受到些许卡顿。</string>
     <string name="addons_game">附加项: %1$s</string>
     <string name="save_data">保存数据</string>
     <string name="save_data_description">管理此游戏的保存数据</string>
@@ -1238,7 +1238,7 @@
     <string name="memory_12gb_not_enough_ram">12GB DRAM 模式需要至少 12GB 物理内存的设备。</string>
     <string name="game_fix_apply_and_launch">应用修复并启动</string>
     <string name="game_fix_dont_ask_again">对此游戏不再提示</string>
-    <string name="game_fix_recommended_header">STORM SWITCH 推荐设置</string>
+    <string name="game_fix_recommended_header">Null Switch 推荐设置</string>
     <string name="game_fix_skip_and_launch">直接启动（不修改）</string>
     <string name="game_fix_issues_header">⚠️ 已知问题与错误</string>
 
@@ -1324,7 +1324,7 @@
     <string name="error_lossless_translation_failed">无法转换着色器。</string>
     <string name="error_lossless_cache_failed">无法将着色器写入存储。</string>
     <string name="about_fork_title">Eden 项目分支</string>
-    <string name="about_fork_description">STORM SWITCH 是专注于性能的 Eden 模拟器分支，集成了 ARM64 NCE 优化、自定义驱动管理以及 10 款专属主题。</string>
+    <string name="about_fork_description">Null Switch 是专注于性能的 Eden 模拟器分支，集成了 ARM64 NCE 优化、自定义驱动管理以及 10 款专属主题。</string>
     <string name="special_thanks_title">特别鸣谢与致谢</string>
     <string name="special_thanks_description">• Eden Project 与团队 — 核心模拟器基石\n• Yuzu 与 Citra 团队 — 开创性代码库\n• Ryujinx 团队 — 逆向工程与 Switch HLE 研究\n• Skyline / Strato 团队 — ARM64 NCE 技术\n• Mesa、Freedreno 与 Turnip 团队 — 开源 Vulkan 驱动\n• 全球开源模拟社区贡献者</string>
     <string name="astc_recompression">ASTC 纹理重压缩</string>
@@ -1601,7 +1601,7 @@
     <string name="apply_driver_current_game">For the current game</string>
     <string name="storm_tier2_compiler">STORM Tier-2 JIT Compiler</string>
     <string name="storm_tier2_compiler_description">Zero-overhead instruction pre-optimizer and superblock JIT tuner (canonicalizes ARMv8.3 PAC/BTI hints and accelerates CNTVCT_EL0 counter reads)</string>
-    <string name="storm_notif_channel_name">STORM SWITCH 游戏下载</string>
+    <string name="storm_notif_channel_name">Null Switch 游戏下载</string>
     <string name="storm_notif_channel_desc">从 STORM GAMES WORLD 目录后台下载游戏</string>
     <string name="storm_sync_subtitle">通过密钥在电脑与手机之间同步游戏存档</string>
     <string name="storm_sync_refresh">刷新</string>
@@ -1838,9 +1838,9 @@ Atmosphere DMNT VM Cheat Engine: Active (60Hz / I-Cache Sync)</string>
     <string name="log_viewer_toast_save_err_fmt">Failed to save log: %1$s</string>
     <string name="log_viewer_suffix_errors"> (Errors only)</string>
     <string name="log_viewer_suffix_warnings"> (Warnings only)</string>
-    <string name="log_viewer_share_title">Share STORM SWITCH Log</string>
+    <string name="log_viewer_share_title">Share Null Switch Log</string>
     <string name="log_viewer_toast_share_err_fmt">Share failed: %1$s</string>
-    <string name="log_viewer_share_header_fmt">📊 STORM SWITCH Runtime Log (Game: %1$s)
+    <string name="log_viewer_share_header_fmt">📊 Null Switch Runtime Log (Game: %1$s)
 
 </string>
     <string name="log_viewer_share_tg_title">🚀 Send log to Telegram / MAX</string>

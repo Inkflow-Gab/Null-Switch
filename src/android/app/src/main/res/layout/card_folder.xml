@@ -37,7 +37,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toTopOf="@+id/type_indicator"
-            tools:text="/storage/emulated/0/STORM SWITCH/Games" />
+            tools:text="/storage/emulated/0/Null Switch/Games" />
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/type_indicator"

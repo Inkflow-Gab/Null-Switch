@@ -872,7 +872,7 @@ struct Values {
                                     linkage, 0,    "rng_seed",       Category::System, Specialization::Hex,
                                     true,    true, &rng_seed_enabled};
     Setting<std::string> device_name{
-        linkage, "STORM SWITCH", "device_name", Category::System, Specialization::Default, true, true};
+        linkage, "Null Switch", "device_name", Category::System, Specialization::Default, true, true};
 
     Setting<s32> current_user{linkage, 0, "current_user", Category::System};
 
@@ -1041,7 +1041,7 @@ struct Values {
                                      Category::WebService};
     Setting<std::string> nx2_online_server{linkage, std::string(), "nx2_online_server", Category::WebService};
     Setting<std::string> nx2_online_hosts{linkage, "*.fromsoftware-game.net,*.srv.nintendo.net,*.npln.srv.nintendo.net", "nx2_online_hosts", Category::WebService};
-    Setting<std::string> eden_username{linkage, "STORM SWITCH", "eden_username",
+    Setting<std::string> eden_username{linkage, "Null Switch", "eden_username",
                                        Category::WebService};
     Setting<std::string> eden_token{linkage, "",
                                     "eden_token", Category::WebService};

@@ -3,7 +3,7 @@
 
 add_executable(yuzu_room_standalone yuzu_room_standalone.cpp)
 
-set_target_properties(yuzu_room_standalone PROPERTIES OUTPUT_NAME "STORM_SWITCH-room")
+set_target_properties(yuzu_room_standalone PROPERTIES OUTPUT_NAME "NullSwitch-room")
 
 target_link_libraries(yuzu_room_standalone PRIVATE yuzu-room)
 

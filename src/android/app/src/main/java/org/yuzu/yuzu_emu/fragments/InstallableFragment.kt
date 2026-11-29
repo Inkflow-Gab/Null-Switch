@@ -290,7 +290,7 @@ class InstallableFragment : Fragment() {
 
     private val getAmiiboKeyLauncher =
         registerForActivityResult(OpenDocumentWithInitialPath {
-            "${DirectoryInitialization.userDirectory ?: File(Environment.getExternalStorageDirectory(), "STORM SWITCH").path}/amiibo"
+            "${DirectoryInitialization.userDirectory ?: File(Environment.getExternalStorageDirectory(), "Null Switch").path}/amiibo"
         }) { result ->
             if (result != null) {
                 InstallableActions.processKey(
@@ -352,7 +352,7 @@ class InstallableFragment : Fragment() {
 
     private val importSaves =
         registerForActivityResult(OpenDocumentWithInitialPath {
-            "${DirectoryInitialization.userDirectory ?: File(Environment.getExternalStorageDirectory(), "STORM SWITCH").path}/nand/user/save"
+            "${DirectoryInitialization.userDirectory ?: File(Environment.getExternalStorageDirectory(), "Null Switch").path}/nand/user/save"
         }) { result ->
             if (result == null) {
                 return@registerForActivityResult
@@ -454,7 +454,7 @@ class InstallableFragment : Fragment() {
 
     private val exportSaves = registerForActivityResult(
         CreateDocumentWithInitialPath("application/zip") {
-            "${DirectoryInitialization.userDirectory ?: File(Environment.getExternalStorageDirectory(), "STORM SWITCH").path}/nand/user/save"
+            "${DirectoryInitialization.userDirectory ?: File(Environment.getExternalStorageDirectory(), "Null Switch").path}/nand/user/save"
         }
     ) { result ->
         if (result == null) {

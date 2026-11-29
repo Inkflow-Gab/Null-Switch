@@ -762,7 +762,7 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
         fwVersion = NativeLibrary.firmwareVersion()
 
         val buildVersion = NativeLibrary.getBuildVersion()
-        buildId = "STORM SWITCH $buildVersion"
+        buildId = "Null Switch $buildVersion"
         val driverTitle = driverViewModel.selectedDriverTitle.value
         driverInUse = if (driverTitle.isNotEmpty()) driverTitle else driverViewModel.selectedDriverVersion.value
 

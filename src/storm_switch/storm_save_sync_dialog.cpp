@@ -928,7 +928,7 @@ void StormSaveSyncDialog::SetupUI() {
     m_search_btn = new QPushButton(tr("Поиск в сети"), conn_frame);
     m_search_btn->setIcon(MakeDialogVectorIcon(DialogIcon::Search, QColor(pal.textPrimary), 16));
     m_search_btn->setMinimumHeight(28);
-    m_search_btn->setToolTip(tr("Поиск устройств STORM SWITCH в локальной сети Wi-Fi"));
+    m_search_btn->setToolTip(tr("Поиск устройств Null Switch в локальной сети Wi-Fi"));
     connect(m_search_btn, &QPushButton::clicked, this, &StormSaveSyncDialog::OnSearchDevicesClicked);
     conn_layout->addWidget(m_search_btn);
 
@@ -1008,12 +1008,12 @@ void StormSaveSyncDialog::SetupUI() {
                     payload[QStringLiteral("gameId")] = tid;
                     payload[QStringLiteral("gameTitle")] = ResolveGameTitle(tid);
                     payload[QStringLiteral("platform")] = QStringLiteral("Nintendo Switch");
-                    payload[QStringLiteral("versionTag")] = QStringLiteral("[STORM SWITCH]");
+                    payload[QStringLiteral("versionTag")] = QStringLiteral("[Null Switch]");
                     payload[QStringLiteral("slot")] = 1;
                     payload[QStringLiteral("kind")] = QStringLiteral("srm");
                     payload[QStringLiteral("dataBase64")] = QString::fromLatin1(b64);
-                    payload[QStringLiteral("deviceLabel")] = QStringLiteral("STORM SWITCH Desktop");
-                    payload[QStringLiteral("clientApp")] = QStringLiteral("STORM SWITCH");
+                    payload[QStringLiteral("deviceLabel")] = QStringLiteral("Null Switch Desktop");
+                    payload[QStringLiteral("clientApp")] = QStringLiteral("Null Switch");
 
                     QNetworkRequest req(sync_url);
                     req.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
@@ -1655,7 +1655,7 @@ void StormSaveSyncDialog::BroadcastDiscovery() {
 void StormSaveSyncDialog::OnSearchDevicesClicked() {
     m_search_btn->setEnabled(false);
     m_search_btn->setText(tr("Поиск в сети..."));
-    m_status_label->setText(tr("Поиск устройств STORM SWITCH в локальной сети..."));
+    m_status_label->setText(tr("Поиск устройств Null Switch в локальной сети..."));
     BroadcastDiscovery();
 
     QTimer::singleShot(3000, this, [this]() {
@@ -1783,7 +1783,7 @@ void StormSaveSyncDialog::OnConnectClicked() {
         QMessageBox::critical(this, tr("Ошибка подключения"),
                               tr("Не удалось соединиться с удалённым устройством (%1:%2).\n\n"
                                  "Рекомендации по устранению:\n"
-                                 "• Убедитесь, что приложение STORM SWITCH открыто на удалённом устройстве и в нём запущен диалог синхронизации STORM SAVE SYNC.\n"
+                                 "• Убедитесь, что приложение Null Switch открыто на удалённом устройстве и в нём запущен диалог синхронизации STORM SAVE SYNC.\n"
                                  "• Проверьте, что устройства подключены к одной сети Wi-Fi (или используется VPN / Tailscale / ZeroTier).\n"
                                  "• Проверьте, не блокирует ли брандмауэр Windows входящие подключения для порта %2.")
                                   .arg(m_connected_remote_ip)

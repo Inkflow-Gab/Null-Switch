@@ -34,7 +34,7 @@ object LosslessScalingHelper {
     private fun resolveSafeUserDir(): String {
         val raw = DirectoryInitialization.rawUserPath
         if (!raw.isNullOrBlank()) return raw
-        return File(Environment.getExternalStorageDirectory(), "STORM SWITCH").absolutePath
+        return File(Environment.getExternalStorageDirectory(), "Null Switch").absolutePath
     }
 
     fun invalidateCache() {

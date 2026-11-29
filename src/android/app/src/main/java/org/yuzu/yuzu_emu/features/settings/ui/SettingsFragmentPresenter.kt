@@ -2790,7 +2790,7 @@ class SettingsFragmentPresenter(
 
     private fun addCustomPathsSettings(sl: ArrayList<SettingsItem>) {
 
-        val stormSwitchDir = "/storage/emulated/0/STORM SWITCH"
+        val stormSwitchDir = "/storage/emulated/0/Null Switch"
 
         val defaultNand = "$stormSwitchDir/nand"
 
@@ -2818,7 +2818,7 @@ class SettingsFragmentPresenter(
 
                         val cur = NativeConfig.getSaveDir()
 
-                        if (cur.isBlank() || cur.contains("dev.storm_switch/files") || cur.endsWith("/nand/user/save") || cur.equals(NativeConfig.getDefaultSaveDir(), ignoreCase = true)) {
+                        if (cur.isBlank() || cur.contains("official.null.switch/files") || cur.endsWith("/nand/user/save") || cur.equals(NativeConfig.getDefaultSaveDir(), ignoreCase = true)) {
 
                             defaultNand
 
@@ -2832,7 +2832,7 @@ class SettingsFragmentPresenter(
 
                     pathSetter = { path ->
 
-                        val cleanPath = if (path.contains("dev.storm_switch/files")) defaultNand else path
+                        val cleanPath = if (path.contains("official.null.switch/files")) defaultNand else path
 
                         NativeConfig.setSaveDir(cleanPath)
 
@@ -2866,13 +2866,13 @@ class SettingsFragmentPresenter(
 
                         val cur = NativeConfig.getNandDir()
 
-                        if (cur.isBlank() || cur.contains("dev.storm_switch/files")) defaultNand else cur
+                        if (cur.isBlank() || cur.contains("official.null.switch/files")) defaultNand else cur
 
                     },
 
                     pathSetter = { path ->
 
-                        val cleanPath = if (path.contains("dev.storm_switch/files")) defaultNand else path
+                        val cleanPath = if (path.contains("official.null.switch/files")) defaultNand else path
 
                         NativeConfig.setNandDir(cleanPath)
 
@@ -2906,13 +2906,13 @@ class SettingsFragmentPresenter(
 
                         val cur = NativeConfig.getSdmcDir()
 
-                        if (cur.isBlank() || cur.contains("dev.storm_switch/files")) defaultSdmc else cur
+                        if (cur.isBlank() || cur.contains("official.null.switch/files")) defaultSdmc else cur
 
                     },
 
                     pathSetter = { path ->
 
-                        val cleanPath = if (path.contains("dev.storm_switch/files")) defaultSdmc else path
+                        val cleanPath = if (path.contains("official.null.switch/files")) defaultSdmc else path
 
                         NativeConfig.setSdmcDir(cleanPath)
 

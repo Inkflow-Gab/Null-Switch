@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>About STORM SWITCH</string>
+   <string>About Null Switch</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout_3">
    <item>
@@ -72,7 +72,7 @@
           </sizepolicy>
          </property>
          <property name="text">
-          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:26pt; font-weight:bold; color:#00f0ff;&quot;&gt;STORM SWITCH&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:26pt; font-weight:bold; color:#00f0ff;&quot;&gt;Null Switch&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
          </property>
         </widget>
        </item>
@@ -101,7 +101,7 @@
           </sizepolicy>
          </property>
          <property name="text">
-          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:10.5pt; color:#e0e6ed;&quot;&gt;STORM SWITCH is an advanced high-performance multi-platform Nintendo Switch and Nintendo Switch 2 emulator built atop Eden for maximum speed, Vulkan pipeline stability, on-the-fly compressed container streaming (NSZ/NCZ/XCZ and .nup), STORM SAVE SYNC cloud synchronization, and deep customization.&lt;br /&gt;&lt;br /&gt;STORM SWITCH is distributed under the open-source GPLv3.0+ license and integrates an expanded GameFix Database, GameBanana mods, Cheats Manager, and Amiibo Manager.&lt;br /&gt;&lt;br /&gt;This software is intended exclusively for running legally obtained copies of games.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:10.5pt; color:#e0e6ed;&quot;&gt;Null Switch is an advanced high-performance multi-platform Nintendo Switch and Nintendo Switch 2 emulator built atop Eden for maximum speed, Vulkan pipeline stability, on-the-fly compressed container streaming (NSZ/NCZ/XCZ and .nup), STORM SAVE SYNC cloud synchronization, and deep customization.&lt;br /&gt;&lt;br /&gt;Null Switch is distributed under the open-source GPLv3.0+ license and integrates an expanded GameFix Database, GameBanana mods, Cheats Manager, and Amiibo Manager.&lt;br /&gt;&lt;br /&gt;This software is intended exclusively for running legally obtained copies of games.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
          </property>
          <property name="alignment">
           <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
@@ -149,7 +149,7 @@
           </sizepolicy>
          </property>
          <property name="text">
-          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:7.5pt; color:#7b8fa3;&quot;&gt;&amp;quot;Nintendo Switch&amp;quot; is a registered trademark of Nintendo. STORM SWITCH is not affiliated with Nintendo.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:7.5pt; color:#7b8fa3;&quot;&gt;&amp;quot;Nintendo Switch&amp;quot; is a registered trademark of Nintendo. Null Switch is not affiliated with Nintendo.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
          </property>
         </widget>
        </item>

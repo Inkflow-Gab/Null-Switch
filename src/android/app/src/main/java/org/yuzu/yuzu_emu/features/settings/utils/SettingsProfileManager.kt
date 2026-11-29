@@ -872,7 +872,7 @@ object SettingsProfileManager {
 
                 putExtra(Intent.EXTRA_STREAM, uri)
 
-                putExtra(Intent.EXTRA_SUBJECT, "STORM SWITCH Profile: ${profile.name}")
+                putExtra(Intent.EXTRA_SUBJECT, "Null Switch Profile: ${profile.name}")
 
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
 

@@ -255,8 +255,8 @@
     <string name="permissions">Berechtigungen erteilen</string>
     <string name="permissions_description">Erteile optionale Berechtigungen zur Nutzung bestimmter Funktionen des Emulators.</string>
     <string name="storage_permission">Zugriff auf alle Dateien (Erforderlich)</string>
-    <string name="storage_permission_description">Gewähre Zugriff auf alle Dateien, um das gemeinsame STORM SWITCH-Verzeichnis zu verwalten</string>
-    <string name="storage_permission_required_notice">Der Zugriff auf alle Dateien ist erforderlich, um STORM SWITCH zu verwenden</string>
+    <string name="storage_permission_description">Gewähre Zugriff auf alle Dateien, um das gemeinsame Null Switch-Verzeichnis zu verwalten</string>
+    <string name="storage_permission_required_notice">Der Zugriff auf alle Dateien ist erforderlich, um Null Switch zu verwenden</string>
     <string name="install_firmware_warning_description">Viele Spiele benötigen Zugriff auf die Firmware, um richtig zu funktionieren.</string>
     <string name="install_firmware_warning_help">https://yuzu-mirror.github.io/help/quickstart/#guide-introduction</string>
     <string name="notifications">Benachrichtigungen</string>
@@ -737,7 +737,7 @@ Wird der Handheld-Modus verwendet, verringert es die Auflösung und erhöht die 
     <string name="clear_shader_cache_warning_description">Während der Shader-Cache regeneriert wird, kann es zu Rucklern kommen</string>
     <string name="cleared_shaders_successfully">Shader erfolgreich gelöscht</string>
     <string name="driver_shader_wipe_dialog_title">Shader gelöscht</string>
-    <string name="driver_shader_wipe_dialog_message">STORM SWITCH hat automatisch alle Shader-Caches geleert, um die Vulkan-Pipeline-Validierung aufrechtzuerhalten. Dies ist beim Wechsel des GPU-Treibers erforderlich, um Abstürze und Grafikfehler zu vermeiden. Während die Shader neu gebaut werden, kann es zu kurzen Rucklern kommen.</string>
+    <string name="driver_shader_wipe_dialog_message">Null Switch hat automatisch alle Shader-Caches geleert, um die Vulkan-Pipeline-Validierung aufrechtzuerhalten. Dies ist beim Wechsel des GPU-Treibers erforderlich, um Abstürze und Grafikfehler zu vermeiden. Während die Shader neu gebaut werden, kann es zu kurzen Rucklern kommen.</string>
     <string name="addons_game">Add-ons: %1$s</string>
     <string name="save_data">Speicherdaten</string>
     <string name="save_data_description">Importiert oder exportiert Speicherdaten für dieses Spiel</string>
@@ -1118,7 +1118,7 @@ Wirklich fortfahren?</string>
     <string name="memory_12gb_not_enough_ram">Der 12 GB DRAM-Modus erfordert ein Gerät mit mindestens 12 GB physischem RAM.</string>
     <string name="game_fix_apply_and_launch">Optimierungen anwenden &amp; starten</string>
     <string name="game_fix_dont_ask_again">Für dieses Spiel nicht mehr nachfragen</string>
-    <string name="game_fix_recommended_header">Empfohlene STORM SWITCH Optimierungen</string>
+    <string name="game_fix_recommended_header">Empfohlene Null Switch Optimierungen</string>
     <string name="game_fix_skip_and_launch">Ohne Änderungen starten</string>
     <string name="game_fix_issues_header">⚠️ Bekannte Probleme und Fehler</string>
 
@@ -1205,10 +1205,10 @@ Wirklich fortfahren?</string>
     <string name="error_lossless_translation_failed">Shader konnten nicht übersetzt werden.</string>
     <string name="error_lossless_cache_failed">Übersetzte Shader konnten nicht gespeichert werden.</string>
     <string name="about_fork_title">Eden-Projekt-Fork</string>
-    <string name="about_fork_description">STORM SWITCH ist ein leistungsorientierter Fork des Eden-Emulators mit ARM64-NCE-Optimierungen, Treiberverwaltung und 10 exklusiven Designs.</string>
+    <string name="about_fork_description">Null Switch ist ein leistungsorientierter Fork des Eden-Emulators mit ARM64-NCE-Optimierungen, Treiberverwaltung und 10 exklusiven Designs.</string>
     <string name="special_thanks_title">Besonderer Dank und Anerkennung</string>
     <string name="special_thanks_description">• Eden Project und Team — Basis-Emulator\n• Yuzu und Citra Teams — Emulations-Codebasis\n• Ryujinx Team — Reverse Engineering und Switch-HLE-Forschung\n• Skyline / Strato Team — ARM64 NCE\n• Mesa, Freedreno und Turnip Teams — Open-Source-Vulkan-Treiber\n• Alle Mitwirkenden der weltweiten Emulations-Community</string>
-    <string name="contributors_description">Personen, die STORM SWITCH und Eden ermöglichen</string>
+    <string name="contributors_description">Personen, die Null Switch und Eden ermöglichen</string>
     <string name="turbo_speed_limit_description">Geschwindigkeit bei aktiviertem Turbo-Modus.</string>
     <string name="slow_speed_limit_description">Geschwindigkeit bei aktiviertem Zeitlupen-Modus.</string>
     <string name="program_args">Homebrew-Argumente</string>
@@ -1592,7 +1592,7 @@ Wirklich fortfahren?</string>
     <string name="apply_driver_current_game">For the current game</string>
     <string name="storm_tier2_compiler">STORM Tier-2 JIT Compiler</string>
     <string name="storm_tier2_compiler_description">Zero-overhead instruction pre-optimizer and superblock JIT tuner (canonicalizes ARMv8.3 PAC/BTI hints and accelerates CNTVCT_EL0 counter reads)</string>
-    <string name="storm_notif_channel_name">STORM SWITCH Spiele-Downloads</string>
+    <string name="storm_notif_channel_name">Null Switch Spiele-Downloads</string>
     <string name="storm_notif_channel_desc">Hintergrund-Downloads aus dem STORM GAMES WORLD Katalog</string>
     <string name="storm_sync_subtitle">Speicherstände per Schlüssel zwischen PC und Smartphone synchronisieren</string>
     <string name="storm_sync_refresh">Aktualisieren</string>
@@ -1829,9 +1829,9 @@ Atmosphere DMNT VM Cheat Engine: Active (60Hz / I-Cache Sync)</string>
     <string name="log_viewer_toast_save_err_fmt">Failed to save log: %1$s</string>
     <string name="log_viewer_suffix_errors"> (Errors only)</string>
     <string name="log_viewer_suffix_warnings"> (Warnings only)</string>
-    <string name="log_viewer_share_title">Share STORM SWITCH Log</string>
+    <string name="log_viewer_share_title">Share Null Switch Log</string>
     <string name="log_viewer_toast_share_err_fmt">Share failed: %1$s</string>
-    <string name="log_viewer_share_header_fmt">📊 STORM SWITCH Runtime Log (Game: %1$s)
+    <string name="log_viewer_share_header_fmt">📊 Null Switch Runtime Log (Game: %1$s)
 
 </string>
     <string name="log_viewer_share_tg_title">🚀 Send log to Telegram / MAX</string>

@@ -174,8 +174,8 @@ void OnlineToolsDialog::SetupUI() {
     resize(640, 560);
     setMinimumSize(560, 480);
     setWindowTitle(m_type == OnlineToolType::Firmware
-                       ? tr("STORM SWITCH - Онлайн-установка прошивки")
-                       : tr("STORM SWITCH - Онлайн-установка ключей"));
+                       ? tr("Null Switch - Онлайн-установка прошивки")
+                       : tr("Null Switch - Онлайн-установка ключей"));
 
     setProperty("_stormDialogThemed", true);
     const StormTheme::Palette pal = StormTheme::GetThemePalette();

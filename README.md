@@ -1,15 +1,15 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?width=100%25&height=220&text=STORM%20SWITCH&fontSize=70&fontAlignY=35&fontColor=ffffff&animation=fadeIn&color=gradient&customColorList=0%2C102%2C255%2C0%2C204%2C255%2C128%2C0%2C255%2C255%2C0%2C128" alt="STORM SWITCH"/>
+<img src="https://capsule-render.vercel.app/api?width=100%25&height=220&text=Null%20Switch&fontSize=70&fontAlignY=35&fontColor=ffffff&animation=fadeIn&color=gradient&customColorList=0%2C102%2C255%2C0%2C204%2C255%2C128%2C0%2C255%2C255%2C0%2C128" alt="Null Switch"/>
 
 <br/>
 
-<img src="dist/app_icon.png" width="120" alt="STORM SWITCH Icon"/>
+<img src="dist/app_icon.png" width="120" alt="Null Switch Icon"/>
 
 <br/>
 
 <a href="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=00CCFF&center=true&vCenter=true&width=900&height=50&lines=High-Performance+Nintendo+Switch+%26+Switch+2+Emulator;Vulkan+Optimized+for+Desktop+%26+Mobile;On-the-Fly+NSZ+%2F+NCZ+%2F+XCZ+Streaming;STORM+AURORA+FLUID+Design+System" alt="Typing animation">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=00CCFF&center=true&vCenter=true&width=900&height=50&lines=High-Performance+Nintendo+Switch+%26+Switch+2+Emulator;Vulkan+Optimized+for+Desktop+%26+Mobile;On-the-Fly+NSZ+%2F+NCZ+%2F+XCZ+Streaming;STORM+AURORA+FLUID+Design+System" alt="STORM SWITCH"/>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=00CCFF&center=true&vCenter=true&width=900&height=50&lines=High-Performance+Nintendo+Switch+%26+Switch+2+Emulator;Vulkan+Optimized+for+Desktop+%26+Mobile;On-the-Fly+NSZ+%2F+NCZ+%2F+XCZ+Streaming;STORM+AURORA+FLUID+Design+System" alt="Null Switch"/>
 </a>
 
 <br/>
@@ -39,13 +39,13 @@
 
 ## 🌩️ About the Project
 
-**STORM SWITCH** is a high-performance, cross-platform emulator for the hybrid **Nintendo Switch** and **Nintendo Switch 2** consoles, targeting **Windows PC** and **Android**. The project focuses on maximum performance, JIT compiler and NCE optimizations, universal stability of the Vulkan pipeline across all desktop and mobile GPUs, streaming support for compressed game containers (`NSZ / NCZ / XCZ` on the fly), native support for next-generation packages (`.nup`), Tegra T239 (Ampere) architecture, NPLN network services, **STORM SAVE SYNC** cloud save synchronization, the extended **GameFix Database** auto-profile base, and the signature **STORM AURORA FLUID** visual system.
+**Null Switch** is a high-performance, cross-platform emulator for the hybrid **Nintendo Switch** and **Nintendo Switch 2** consoles, targeting **Windows PC** and **Android**. The project focuses on maximum performance, JIT compiler and NCE optimizations, universal stability of the Vulkan pipeline across all desktop and mobile GPUs, streaming support for compressed game containers (`NSZ / NCZ / XCZ` on the fly), native support for next-generation packages (`.nup`), Tegra T239 (Ampere) architecture, NPLN network services, **STORM SAVE SYNC** cloud save synchronization, the extended **GameFix Database** auto-profile base, and the signature **STORM AURORA FLUID** visual system.
 
 ---
 
 ## 🍴 Origins & Forks
 
-**STORM SWITCH** is a high-performance fork of the **Eden** emulator, combining and advancing the engineering work of **Yuzu**, **Citron**, **Sudachi**, **Ryujinx**, **Lemon-Project**, **Skyline / Strato**, as well as cutting-edge next-generation architecture research projects **Eglantine**, **Orchid**, **BananaNative**, **Lichii**, **playDB-CNT**, **Pound**, and **Oboromi**.
+**Null Switch** is a high-performance fork of the **Eden** emulator, combining and advancing the engineering work of **Yuzu**, **Citron**, **Sudachi**, **Ryujinx**, **Lemon-Project**, **Skyline / Strato**, as well as cutting-edge next-generation architecture research projects **Eglantine**, **Orchid**, **BananaNative**, **Lichii**, **playDB-CNT**, **Pound**, and **Oboromi**.
 
 ---
 
@@ -80,7 +80,7 @@
 - **Operating Systems**: Windows 10 x64, Windows 11 x64, Android (ARM64-v8a: Snapdragon / MediaTek Dimensity / Exynos / Tensor)
 - **Supported Consoles**: Nintendo Switch, Nintendo Switch 2 (Horizon OS / NX2)
 - **Game Formats**: `NUP`, `NSP`, `NSZ`, `XCI`, `XCZ`, `NRO`, `NSO`
-- **Compatible Ecosystem**: STORM SWITCH, Eden, Citron, Sudachi, Yuzu, Suyu, Torzu, Lemon-Project, Ryujinx
+- **Compatible Ecosystem**: Null Switch, Eden, Citron, Sudachi, Yuzu, Suyu, Torzu, Lemon-Project, Ryujinx
 
 ---
 
@@ -92,7 +92,7 @@ Grab the latest build from the [Releases](https://github.com/Inkflow-Gab/Null-Sw
 
 ## 🙏 Credits & Acknowledgments
 
-**STORM SWITCH** exists thanks to the years of work, open research, and engineering skill of developers from the worldwide emulation and free software community. We express our deepest gratitude and respect to all authors, teams, and contributors:
+**Null Switch** exists thanks to the years of work, open research, and engineering skill of developers from the worldwide emulation and free software community. We express our deepest gratitude and respect to all authors, teams, and contributors:
 
 ### 1. Base Emulators & Architecture Foundation
 
@@ -155,8 +155,8 @@ This project is licensed under the **GNU General Public License v3.0** — see t
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?width=100%25&height=120&text=STORM%20SWITCH&fontSize=40&fontAlignY=60&fontColor=ffffff&animation=fadeIn&color=gradient&customColorList=255%2C0%2C128%2C128%2C0%2C255%2C0%2C204%2C255%2C0%2C102%2C255" alt="Footer"/>
+<img src="https://capsule-render.vercel.app/api?width=100%25&height=120&text=Null%20Switch&fontSize=40&fontAlignY=60&fontColor=ffffff&animation=fadeIn&color=gradient&customColorList=255%2C0%2C128%2C128%2C0%2C255%2C0%2C204%2C255%2C0%2C102%2C255" alt="Footer"/>
 
-**STORM SWITCH** — High-Performance Nintendo Switch & Switch 2 Emulation
+**Null Switch** — High-Performance Nintendo Switch & Switch 2 Emulation
 
 </div>

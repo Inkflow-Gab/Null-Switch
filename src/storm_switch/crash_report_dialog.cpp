@@ -23,7 +23,7 @@
 
 CrashReportDialog::CrashReportDialog(QWidget* parent, const CrashReportInfo& info)
     : QDialog(parent), m_info{info} {
-    setWindowTitle(tr("STORM SWITCH - Критический сбой игры"));
+    setWindowTitle(tr("Null Switch - Критический сбой игры"));
     resize(780, 560);
     setMinimumSize(680, 480);
 
@@ -128,7 +128,7 @@ void CrashReportDialog::SetupUI(const CrashReportInfo& info) {
 
 void CrashReportDialog::OnCopyReport() {
     QString report;
-    report += QStringLiteral("=== STORM SWITCH CRASH REPORT ===\n");
+    report += QStringLiteral("=== Null Switch CRASH REPORT ===\n");
     report += QStringLiteral("Title ID: 0x%1\n").arg(m_info.title_id, 16, 16, QLatin1Char('0')).toUpper();
     report += QStringLiteral("Game: %1\n").arg(m_info.game_name);
     report += QStringLiteral("Error Code: %1\n").arg(m_info.error_code);

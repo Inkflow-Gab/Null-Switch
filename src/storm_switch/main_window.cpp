@@ -1841,7 +1841,7 @@ MainWindow::MainWindow(bool has_broken_vulkan)
 
 
 
-    setWindowTitle(QStringLiteral("STORM SWITCH 16.3.1"));
+    setWindowTitle(QStringLiteral("Null Switch 16.3.1"));
     UpdateWindowTitle();
 
 
@@ -4768,7 +4768,7 @@ void MainWindow::InitializeWidgets() {
 
                 QStringList lines;
 
-                lines << QStringLiteral("STORM SWITCH - ") + StormLang(
+                lines << QStringLiteral("Null Switch - ") + StormLang(
 
                     QStringLiteral("Список дополнений"), QStringLiteral("Add-ons List"),
 
@@ -7703,7 +7703,7 @@ void MainWindow::InitializeHotkeys() {
 
     }
 
-    LinkActionShortcut(ui->action_Exit, QStringLiteral("Exit STORM SWITCH"));
+    LinkActionShortcut(ui->action_Exit, QStringLiteral("Exit Null Switch"));
 
     LinkActionShortcut(ui->action_Restart, QStringLiteral("Restart Emulation"));
 
@@ -9065,7 +9065,7 @@ bool MainWindow::LoadROM(const QString& filename, Service::AM::FrontendAppletPar
 
                "NSP. Deconstructed ROM directories lack icons, metadata, and update "
 
-               "support.<br>For an explanation of the various Switch formats STORM SWITCH supports, "
+               "support.<br>For an explanation of the various Switch formats Null Switch supports, "
 
                "out our user handbook. This message will not be shown again."));
 
@@ -9093,7 +9093,7 @@ bool MainWindow::LoadROM(const QString& filename, Service::AM::FrontendAppletPar
 
                 this, tr("Ошибка инициализации видеоядра."),
 
-                tr("STORM SWITCH столкнулся с ошибкой при запуске видеоядра GPU. "
+                tr("Null Switch столкнулся с ошибкой при запуске видеоядра GPU. "
 
                    "Обычно это вызвано устаревшими драйверами видеокарты. "
 
@@ -9771,27 +9771,27 @@ void MainWindow::OnResetGameFixSuppression() {
 
     const QString rst_title = StormLang11(
 
-        QStringLiteral("АВТО-ИСПРАВЛЕНИЯ STORM SWITCH"),
+        QStringLiteral("АВТО-ИСПРАВЛЕНИЯ Null Switch"),
 
-        QStringLiteral("STORM SWITCH AUTO-FIXES"),
+        QStringLiteral("Null Switch AUTO-FIXES"),
 
-        QStringLiteral("STORM SWITCH AUTO-FIXES"),
+        QStringLiteral("Null Switch AUTO-FIXES"),
 
-        QStringLiteral("AUTO-CORRECTIONS STORM SWITCH"),
+        QStringLiteral("AUTO-CORRECTIONS Null Switch"),
 
-        QStringLiteral("AUTOCORRECCIONES STORM SWITCH"),
+        QStringLiteral("AUTOCORRECCIONES Null Switch"),
 
-        QStringLiteral("AUTO-CORREZIONI STORM SWITCH"),
+        QStringLiteral("AUTO-CORREZIONI Null Switch"),
 
-        QStringLiteral("CORREÇÕES AUTOMÁTICAS STORM SWITCH"),
+        QStringLiteral("CORREÇÕES AUTOMÁTICAS Null Switch"),
 
-        QStringLiteral("STORM SWITCH 自动修复"),
+        QStringLiteral("Null Switch 自动修复"),
 
-        QStringLiteral("STORM SWITCH 自動修復"),
+        QStringLiteral("Null Switch 自動修復"),
 
-        QStringLiteral("STORM SWITCH 자동 수정"),
+        QStringLiteral("Null Switch 자동 수정"),
 
-        QStringLiteral("الإصلاحات التلقائية لـ STORM SWITCH"));
+        QStringLiteral("الإصلاحات التلقائية لـ Null Switch"));
 
     const QString rst_msg = (count > 0)
 
@@ -9871,7 +9871,7 @@ void MainWindow::BootGame(const QString& filename, Service::AM::FrontendAppletPa
 
 
 
-    LOG_INFO(Frontend, "STORM SWITCH starting...");
+    LOG_INFO(Frontend, "Null Switch starting...");
 
 
 
@@ -16063,9 +16063,9 @@ void MainWindow::OnCheckUpdates(bool manual_check) {
 
                 }
 
-                QMessageBox::information(this, tr("STORM SWITCH — Обновления"),
+                QMessageBox::information(this, tr("Null Switch — Обновления"),
 
-                                         tr("У вас установлена последняя актуальная версия STORM SWITCH (%1).\nОбновлений не найдено.").arg(clean_cur));
+                                         tr("У вас установлена последняя актуальная версия Null Switch (%1).\nОбновлений не найдено.").arg(clean_cur));
 
             }
 
@@ -16091,17 +16091,17 @@ void MainWindow::OnCheckUpdates(bool manual_check) {
 
         QDialog dlg(this);
         dlg.setWindowTitle(StormLangStorm11(
-            QStringLiteral("Доступно обновление STORM SWITCH"),
-            QStringLiteral("STORM SWITCH Update Available"),
-            QStringLiteral("STORM SWITCH Aktualisierung verfügbar"),
-            QStringLiteral("Mise à jour STORM SWITCH disponible"),
-            QStringLiteral("STORM SWITCH 更新可用"),
-            QStringLiteral("STORM SWITCH 업데이트 사용 가능"),
-            QStringLiteral("STORM SWITCH アップデート利用可能"),
-            QStringLiteral("Actualización de STORM SWITCH disponible"),
-            QStringLiteral("Aggiornamento STORM SWITCH disponibile"),
-            QStringLiteral("Atualização do STORM SWITCH disponível"),
-            QStringLiteral("STORM SWITCH अपडेट उपलब्ध")));
+            QStringLiteral("Доступно обновление Null Switch"),
+            QStringLiteral("Null Switch Update Available"),
+            QStringLiteral("Null Switch Aktualisierung verfügbar"),
+            QStringLiteral("Mise à jour Null Switch disponible"),
+            QStringLiteral("Null Switch 更新可用"),
+            QStringLiteral("Null Switch 업데이트 사용 가능"),
+            QStringLiteral("Null Switch アップデート利用可能"),
+            QStringLiteral("Actualización de Null Switch disponible"),
+            QStringLiteral("Aggiornamento Null Switch disponibile"),
+            QStringLiteral("Atualização do Null Switch disponível"),
+            QStringLiteral("Null Switch अपडेट उपलब्ध")));
         dlg.resize(660, 470);
         const StormTheme::Palette update_pal = StormTheme::GetThemePalette();
         dlg.setStyleSheet(StormTheme::GetDialogStyle(update_pal));
@@ -16202,11 +16202,11 @@ void MainWindow::OnCheckUpdates(bool manual_check) {
 
         if (start_auto_update) {
 
-            QProgressDialog progress(tr("Скачивание обновления STORM SWITCH %1...").arg(best.clean_tag),
+            QProgressDialog progress(tr("Скачивание обновления Null Switch %1...").arg(best.clean_tag),
 
                                      tr("Отмена (ESC)"), 0, 100, this);
 
-            progress.setWindowTitle(tr("Автообновление STORM SWITCH"));
+            progress.setWindowTitle(tr("Автообновление Null Switch"));
 
             progress.setWindowModality(Qt::WindowModal);
 
@@ -16456,13 +16456,13 @@ void MainWindow::OnCheckUpdates(bool manual_check) {
 
             QString exe_name = QStringLiteral("STORM_SWITCH.exe");
 
-            if (QFileInfo::exists(staging_root + QStringLiteral("/STORM SWITCH.exe"))) {
+            if (QFileInfo::exists(staging_root + QStringLiteral("/Null Switch.exe"))) {
 
-                exe_name = QStringLiteral("STORM SWITCH.exe");
+                exe_name = QStringLiteral("Null Switch.exe");
 
             } else if (!QFileInfo::exists(staging_root + QStringLiteral("/STORM_SWITCH.exe"))) {
 
-                QDirIterator it(extract_dir, QStringList() << QStringLiteral("STORM_SWITCH.exe") << QStringLiteral("STORM SWITCH.exe"), QDir::Files, QDirIterator::Subdirectories);
+                QDirIterator it(extract_dir, QStringList() << QStringLiteral("STORM_SWITCH.exe") << QStringLiteral("Null Switch.exe"), QDir::Files, QDirIterator::Subdirectories);
 
                 if (it.hasNext()) {
 
@@ -16780,7 +16780,7 @@ void MainWindow::OnCheckUpdates(bool manual_check) {
 
                         best_sgw.clean_tag = clean_s;
 
-                        best_sgw.release_name = r_obj.value(QStringLiteral("title")).toString(QStringLiteral("STORM SWITCH %1").arg(clean_s));
+                        best_sgw.release_name = r_obj.value(QStringLiteral("title")).toString(QStringLiteral("Null Switch %1").arg(clean_s));
 
                         best_sgw.release_body = r_obj.value(QStringLiteral("notes")).toString();
 
@@ -17043,7 +17043,7 @@ void MainWindow::OnSaveStateSlot(int slot) {
             QStringLiteral("الحفظ السريع معطل في الإعدادات (الإعدادات ← النظام)."));
         statusBar()->showMessage(off_msg, 4000);
         if (in_game_notification) {
-            in_game_notification->ShowNotification(QStringLiteral("STORM SWITCH"), off_msg, QColor(245, 158, 11), QString{}, 3000);
+            in_game_notification->ShowNotification(QStringLiteral("Null Switch"), off_msg, QColor(245, 158, 11), QString{}, 3000);
         }
         return;
     }
@@ -17063,7 +17063,7 @@ void MainWindow::OnSaveStateSlot(int slot) {
             QStringLiteral("الحفظ السريع غير مدعوم لهذه اللعبة. استخدم الحفظ داخل اللعبة. يمكن تفعيل الوضع التجريبي من الإعدادات ← النظام."));
         statusBar()->showMessage(unsupp_msg, 5000);
         if (in_game_notification) {
-            in_game_notification->ShowNotification(QStringLiteral("STORM SWITCH"), unsupp_msg, QColor(245, 158, 11), QString{}, 4000);
+            in_game_notification->ShowNotification(QStringLiteral("Null Switch"), unsupp_msg, QColor(245, 158, 11), QString{}, 4000);
         }
         return;
     }
@@ -17284,7 +17284,7 @@ void MainWindow::OnLoadStateSlot(int slot) {
             QStringLiteral("الحفظ السريع معطل في الإعدادات (الإعدادات ← النظام)."));
         statusBar()->showMessage(off_msg, 4000);
         if (in_game_notification) {
-            in_game_notification->ShowNotification(QStringLiteral("STORM SWITCH"), off_msg, QColor(245, 158, 11), QString{}, 3000);
+            in_game_notification->ShowNotification(QStringLiteral("Null Switch"), off_msg, QColor(245, 158, 11), QString{}, 3000);
         }
         return;
     }
@@ -17304,7 +17304,7 @@ void MainWindow::OnLoadStateSlot(int slot) {
             QStringLiteral("الحفظ السريع غير مدعوم لهذه اللعبة. استخدم الحفظ داخل اللعبة. يمكن تفعيل الوضع التجريبي من الإعدادات ← النظام."));
         statusBar()->showMessage(unsupp_msg, 5000);
         if (in_game_notification) {
-            in_game_notification->ShowNotification(QStringLiteral("STORM SWITCH"), unsupp_msg, QColor(245, 158, 11), QString{}, 4000);
+            in_game_notification->ShowNotification(QStringLiteral("Null Switch"), unsupp_msg, QColor(245, 158, 11), QString{}, 4000);
         }
         return;
     }
@@ -17326,7 +17326,7 @@ void MainWindow::OnLoadStateSlot(int slot) {
             QStringLiteral("تحذير: الحفظ السريع ميزة تجريبية! قد يؤدي التحميل إلى تجميد اللعبة. احفظ دائماً داخل اللعبة."));
         statusBar()->showMessage(warn_msg, 5000);
         if (in_game_notification) {
-            in_game_notification->ShowNotification(QStringLiteral("STORM SWITCH"), warn_msg, QColor(239, 68, 68), QString{}, 4000);
+            in_game_notification->ShowNotification(QStringLiteral("Null Switch"), warn_msg, QColor(239, 68, 68), QString{}, 4000);
         }
     }
 
@@ -20892,7 +20892,7 @@ void MainWindow::UpdateWindowTitle(std::string_view filename, std::string_view d
     const QString build_ver = QString::fromUtf8(Common::g_build_version).isEmpty()
                                   ? QStringLiteral("16.3.1")
                                   : QString::fromUtf8(Common::g_build_version);
-    const QString strict_idle_title = QStringLiteral("STORM SWITCH %1").arg(build_ver);
+    const QString strict_idle_title = QStringLiteral("Null Switch %1").arg(build_ver);
 
     const bool no_game = filename.empty() ||
                          filename == "0000000000000000" ||
@@ -20910,7 +20910,7 @@ void MainWindow::UpdateWindowTitle(std::string_view filename, std::string_view d
                 QStringLiteral("Prêt"), QStringLiteral("就绪"), QStringLiteral("준비 완료"),
                 QStringLiteral("準備完了"), QStringLiteral("Listo"), QStringLiteral("Pronto"),
                 QStringLiteral("Pronto"), QStringLiteral("तैयार"));
-            m_tray_header_action->setText(QStringLiteral("STORM SWITCH %1 — %2").arg(build_ver, ready_str));
+            m_tray_header_action->setText(QStringLiteral("Null Switch %1 — %2").arg(build_ver, ready_str));
         }
 
     } else {
@@ -20936,7 +20936,7 @@ void MainWindow::UpdateWindowTitle(std::string_view filename, std::string_view d
 
             }
 
-            return fmt::format("STORM SWITCH {} | {} | {} | {} | {}",
+            return fmt::format("Null Switch {} | {} | {} | {} | {}",
                                Common::g_build_version,
 
                                filename,
@@ -20957,7 +20957,7 @@ void MainWindow::UpdateWindowTitle(std::string_view filename, std::string_view d
                 QStringLiteral("En jeu"), QStringLiteral("游戏中"), QStringLiteral("게임 중"),
                 QStringLiteral("ゲーム中"), QStringLiteral("En juego"), QStringLiteral("In gioco"),
                 QStringLiteral("No jogo"), QStringLiteral("खेल में"));
-            m_tray_header_action->setText(QStringLiteral("STORM SWITCH %1 — %2: %3").arg(
+            m_tray_header_action->setText(QStringLiteral("Null Switch %1 — %2: %3").arg(
                 build_ver, in_game_str, QString::fromUtf8(filename.data(), static_cast<int>(filename.size()))));
         }
 
@@ -25812,7 +25812,7 @@ void MainWindow::InitializeSystemTray() {
 
     m_tray_icon = new QSystemTrayIcon(windowIcon(), this);
 
-    m_tray_icon->setToolTip(QStringLiteral("STORM SWITCH %1").arg(build_ver));
+    m_tray_icon->setToolTip(QStringLiteral("Null Switch %1").arg(build_ver));
 
 
 
@@ -25862,7 +25862,7 @@ void MainWindow::InitializeSystemTray() {
         QStringLiteral("Prêt"), QStringLiteral("就绪"), QStringLiteral("준비 완료"),
         QStringLiteral("準備完了"), QStringLiteral("Listo"), QStringLiteral("Pronto"),
         QStringLiteral("Pronto"), QStringLiteral("तैयार"));
-    m_tray_header_action = m_tray_menu->addAction(QStringLiteral("STORM SWITCH %1 — %2").arg(build_ver, init_ready));
+    m_tray_header_action = m_tray_menu->addAction(QStringLiteral("Null Switch %1 — %2").arg(build_ver, init_ready));
 
     m_tray_header_action->setEnabled(false);
 
@@ -25876,7 +25876,7 @@ void MainWindow::InitializeSystemTray() {
 
     // 1. Restore (Bold Segoe UI 9pt)
 
-    m_tray_restore_action = m_tray_menu->addAction(QStringLiteral("Развернуть STORM SWITCH"));
+    m_tray_restore_action = m_tray_menu->addAction(QStringLiteral("Развернуть Null Switch"));
 
     QFont bold_font(QStringLiteral("Segoe UI"), 9, QFont::Bold);
 
@@ -26065,22 +26065,22 @@ void MainWindow::UpdateSystemTrayStrings() {
             QStringLiteral("Prêt"), QStringLiteral("就绪"), QStringLiteral("준비 완료"),
             QStringLiteral("準備完了"), QStringLiteral("Listo"), QStringLiteral("Pronto"),
             QStringLiteral("Pronto"), QStringLiteral("तैयार"));
-        m_tray_header_action->setText(QStringLiteral("STORM SWITCH %1 — %2").arg(build_ver, ready_str));
+        m_tray_header_action->setText(QStringLiteral("Null Switch %1 — %2").arg(build_ver, ready_str));
     }
 
     if (m_tray_restore_action) {
         m_tray_restore_action->setText(StormLangStorm11(
-            QStringLiteral("Развернуть STORM SWITCH"),
-            QStringLiteral("Restore STORM SWITCH"),
-            QStringLiteral("STORM SWITCH wiederherstellen"),
-            QStringLiteral("Restaurer STORM SWITCH"),
-            QStringLiteral("展开 STORM SWITCH"),
-            QStringLiteral("STORM SWITCH 열기"),
-            QStringLiteral("STORM SWITCH を表示"),
-            QStringLiteral("Restaurar STORM SWITCH"),
-            QStringLiteral("Ripristina STORM SWITCH"),
-            QStringLiteral("Restaurar STORM SWITCH"),
-            QStringLiteral("STORM SWITCH पुनर्स्थापित करें")
+            QStringLiteral("Развернуть Null Switch"),
+            QStringLiteral("Restore Null Switch"),
+            QStringLiteral("Null Switch wiederherstellen"),
+            QStringLiteral("Restaurer Null Switch"),
+            QStringLiteral("展开 Null Switch"),
+            QStringLiteral("Null Switch 열기"),
+            QStringLiteral("Null Switch を表示"),
+            QStringLiteral("Restaurar Null Switch"),
+            QStringLiteral("Ripristina Null Switch"),
+            QStringLiteral("Restaurar Null Switch"),
+            QStringLiteral("Null Switch पुनर्स्थापित करें")
         ));
     }
 
@@ -26545,7 +26545,7 @@ void MainWindow::OnCheckGraphicsBackend() {
 
         QMessageBox::information(this, tr("Restart Required"),
 
-                                 tr("Restart STORM SWITCH to apply the X11 backend."));
+                                 tr("Restart Null Switch to apply the X11 backend."));
 
     }
 
@@ -26843,21 +26843,21 @@ bool MainWindow::ConfirmClose() {
 
     const auto text = StormLang(
 
-        QStringLiteral("Вы действительно хотите закрыть STORM SWITCH?"),
+        QStringLiteral("Вы действительно хотите закрыть Null Switch?"),
 
-        QStringLiteral("Are you sure you want to close STORM SWITCH?"),
+        QStringLiteral("Are you sure you want to close Null Switch?"),
 
-        QStringLiteral("Möchten Sie STORM SWITCH wirklich schließen?"),
+        QStringLiteral("Möchten Sie Null Switch wirklich schließen?"),
 
-        QStringLiteral("Voulez-vous vraiment fermer STORM SWITCH ?"),
+        QStringLiteral("Voulez-vous vraiment fermer Null Switch ?"),
 
-        QStringLiteral("您确定要关闭 STORM SWITCH 吗？"),
+        QStringLiteral("您确定要关闭 Null Switch 吗？"),
 
-        QStringLiteral("STORM SWITCH を本当に終了しますか？")
+        QStringLiteral("Null Switch を本当に終了しますか？")
 
     );
 
-    return question(this, QStringLiteral("STORM SWITCH"), text);
+    return question(this, QStringLiteral("Null Switch"), text);
 
 }
 
@@ -27191,7 +27191,7 @@ void MainWindow::ShowDLCDialog(u64 title_id, const QString& game_name) {
 
     if (title_id == 0) {
 
-        QMessageBox::information(this, QStringLiteral("STORM SWITCH"), StormLang(
+        QMessageBox::information(this, QStringLiteral("Null Switch"), StormLang(
 
             QStringLiteral("Нет выделенной или запущенной игры."),
 
@@ -27237,17 +27237,17 @@ void MainWindow::ShowDLCDialog(u64 title_id, const QString& game_name) {
 
     dlg.setWindowTitle(StormLang(
 
-        QStringLiteral("STORM SWITCH — Менеджер дополнений"),
+        QStringLiteral("Null Switch — Менеджер дополнений"),
 
-        QStringLiteral("STORM SWITCH — Add-ons Manager"),
+        QStringLiteral("Null Switch — Add-ons Manager"),
 
-        QStringLiteral("STORM SWITCH — Add-ons-Manager"),
+        QStringLiteral("Null Switch — Add-ons-Manager"),
 
-        QStringLiteral("STORM SWITCH — Gestionnaire d'extensions"),
+        QStringLiteral("Null Switch — Gestionnaire d'extensions"),
 
-        QStringLiteral("STORM SWITCH — 附加组件管理器"),
+        QStringLiteral("Null Switch — 附加组件管理器"),
 
-        QStringLiteral("STORM SWITCH — アドオンマネージャー")
+        QStringLiteral("Null Switch — アドオンマネージャー")
 
     ));
 
@@ -28383,7 +28383,7 @@ void MainWindow::ShowDLCDialog(u64 title_id, const QString& game_name) {
 
     copy_lines << QStringLiteral("============================================================");
 
-    copy_lines << tr("STORM SWITCH — Список дополнений и обновлений");
+    copy_lines << tr("Null Switch — Список дополнений и обновлений");
 
     copy_lines << tr("Игра: %1 (ID: %2)").arg(full_display_name, tid_str);
 
@@ -28873,7 +28873,7 @@ bool MainWindow::ConfirmChangeGame() {
 
     return question(
 
-        this, QStringLiteral("STORM SWITCH"),
+        this, QStringLiteral("Null Switch"),
 
         StormLang(
 
@@ -28907,27 +28907,27 @@ bool MainWindow::ConfirmForceLockedExit() {
 
     const auto text = StormLang(
 
-        QStringLiteral("Запущенное приложение запросило запрет на выход из STORM SWITCH.\n\n"
+        QStringLiteral("Запущенное приложение запросило запрет на выход из Null Switch.\n\n"
 
                        "Вы действительно хотите принудительно завершить работу и выйти?"),
 
-        QStringLiteral("The running application has requested not to exit STORM SWITCH.\n\n"
+        QStringLiteral("The running application has requested not to exit Null Switch.\n\n"
 
                        "Are you sure you want to force exit?"),
 
-        QStringLiteral("Die laufende Anwendung hat angefordert, STORM SWITCH nicht zu beenden.\n\n"
+        QStringLiteral("Die laufende Anwendung hat angefordert, Null Switch nicht zu beenden.\n\n"
 
                        "Möchten Sie das Beenden wirklich erzwingen?"),
 
-        QStringLiteral("L'application en cours a demandé à ne pas quitter STORM SWITCH.\n\n"
+        QStringLiteral("L'application en cours a demandé à ne pas quitter Null Switch.\n\n"
 
                        "Voulez-vous vraiment forcer la fermeture ?"),
 
-        QStringLiteral("正在运行的应用程序已请求禁止退出 STORM SWITCH。\n\n"
+        QStringLiteral("正在运行的应用程序已请求禁止退出 Null Switch。\n\n"
 
                        "您确定要强制退出吗？"),
 
-        QStringLiteral("実行中のアプリケーションが STORM SWITCH の終了禁止を要求しました。\n\n"
+        QStringLiteral("実行中のアプリケーションが Null Switch の終了禁止を要求しました。\n\n"
 
                        "本当に強制終了しますか？")
 
@@ -28935,7 +28935,7 @@ bool MainWindow::ConfirmForceLockedExit() {
 
 
 
-    return question(this, QStringLiteral("STORM SWITCH"), text);
+    return question(this, QStringLiteral("Null Switch"), text);
 
 }
 
@@ -29509,17 +29509,17 @@ void MainWindow::OnLanguageChanged(const QString& locale) {
 
         ui->menuOpen_Eden_Folders->setTitle(StormLang(
 
-            QStringLiteral("Открыть папки STORM SWITCH"),
+            QStringLiteral("Открыть папки Null Switch"),
 
-            QStringLiteral("Open STORM SWITCH Folders"),
+            QStringLiteral("Open Null Switch Folders"),
 
-            QStringLiteral("STORM SWITCH-Ordner öffnen"),
+            QStringLiteral("Null Switch-Ordner öffnen"),
 
-            QStringLiteral("Ouvrir les dossiers STORM SWITCH"),
+            QStringLiteral("Ouvrir les dossiers Null Switch"),
 
-            QStringLiteral("打开 STORM SWITCH 文件夹"),
+            QStringLiteral("打开 Null Switch 文件夹"),
 
-            QStringLiteral("STORM SWITCH フォルダーを開く")
+            QStringLiteral("Null Switch フォルダーを開く")
 
         ));
 
@@ -30311,17 +30311,17 @@ void MainWindow::OnLanguageChanged(const QString& locale) {
 
         ui->action_About->setText(StormLang(
 
-            QStringLiteral("О STORM SWITCH"),
+            QStringLiteral("О Null Switch"),
 
-            QStringLiteral("About STORM SWITCH"),
+            QStringLiteral("About Null Switch"),
 
-            QStringLiteral("Über STORM SWITCH"),
+            QStringLiteral("Über Null Switch"),
 
-            QStringLiteral("À propos de STORM SWITCH"),
+            QStringLiteral("À propos de Null Switch"),
 
-            QStringLiteral("关于 STORM SWITCH"),
+            QStringLiteral("关于 Null Switch"),
 
-            QStringLiteral("STORM SWITCH について")
+            QStringLiteral("Null Switch について")
 
         ));
 
@@ -30331,17 +30331,17 @@ void MainWindow::OnLanguageChanged(const QString& locale) {
 
         ui->action_Eden_Dependencies->setText(StormLang(
 
-            QStringLiteral("Зависимости STORM SWITCH"),
+            QStringLiteral("Зависимости Null Switch"),
 
-            QStringLiteral("STORM SWITCH Dependencies"),
+            QStringLiteral("Null Switch Dependencies"),
 
-            QStringLiteral("STORM SWITCH-Abhängigkeiten"),
+            QStringLiteral("Null Switch-Abhängigkeiten"),
 
-            QStringLiteral("Dépendances de STORM SWITCH"),
+            QStringLiteral("Dépendances de Null Switch"),
 
-            QStringLiteral("STORM SWITCH 依赖项"),
+            QStringLiteral("Null Switch 依赖项"),
 
-            QStringLiteral("STORM SWITCH 依存関係")
+            QStringLiteral("Null Switch 依存関係")
 
         ));
 

@@ -786,8 +786,8 @@
     <string name="license_fidelityfx_fsr_description">Magas minőségű felskálázás az AMD-től</string>
 
     <string name="app_disclaimer">This software will run games for the Nintendo Switch game console. No game titles or keys are included.&lt;br /&gt;&lt;br /&gt;Before you begin, please locate your &lt;b&gt; prod.keys &lt;/b&gt; file on your device storage.&lt;br /&gt;&lt;br /&gt;&lt;a href=\"https://yuzu-mirror.github.io/help/quickstart\"&gt;Learn more&lt;/a&gt;</string>
-    <string name="app_notification_channel_description">STORM SWITCH Switch emulator notifications</string>
-    <string name="app_notification_running">STORM SWITCH is Running</string>
+    <string name="app_notification_channel_description">Null Switch Switch emulator notifications</string>
+    <string name="app_notification_running">Null Switch is Running</string>
     <string name="seconds">Seconds</string>
     <string name="copy_to_clipboard">Copy Info</string>
     <string name="view_logs">View logs</string>
@@ -860,8 +860,8 @@
     <string name="permissions">Grant Permissions</string>
     <string name="permissions_description">Grant optional permissions to use specific features of the emulator</string>
     <string name="storage_permission">All files access (Required)</string>
-    <string name="storage_permission_description">Grant access to manage all files to create and use the shared STORM SWITCH directory</string>
-    <string name="storage_permission_required_notice">All files access is required to continue setup and run STORM SWITCH</string>
+    <string name="storage_permission_description">Grant access to manage all files to create and use the shared Null Switch directory</string>
+    <string name="storage_permission_required_notice">All files access is required to continue setup and run Null Switch</string>
     <string name="install_firmware_warning_help">https://yuzu-mirror.github.io/help/quickstart/#guide-introduction</string>
     <string name="system_information">System Information</string>
     <string name="system_information_description">View detailed device information</string>
@@ -949,7 +949,7 @@
     <string name="online_install_keys_description">Download and install prod.keys and title.keys directly without saving archives to storage</string>
     <string name="firmware_uninstalled_failure">Firmware uninstallation failed</string>
     <string name="share_gpu_log">Share GPU logs</string>
-    <string name="share_gpu_log_description">Share STORM SWITCH\'s GPU log file to debug graphics issues</string>
+    <string name="share_gpu_log_description">Share Null Switch\'s GPU log file to debug graphics issues</string>
     <string name="share_gpu_log_missing">No GPU log file found</string>
     <string name="install_game_content_help_link">https://yuzu-mirror.github.io/help/quickstart/#dumping-installed-updates</string>
     <string name="resolution_change_warning">Changing resolution in-game may cause visual artifacts. Restarting the game is recommended.</string>
@@ -958,10 +958,10 @@
     <string name="applets_error_firmware">Firmware not installed</string>
     <string name="applets_error_description">Please ensure your &lt;a href=\"https://yuzu-mirror.github.io/help/quickstart/#dumping-prodkeys-and-titlekeys\"&gt;prod.keys&lt;/a&gt; file and &lt;a href=\"https://yuzu-mirror.github.io/help/quickstart/#dumping-system-firmware\"&gt;firmware&lt;/a&gt; are installed and try again.</string>
     <string name="about_fork_title">Eden Project Fork</string>
-    <string name="about_fork_description">STORM SWITCH is a performance-focused fork of the Eden emulator. It integrates dedicated ARM64 NCE optimizations, custom GPU driver management (Turnip/Mesa), full GameBanana mod support, TitleDB metadata integration, and 10 exclusive STORM themes.</string>
+    <string name="about_fork_description">Null Switch is a performance-focused fork of the Eden emulator. It integrates dedicated ARM64 NCE optimizations, custom GPU driver management (Turnip/Mesa), full GameBanana mod support, TitleDB metadata integration, and 10 exclusive STORM themes.</string>
     <string name="special_thanks_title">Special Thanks &amp; Acknowledgements</string>
     <string name="special_thanks_description">• Eden Project &amp; Team — original project &amp; core emulator foundation\n• Yuzu &amp; Citra Teams — groundbreaking emulation codebase\n• Ryujinx Team — invaluable reverse engineering &amp; Switch HLE research\n• Skyline / Strato Team — ARM64 NCE and Android performance techniques\n• Mesa, Freedreno &amp; Turnip Teams — open-source Vulkan driver development\n• Global open-source emulation contributors</string>
-    <string name="contributors_description">People who make STORM SWITCH and Eden possible</string>
+    <string name="contributors_description">People who make Null Switch and Eden possible</string>
     <string name="build">Build</string>
     <string name="user_data_description">Import/export all app data.\n\nWhen importing user data, all existing user data will be deleted!\n\nImporting data from Citron may cause issues. It\'s recommended to manually import all needed data.</string>
     <string name="turbo_speed_limit">Turbo speed</string>
@@ -1109,7 +1109,7 @@
     <string name="seconds_must_be_between_0_and_59">Seconds must be between 0 and 59</string>
     <string name="playtime_updated_successfully">Playtime updated successfully</string>
     <string name="driver_shader_wipe_dialog_title">Shaders Cleared</string>
-    <string name="driver_shader_wipe_dialog_message">STORM SWITCH has automatically cleared all shader caches to maintain Vulkan pipeline validation. This is required when switching GPU drivers to prevent crashes and graphical corruption. You may experience some stuttering as shaders rebuild.</string>
+    <string name="driver_shader_wipe_dialog_message">Null Switch has automatically cleared all shader caches to maintain Vulkan pipeline validation. This is required when switching GPU drivers to prevent crashes and graphical corruption. You may experience some stuttering as shaders rebuild.</string>
     <string name="content_install_notice_description">The content that you selected does not match this game.\nInstall anyway?</string>
     <string name="verifying">Verifying...</string>
     <string name="verification_failed_for">Verification failed for the following files:\n%1$s</string>
@@ -1775,9 +1775,9 @@ Atmosphere DMNT VM Cheat Engine: Active (60Hz / I-Cache Sync)</string>
     <string name="log_viewer_toast_save_err_fmt">Failed to save log: %1$s</string>
     <string name="log_viewer_suffix_errors"> (Errors only)</string>
     <string name="log_viewer_suffix_warnings"> (Warnings only)</string>
-    <string name="log_viewer_share_title">Share STORM SWITCH Log</string>
+    <string name="log_viewer_share_title">Share Null Switch Log</string>
     <string name="log_viewer_toast_share_err_fmt">Share failed: %1$s</string>
-    <string name="log_viewer_share_header_fmt">📊 STORM SWITCH Runtime Log (Game: %1$s)
+    <string name="log_viewer_share_header_fmt">📊 Null Switch Runtime Log (Game: %1$s)
 
 </string>
     <string name="log_viewer_share_tg_title">🚀 Send log to Telegram / MAX</string>

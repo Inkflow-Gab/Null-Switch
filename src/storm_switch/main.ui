@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>STORM SWITCH</string>
+   <string>Null Switch</string>
   </property>
   <property name="windowIcon">
    <iconset resource="yuzu.qrc">
@@ -59,7 +59,7 @@
     </widget>
     <widget class="QMenu" name="menuOpen_Eden_Folders">
      <property name="title">
-      <string>Open &amp;STORM SWITCH Folders</string>
+      <string>Open &amp;Null Switch Folders</string>
      </property>
      <addaction name="action_Root_Data_Folder"/>
      <addaction name="action_NAND_Folder"/>
@@ -322,7 +322,7 @@
   </action>
   <action name="action_About">
    <property name="text">
-    <string>&amp;About STORM SWITCH</string>
+    <string>&amp;About Null Switch</string>
    </property>
   </action>
   <action name="action_Single_Window_Mode">
@@ -654,7 +654,7 @@
   </action>
   <action name="action_Eden_Dependencies">
    <property name="text">
-    <string>&amp;STORM SWITCH Dependencies</string>
+    <string>&amp;Null Switch Dependencies</string>
    </property>
   </action>
   <action name="action_Data_Manager">

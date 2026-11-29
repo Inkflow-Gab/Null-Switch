@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 STORM SWITCH Project
+// SPDX-FileCopyrightText: 2026 Null Switch Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 package org.yuzu.yuzu_emu.updater
@@ -188,7 +188,7 @@ object StormUpdateManager {
                             val rel = rels.getJSONObject(idx)
                             val ver = rel.optString("version", "").trim().removePrefix("v").removePrefix("V")
                             if (ver.isNotEmpty()) {
-                                val title = rel.optString("title", "STORM SWITCH $ver")
+                                val title = rel.optString("title", "Null Switch $ver")
                                 val notes = rel.optString("notes", rel.optString("body", ""))
                                 val assets = mutableListOf<String>()
                                 val assetsArr = rel.optJSONArray("assets")
@@ -240,7 +240,7 @@ object StormUpdateManager {
                     val json = JSONObject(bodyStr)
                     val tag = json.optString("tag_name", "").trim().removePrefix("v").removePrefix("V")
                     if (tag.isNotEmpty()) {
-                        val title = json.optString("name", "STORM SWITCH $tag")
+                        val title = json.optString("name", "Null Switch $tag")
                         val htmlUrl = json.optString("html_url", "https://github.com/ReiKatari/STORM_SWITCH/releases/tag/$tag")
                         val assetsArr = json.optJSONArray("assets")
                         val assetList = mutableListOf<String>()
@@ -298,7 +298,7 @@ object StormUpdateManager {
                         candidates.add(
                             NativeLibrary.UpdateResult(
                                 tag = cleanVer,
-                                title = "STORM SWITCH $cleanVer",
+                                title = "Null Switch $cleanVer",
                                 body = "",
                                 url = finalUrl,
                                 assets = assets
@@ -331,7 +331,7 @@ object StormUpdateManager {
     private fun showUpdateDialog(activity: Activity, release: NativeLibrary.UpdateResult) {
         val cleanTag = release.tag.trim().removePrefix("v").removePrefix("V").trim()
         val summary = extractCleanSummary(release.body)
-        val baseMsg = activity.getString(R.string.update_available_description, release.title.ifBlank { "STORM SWITCH $cleanTag" })
+        val baseMsg = activity.getString(R.string.update_available_description, release.title.ifBlank { "Null Switch $cleanTag" })
         val fullMsg = if (summary.isNotBlank()) "$baseMsg\n\n$summary" else baseMsg
 
         MaterialAlertDialogBuilder(activity)

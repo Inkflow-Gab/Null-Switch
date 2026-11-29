@@ -183,10 +183,10 @@ static QIcon DrawProfileVectorIcon(ProfileVectorIcon kind, const QColor& color, 
 SettingsProfilesDialog::SettingsProfilesDialog(QWidget* parent, Core::System* system)
     : QDialog(parent), m_system(system) {
     setWindowTitle(StormLang(
-        QStringLiteral("STORM SWITCH - Профили настроек эмуляции"),
-        QStringLiteral("STORM SWITCH - Emulation Settings Profiles"),
-        QStringLiteral("STORM SWITCH - Einstellungen-Profile"),
-        QStringLiteral("STORM SWITCH - Profils des paramètres")));
+        QStringLiteral("Null Switch - Профили настроек эмуляции"),
+        QStringLiteral("Null Switch - Emulation Settings Profiles"),
+        QStringLiteral("Null Switch - Einstellungen-Profile"),
+        QStringLiteral("Null Switch - Profils des paramètres")));
 
     resize(860, 640);
     setMinimumSize(720, 520);

@@ -10,7 +10,7 @@ import org.yuzu.yuzu_emu.activities.EmulationActivity
 import org.yuzu.yuzu_emu.model.Game
 
 /**
- * Persistent Quick Resume Store for STORM SWITCH (Ported from STORM DS).
+ * Persistent Quick Resume Store for Null Switch (Ported from STORM DS).
  *
  * Saves the last played Nintendo Switch game and provides instant 1-tap launch intent
  * for Android Quick Settings Tile, desktop shortcuts, and home screen widgets.

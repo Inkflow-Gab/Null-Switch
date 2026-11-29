@@ -237,7 +237,7 @@ AmiiboBrowserDialog::AmiiboBrowserDialog(QWidget* parent, Core::System& system, 
 AmiiboBrowserDialog::~AmiiboBrowserDialog() = default;
 
 void AmiiboBrowserDialog::SetupUi() {
-    setWindowTitle(tr("Онлайн-база и менеджер Amiibo - STORM SWITCH"));
+    setWindowTitle(tr("Онлайн-база и менеджер Amiibo - Null Switch"));
     resize(940, 620);
     setMinimumSize(780, 520);
 

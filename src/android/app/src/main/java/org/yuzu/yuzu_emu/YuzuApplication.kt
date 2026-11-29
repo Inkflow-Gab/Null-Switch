@@ -29,7 +29,7 @@ import org.yuzu.yuzu_emu.utils.ControllerNavigationGlobalHook
 import org.yuzu.yuzu_emu.utils.FullscreenHelper
 import java.util.Locale
 
-fun Context.getPublicFilesDir(): File = File(android.os.Environment.getExternalStorageDirectory(), "STORM SWITCH")
+fun Context.getPublicFilesDir(): File = File(android.os.Environment.getExternalStorageDirectory(), "Null Switch")
 
 class YuzuApplication : Application() {
     private fun createNotificationChannels() {

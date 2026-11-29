@@ -209,7 +209,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
             <intent-filter>
 
-                <action android:name="dev.storm_switch.LAUNCH_WITH_CUSTOM_CONFIG" />
+                <action android:name="official.null.switch.LAUNCH_WITH_CUSTOM_CONFIG" />
 
                 <category android:name="android.intent.category.DEFAULT" />
 
@@ -245,7 +245,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
             android:name="org.yuzu.yuzu_emu.features.quickresume.QuickResumeTileService"
             android:exported="true"
             android:icon="@drawable/ic_play"
-            android:label="STORM SWITCH — Quick Resume"
+            android:label="Null Switch — Quick Resume"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />

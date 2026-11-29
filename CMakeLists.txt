@@ -370,7 +370,7 @@ if (CXX_GCC OR CXX_CLANG)
     # Profile-Guided Optimization (PGO)
     option(YUZU_ENABLE_PGO_GENERATE "Build with profile generation for PGO" OFF)
     option(YUZU_ENABLE_PGO_USE "Build using PGO profile data" OFF)
-    set(YUZU_PGO_PROFILE_DIR "/data/data/dev.storm_switch/files/pgo" CACHE STRING "PGO profile output directory")
+    set(YUZU_PGO_PROFILE_DIR "/data/data/official.null.switch/files/pgo" CACHE STRING "PGO profile output directory")
     set(YUZU_PGO_PROFILE_PATH "" CACHE STRING "PGO merged profile data path (.profdata)")
 
     if (YUZU_ENABLE_PGO_GENERATE)
@@ -758,15 +758,15 @@ endif()
 
 # TODO: Icon/install handling n such should be put into dist/CMakeLists.txt
 if(ENABLE_QT AND UNIX AND NOT APPLE)
-    install(FILES "dist/dev.eden_emu.eden.desktop"
+    install(FILES "dist/official.null.switch.desktop"
         DESTINATION "share/applications")
-    install(FILES "dist/dev.eden_emu.eden.svg"
+    install(FILES "dist/official.null.switch.svg"
         DESTINATION "share/icons/hicolor/scalable/apps")
 
     # TODO: these files need to be updated.
-    install(FILES "dist/dev.eden_emu.eden.xml"
+    install(FILES "dist/official.null.switch.xml"
         DESTINATION "share/mime/packages")
-    install(FILES "dist/dev.eden_emu.eden.metainfo.xml"
+    install(FILES "dist/official.null.switch.metainfo.xml"
         DESTINATION "share/metainfo")
 endif()
 

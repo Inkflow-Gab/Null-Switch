@@ -22,9 +22,9 @@ DepsDialog::DepsDialog(QWidget* parent) : QDialog(parent), ui{std::make_unique<U
         QString desc;
     };
 
-    setWindowTitle(tr("Зависимости и компоненты STORM SWITCH"));
-    ui->labelEden->setText(tr("<html><head/><body><p><span style=\"font-size:28pt;\">Зависимости STORM SWITCH</span></p></body></html>"));
-    ui->labelInfo->setText(tr("<html><head/><body><p>Проекты и библиотеки с открытым исходным кодом, используемые в STORM SWITCH</p></body></html>"));
+    setWindowTitle(tr("Зависимости и компоненты Null Switch"));
+    ui->labelEden->setText(tr("<html><head/><body><p><span style=\"font-size:28pt;\">Зависимости Null Switch</span></p></body></html>"));
+    ui->labelInfo->setText(tr("<html><head/><body><p>Проекты и библиотеки с открытым исходным кодом, используемые в Null Switch</p></body></html>"));
 
     const std::vector<ProjectEntry> acknowledgements = {
         {tr("Eden Emulator Project и Camille LaVey"), QStringLiteral("https://git.eden-emu.dev/eden-emu/eden"), tr("Базовый форк эмулятора Switch")},

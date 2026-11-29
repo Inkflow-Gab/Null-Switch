@@ -280,16 +280,16 @@ CubebSink::CubebSink(std::string_view target_device_name) {
     if (prefer_opensles) {
         LOG_INFO(Audio_Sink, "Lenovo/ZUI device detected: prioritizing OpenSL ES over AAudio to prevent Dolby MMAP silence");
     }
-    if (cubeb_init(&ctx, "STORM SWITCH", first_backend) != CUBEB_OK) {
-        if (cubeb_init(&ctx, "STORM SWITCH", second_backend) != CUBEB_OK) {
-            if (cubeb_init(&ctx, "STORM SWITCH", nullptr) != CUBEB_OK) {
+    if (cubeb_init(&ctx, "Null Switch", first_backend) != CUBEB_OK) {
+        if (cubeb_init(&ctx, "Null Switch", second_backend) != CUBEB_OK) {
+            if (cubeb_init(&ctx, "Null Switch", nullptr) != CUBEB_OK) {
                 LOG_CRITICAL(Audio_Sink, "cubeb_init failed");
                 return;
             }
         }
     }
 #else
-    if (cubeb_init(&ctx, "STORM SWITCH", nullptr) != CUBEB_OK) {
+    if (cubeb_init(&ctx, "Null Switch", nullptr) != CUBEB_OK) {
         LOG_CRITICAL(Audio_Sink, "cubeb_init failed");
         return;
     }
@@ -464,9 +464,9 @@ u32 GetCubebLatency() {
     const bool prefer_opensles = ShouldPreferOpenSLESOnAndroid();
     const char* first_backend = prefer_opensles ? "opensles" : "aaudio";
     const char* second_backend = prefer_opensles ? "aaudio" : "opensles";
-    if (cubeb_init(&ctx, "STORM SWITCH Latency Getter", first_backend) != CUBEB_OK) {
-        if (cubeb_init(&ctx, "STORM SWITCH Latency Getter", second_backend) != CUBEB_OK) {
-            if (cubeb_init(&ctx, "STORM SWITCH Latency Getter", nullptr) != CUBEB_OK) {
+    if (cubeb_init(&ctx, "Null Switch Latency Getter", first_backend) != CUBEB_OK) {
+        if (cubeb_init(&ctx, "Null Switch Latency Getter", second_backend) != CUBEB_OK) {
+            if (cubeb_init(&ctx, "Null Switch Latency Getter", nullptr) != CUBEB_OK) {
                 LOG_CRITICAL(Audio_Sink, "cubeb_init failed");
                 return 10000u;
             }

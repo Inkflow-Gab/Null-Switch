@@ -129,7 +129,7 @@ void UserDataMigrator::ShowMigrationPrompt(QMainWindow* main_window) {
     using namespace QtCommon::StringLookup;
 
     MigrationDialog migration_prompt;
-    migration_prompt.setWindowTitle(QObject::tr("Миграция данных STORM SWITCH"));
+    migration_prompt.setWindowTitle(QObject::tr("Миграция данных Null Switch"));
 
     // mutually exclusive
     QButtonGroup* group = new QButtonGroup(&migration_prompt);
@@ -209,7 +209,7 @@ void UserDataMigrator::ShowMigrationPrompt(QMainWindow* main_window) {
 void UserDataMigrator::ShowMigrationCancelledMessage(QMainWindow* main_window) {
     ShowStyledMessageDialog(
         main_window,
-        QObject::tr("Миграция данных STORM SWITCH"),
+        QObject::tr("Миграция данных Null Switch"),
         QObject::tr("Вы можете вручную повторить этот запрос в любое время, удалив новую директорию конфигурации:\n\n%1")
             .arg(QString::fromStdString(Common::FS::GetEdenPathString(Common::FS::EdenPath::ConfigDir))),
         true);
@@ -219,7 +219,7 @@ void UserDataMigrator::MigrateUserData(QMainWindow* main_window, const bool clea
                                        const MigrationWorker::MigrationStrategy strategy) {
     // Create a dialog to let the user know it's migrating
     QProgressDialog* progress = new QProgressDialog(main_window);
-    progress->setWindowTitle(QObject::tr("Миграция данных STORM SWITCH"));
+    progress->setWindowTitle(QObject::tr("Миграция данных Null Switch"));
     progress->setLabelText(QObject::tr("Выполняется миграция данных, это может занять некоторое время..."));
     progress->setRange(0, 0);
     progress->setCancelButton(nullptr);
@@ -258,7 +258,7 @@ void UserDataMigrator::MigrateUserData(QMainWindow* main_window, const bool clea
                         progress->close();
                         ShowStyledMessageDialog(
                             main_window,
-                            QObject::tr("Миграция данных STORM SWITCH"),
+                            QObject::tr("Миграция данных Null Switch"),
                             QObject::tr("Миграция данных успешно завершена!\n%1").arg(success_text),
                             false);
 

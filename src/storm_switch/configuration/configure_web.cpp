@@ -67,7 +67,7 @@ void ConfigureWeb::changeEvent(QEvent* event) {
 
 void ConfigureWeb::RetranslateUI() {
     ui->retranslateUi(this);
-    ui->groupBoxWebConfig->setTitle(tr("Веб-сервис STORM SWITCH"));
+    ui->groupBoxWebConfig->setTitle(tr("Веб-сервис Null Switch"));
     ui->groupBoxNx2Online->setTitle(tr("Сервер Switch 2 Online / NPLN (playDB-CNT)"));
     ui->label_nx2_server->setText(tr("Сервер / IP (хост-заглушка):"));
     ui->label_nx2_hosts->setText(tr("Маски хостов:"));

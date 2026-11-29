@@ -94,7 +94,7 @@
                 android:background="@drawable/bg_storm_badge_capsule"
                 android:visibility="gone"
                 tools:visibility="visible"
-                tools:text="/storage/emulated/0/STORM SWITCH"
+                tools:text="/storage/emulated/0/Null Switch"
     android:breakStrategy="simple"
     android:hyphenationFrequency="none"/>
 
