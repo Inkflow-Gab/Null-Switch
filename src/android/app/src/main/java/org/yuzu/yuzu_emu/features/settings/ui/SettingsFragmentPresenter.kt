@@ -17,6 +17,7 @@ import android.os.Build
 import android.widget.Toast
 
 import org.yuzu.yuzu_emu.NativeLibrary
+import org.yuzu.yuzu_emu.utils.HardwareOptimizer
 import org.yuzu.yuzu_emu.updater.StormUpdateManager
 
 import org.yuzu.yuzu_emu.R
@@ -727,6 +728,22 @@ class SettingsFragmentPresenter(
     private fun addGraphicsSettings(sl: ArrayList<SettingsItem>) {
 
         sl.apply {
+
+            add(
+                RunnableSetting(
+                    titleId = R.string.auto_optimize,
+                    descriptionId = R.string.auto_optimize_description,
+                    isRunnable = !NativeLibrary.isRunning(),
+                    iconId = R.drawable.ic_tune
+                ) {
+                    val act = activity
+                    if (act != null) {
+                        HardwareOptimizer.showOptimizeDialog(act) {
+                            settingsViewModel.setShouldReloadSettingsList(true)
+                        }
+                    }
+                }
+            )
 
             add(IntSetting.PERFORMANCE_PRESET.key)
 

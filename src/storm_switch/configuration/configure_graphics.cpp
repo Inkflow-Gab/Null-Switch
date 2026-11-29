@@ -6,7 +6,16 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <functional>
+#include <fstream>
+#include <sstream>
+#include <thread>
 #include <vector>
+#ifdef _WIN32
+#include <windows.h>
+#endif
+#ifdef __APPLE__
+#include <sys/sysctl.h>
+#endif
 #include <QBoxLayout>
 #include <QCheckBox>
 #include <QColorDialog>
@@ -617,6 +626,108 @@ void ConfigureGraphics::Setup(const ConfigurationShared::Builder& builder) {
             set_preset(Settings::values.eco_frame_pacing, true);
             set_preset(Settings::values.smart_shader_throttle, true);
             set_preset(Settings::values.storm_lowend_turbo, true);
+        });
+
+    make_preset_btn(
+        QStringLiteral("presetBtnAutoOptimize"),
+        StormLang(QStringLiteral("⚡ Авто-оптимизация"), QStringLiteral("⚡ Auto-Optimize")),
+        StormLang(QStringLiteral("Определяет объём ОЗУ и количество ядер ЦП и применяет лучший профиль для высокого FPS без падений"),
+                  QStringLiteral("Detects your RAM and CPU cores and applies the best profile for high FPS with no frame drops")),
+        [set_preset, this]() {
+            // Detect total physical RAM (GB)
+            double ram_gb = 8.0;
+#ifdef _WIN32
+            MEMORYSTATUSEX mem_status{};
+            mem_status.dwLength = sizeof(MEMORYSTATUSEX);
+            if (GlobalMemoryStatusEx(&mem_status)) {
+                ram_gb = static_cast<double>(mem_status.ullTotalPhys) / (1024.0 * 1024.0 * 1024.0);
+            }
+#elif defined(__APPLE__)
+            uint64_t memsize = 0;
+            size_t len = sizeof(memsize);
+            if (sysctlbyname("hw.memsize", &memsize, &len, nullptr, 0) == 0) {
+                ram_gb = static_cast<double>(memsize) / (1024.0 * 1024.0 * 1024.0);
+            }
+#else
+            std::ifstream meminfo(QStringLiteral("/proc/meminfo").toStdString());
+            std::string line;
+            while (std::getline(meminfo, line)) {
+                if (line.rfind("MemTotal:", 0) == 0) {
+                    std::istringstream iss(line.substr(9));
+                    double kb = 0.0;
+                    if (iss >> kb) {
+                        ram_gb = kb / (1024.0 * 1024.0);
+                    }
+                    break;
+                }
+            }
+#endif
+            const unsigned int cores = std::thread::hardware_concurrency();
+
+            // Anti-stutter baseline for every tier
+            set_preset(Settings::values.use_asynchronous_shaders, true);
+            set_preset(Settings::values.async_presentation, true);
+            set_preset(Settings::values.use_asynchronous_gpu_emulation, true);
+            set_preset(Settings::values.use_disk_shader_cache, true);
+            set_preset(Settings::values.use_reactive_flushing, false);
+
+            QString tier_name;
+            if (ram_gb >= 12.0 && cores >= 8) {
+                tier_name = StormLang(QStringLiteral("Ультра (макс. качество)"),
+                                      QStringLiteral("Ultra (max quality)"));
+                set_preset(Settings::values.resolution_setup, Settings::ResolutionSetup::Res2X);
+                set_preset(Settings::values.gpu_accuracy, Settings::GpuAccuracy::High);
+                set_preset(Settings::values.anti_aliasing, Settings::AntiAliasing::Smaa);
+                set_preset(Settings::values.scaling_filter, Settings::ScalingFilter::Fsr);
+                set_preset(Settings::values.enable_frame_skipping, false);
+                set_preset(Settings::values.dynamic_performance_scaler, false);
+                set_preset(Settings::values.use_fast_gpu_time, false);
+                set_preset(Settings::values.storm_lowend_turbo, false);
+                set_preset(Settings::values.memory_layout_mode, Settings::MemoryLayout::Memory_8Gb);
+            } else if (ram_gb >= 8.0) {
+                tier_name = StormLang(QStringLiteral("Высокий (качество + FPS)"),
+                                      QStringLiteral("High (quality + FPS)"));
+                set_preset(Settings::values.resolution_setup, Settings::ResolutionSetup::Res3_2X);
+                set_preset(Settings::values.gpu_accuracy, Settings::GpuAccuracy::Normal);
+                set_preset(Settings::values.anti_aliasing, Settings::AntiAliasing::Fxaa);
+                set_preset(Settings::values.scaling_filter, Settings::ScalingFilter::Fsr);
+                set_preset(Settings::values.enable_frame_skipping, false);
+                set_preset(Settings::values.dynamic_performance_scaler, true);
+                set_preset(Settings::values.use_fast_gpu_time, false);
+                set_preset(Settings::values.storm_lowend_turbo, false);
+                set_preset(Settings::values.memory_layout_mode, Settings::MemoryLayout::Memory_8Gb);
+            } else if (ram_gb >= 6.0) {
+                tier_name = StormLang(QStringLiteral("Средний (баланс)"),
+                                      QStringLiteral("Medium (balanced)"));
+                set_preset(Settings::values.resolution_setup, Settings::ResolutionSetup::Res1X);
+                set_preset(Settings::values.gpu_accuracy, Settings::GpuAccuracy::Normal);
+                set_preset(Settings::values.anti_aliasing, Settings::AntiAliasing::Fxaa);
+                set_preset(Settings::values.scaling_filter, Settings::ScalingFilter::Fsr);
+                set_preset(Settings::values.enable_frame_skipping, true);
+                set_preset(Settings::values.dynamic_performance_scaler, true);
+                set_preset(Settings::values.use_fast_gpu_time, true);
+                set_preset(Settings::values.storm_lowend_turbo, false);
+                set_preset(Settings::values.memory_layout_mode, Settings::MemoryLayout::Memory_6Gb);
+            } else {
+                tier_name = StormLang(QStringLiteral("Низкий (макс. FPS)"),
+                                      QStringLiteral("Low (max FPS)"));
+                set_preset(Settings::values.resolution_setup, Settings::ResolutionSetup::Res3_4X);
+                set_preset(Settings::values.gpu_accuracy, Settings::GpuAccuracy::Low);
+                set_preset(Settings::values.anti_aliasing, Settings::AntiAliasing::None);
+                set_preset(Settings::values.enable_frame_skipping, true);
+                set_preset(Settings::values.dynamic_performance_scaler, true);
+                set_preset(Settings::values.use_fast_gpu_time, true);
+                set_preset(Settings::values.storm_lowend_turbo, true);
+                set_preset(Settings::values.memory_layout_mode, Settings::MemoryLayout::Memory_4Gb);
+            }
+
+            QMessageBox::information(
+                this,
+                StormLang(QStringLiteral("Авто-оптимизация"), QStringLiteral("Auto-Optimize")),
+                StormLang(QStringLiteral("ОЗУ: %1 ГБ\nЯдер ЦП: %2\n\nПрименён профиль: %3\n\nНастройки подобраны для высокого FPS без падений кадров.")
+                              .arg(QString::number(ram_gb, 'f', 1), QString::number(cores), tier_name),
+                          QStringLiteral("RAM: %1 GB\nCPU cores: %2\n\nApplied profile: %3\n\nSettings tuned for high FPS with no frame drops.")
+                              .arg(QString::number(ram_gb, 'f', 1), QString::number(cores), tier_name)));
         });
 
     presets_vbox->addLayout(presets_hbox);

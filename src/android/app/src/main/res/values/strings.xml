@@ -2925,6 +2925,14 @@ Atmosphere DMNT VM Cheat Engine: Active (60Hz / I-Cache Sync)</string>
     <string name="performance_preset_quality">🚀 Maximum Quality</string>
     <string name="performance_preset_custom">⚙️ Custom</string>
     <string name="performance_preset_applied">Performance preset applied</string>
+    <string name="auto_optimize">⚡ Auto-Optimize for my device</string>
+    <string name="auto_optimize_description">Detects your RAM, CPU and GPU and applies the best settings for high FPS with no frame drops</string>
+    <string name="auto_optimize_dialog_message">Device: %1$s\nRAM: %2$s GB\nCPU: %3$s cores (%4$s big cores)\n\nRecommended profile: %5$s\n\nThis will tune resolution, GPU accuracy, frame skipping and dynamic scaling for smooth gameplay. Some changes take effect after restarting the app.</string>
+    <string name="auto_optimize_tier_low">Low (max FPS)</string>
+    <string name="auto_optimize_tier_medium">Medium (balanced)</string>
+    <string name="auto_optimize_tier_high">High (quality + FPS)</string>
+    <string name="auto_optimize_tier_ultra">Ultra (max quality)</string>
+    <string name="auto_optimize_applied">Optimal settings applied for your device!</string>
     <string name="setting_conflict_warning">Setting Conflict Detected</string>
     <string name="setting_conflict_fix">Fix</string>
     <string name="profile_override_badge">game fix profile</string>
