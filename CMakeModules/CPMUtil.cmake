@@ -164,7 +164,13 @@ function(get_package_url)
 
     set(${ARG_URL_OUT} "${url}")
 
-    return(PROPAGATE ${ARG_URL_OUT} ${ARG_GIT_URL_OUT})
+    # return(PROPAGATE ...) needs CMake 3.25+; use PARENT_SCOPE so the
+    # bundled CMake 3.22.1 used by Android Gradle builds works too.
+    set(${ARG_URL_OUT} "${${ARG_URL_OUT}}" PARENT_SCOPE)
+    if (DEFINED ARG_GIT_URL_OUT)
+        set(${ARG_GIT_URL_OUT} "${${ARG_GIT_URL_OUT}}" PARENT_SCOPE)
+    endif()
+    return()
 endfunction()
 
 # Get a package's cache path.
@@ -174,7 +180,9 @@ function(get_cache_path package key out)
     # TODO: Figure out a sln to CPM_SOURCE_CACHE; CPMConfig.cmake?
     set(${out} ${CPM_SOURCE_CACHE}/${lower_name}/${key})
 
-    return(PROPAGATE ${out})
+    # return(PROPAGATE ...) needs CMake 3.25+; PARENT_SCOPE works everywhere.
+    set(${out} "${${out}}" PARENT_SCOPE)
+    return()
 endfunction()
 
 # Download a URL to file, with a sha512 hash
@@ -415,7 +423,9 @@ endfunction()
 # Get absolute path to cpmfile
 function(get_cpmfile_path out)
     file(REAL_PATH ${CPMUTIL_JSON_FILE} ${out})
-    return(PROPAGATE ${out})
+    # return(PROPAGATE ...) needs CMake 3.25+; PARENT_SCOPE works everywhere.
+    set(${out} "${${out}}" PARENT_SCOPE)
+    return()
 endfunction()
 
 # idk
