@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:defaultFocusHighlightEnabled="false"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:focusedByDefault="true"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:gravity="center"
+        android:text="@string/mapping_press_prompt"
+        android:textColor="#38BDF8"
+        android:textSize="13sp"
+        android:textStyle="bold"
+    android:breakStrategy="simple"
+    android:hyphenationFrequency="none"/>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/image_stick_animation"
+            android:layout_width="@dimen/mapping_anim_size"
+            android:layout_height="@dimen/mapping_anim_size"
+            tools:src="@drawable/stick_two_direction_anim" />
+
+        <ImageView
+            android:id="@+id/image_button_animation"
+            android:layout_width="@dimen/mapping_anim_size"
+            android:layout_height="@dimen/mapping_anim_size"
+            android:layout_marginStart="48dp"
+            tools:src="@drawable/button_anim" />
+    </LinearLayout>
+
+</LinearLayout>

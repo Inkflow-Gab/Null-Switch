@@ -1,0 +1,792 @@
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+// SPDX-FileCopyrightText: Copyright 2023 yuzu Emulator Project
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+#include <chrono>
+#include <thread>
+#include "common/settings.h"
+#include "common/thread.h"
+#include "core/frontend/emu_window.h"
+#ifdef HAS_LSFG
+#include "video_core/renderer_vulkan/present/lsfg_common.h"
+#endif
+#include "video_core/renderer_vulkan/vk_present_manager.h"
+#include "video_core/renderer_vulkan/vk_scheduler.h"
+#include "video_core/renderer_vulkan/vk_swapchain.h"
+#include "video_core/vulkan_common/vulkan_device.h"
+#include "video_core/vulkan_common/vulkan_surface.h"
+#include "video_core/vulkan_common/vulkan_wrapper.h"
+
+namespace Vulkan {
+
+
+namespace {
+
+constexpr size_t MAX_FRAMES_IN_FLIGHT = 7;
+#ifdef HAS_LSFG
+static_assert(MAX_FRAMES_IN_FLIGHT <= LSFG_MAX_TARGETS);
+#endif
+
+bool CanStoreToFrame(const vk::PhysicalDevice& physical_device, VkFormat format) {
+    const VkFormatProperties props{physical_device.GetFormatProperties(format)};
+    return (props.optimalTilingFeatures & VK_FORMAT_FEATURE_STORAGE_IMAGE_BIT) != 0;
+}
+
+bool CanBlitToSwapchain(const vk::PhysicalDevice& physical_device, VkFormat format) {
+    const VkFormatProperties props{physical_device.GetFormatProperties(format)};
+    return (props.optimalTilingFeatures & VK_FORMAT_FEATURE_BLIT_DST_BIT);
+}
+
+[[nodiscard]] VkImageSubresourceLayers MakeImageSubresourceLayers() {
+    return VkImageSubresourceLayers{
+        .aspectMask = VK_IMAGE_ASPECT_COLOR_BIT,
+        .mipLevel = 0,
+        .baseArrayLayer = 0,
+        .layerCount = 1,
+    };
+}
+
+[[nodiscard]] VkImageBlit MakeImageBlit(s32 frame_width, s32 frame_height, s32 swapchain_width,
+                                        s32 swapchain_height) {
+    return VkImageBlit{
+        .srcSubresource = MakeImageSubresourceLayers(),
+        .srcOffsets =
+            {
+                {
+                    .x = 0,
+                    .y = 0,
+                    .z = 0,
+                },
+                {
+                    .x = frame_width,
+                    .y = frame_height,
+                    .z = 1,
+                },
+            },
+        .dstSubresource = MakeImageSubresourceLayers(),
+        .dstOffsets =
+            {
+                {
+                    .x = 0,
+                    .y = 0,
+                    .z = 0,
+                },
+                {
+                    .x = swapchain_width,
+                    .y = swapchain_height,
+                    .z = 1,
+                },
+            },
+    };
+}
+
+[[nodiscard]] VkImageCopy MakeImageCopy(u32 frame_width, u32 frame_height, u32 swapchain_width,
+                                        u32 swapchain_height) {
+    return VkImageCopy{
+        .srcSubresource = MakeImageSubresourceLayers(),
+        .srcOffset =
+            {
+                .x = 0,
+                .y = 0,
+                .z = 0,
+            },
+        .dstSubresource = MakeImageSubresourceLayers(),
+        .dstOffset =
+            {
+                .x = 0,
+                .y = 0,
+                .z = 0,
+            },
+        .extent =
+            {
+                .width = (std::min)(frame_width, swapchain_width),
+                .height = (std::min)(frame_height, swapchain_height),
+                .depth = 1,
+            },
+    };
+}
+
+} // Anonymous namespace
+
+PresentManager::PresentManager(const vk::Instance& instance_,
+                               Core::Frontend::EmuWindow& render_window_,
+                               const Device& device_,
+                               MemoryAllocator& memory_allocator_,
+                               Scheduler& scheduler_,
+                               Swapchain& swapchain_,
+                               vk::SurfaceKHR& surface_)
+    : instance{instance_}
+    , render_window{render_window_}
+    , device{device_}
+    , memory_allocator{memory_allocator_}
+    , scheduler{scheduler_}
+    , swapchain{swapchain_}
+    , surface{surface_}
+    , blit_supported{CanBlitToSwapchain(device.GetPhysical(), swapchain.GetImageViewFormat())}
+    , storage_supported{CanStoreToFrame(device.GetPhysical(), swapchain.GetImageFormat())}
+    , use_present_thread{Settings::values.async_presentation.GetValue()}
+{
+    last_frame_gen_enabled = Settings::values.frame_gen.GetValue() || Settings::values.enable_frame_interpolation.GetValue();
+    SetImageCount();
+
+    auto& dld = device.GetLogical();
+    cmdpool = dld.CreateCommandPool({
+        .sType = VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO,
+        .pNext = nullptr,
+        .flags =
+            VK_COMMAND_POOL_CREATE_TRANSIENT_BIT | VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT,
+        .queueFamilyIndex = device.GetGraphicsFamily(),
+    });
+    auto cmdbuffers = cmdpool.Allocate(image_count);
+
+    frames.reserve(MAX_FRAMES_IN_FLIGHT);
+    frames.resize(image_count);
+    for (u32 i = 0; i < frames.size(); i++) {
+        Frame& frame = frames[i];
+        frame.index = i;
+        frame.cmdbuf = vk::CommandBuffer{cmdbuffers[i], device.GetDispatchLoader()};
+        frame.render_ready = dld.CreateSemaphore({
+            .sType = VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO,
+            .pNext = nullptr,
+            .flags = 0,
+        });
+        frame.present_done = dld.CreateFence({
+            .sType = VK_STRUCTURE_TYPE_FENCE_CREATE_INFO,
+            .pNext = nullptr,
+            .flags = VK_FENCE_CREATE_SIGNALED_BIT,
+        });
+        free_queue.push_back(&frame);
+    }
+
+    if (use_present_thread) {
+        present_thread = std::jthread([this](std::stop_token token) { PresentThread(token); });
+    }
+}
+
+PresentManager::~PresentManager() {
+    if (use_present_thread) {
+        present_thread.request_stop();
+        {
+            std::unique_lock lock{queue_mutex};
+            frame_cv.notify_all();
+        }
+        if (present_thread.joinable()) {
+            present_thread.join();
+        }
+    }
+}
+
+Frame* PresentManager::GetRenderFrame() {
+
+    // Wait for free presentation frames
+    std::unique_lock lock{free_mutex};
+    free_cv.wait(lock, [this] { return !free_queue.empty(); });
+
+    // Take the frame from the queue
+    Frame* frame = free_queue.front();
+    free_queue.pop_front();
+
+    // Wait for the presentation to be finished so all frame resources are free
+    if (frame->is_submitted) {
+        frame->present_done.Wait();
+        frame->present_done.Reset();
+        frame->is_submitted = false;
+    }
+
+    return frame;
+}
+
+void PresentManager::Present(Frame* frame) {
+    if (use_present_thread) {
+        scheduler.Record([this, frame](vk::CommandBuffer) {
+            std::unique_lock lock{queue_mutex};
+            present_queue.push_back(frame);
+            frame_cv.notify_one();
+        });
+    } else {
+        scheduler.WaitWorker();
+        CopyToSwapchain(frame);
+        std::scoped_lock fl{free_mutex};
+        free_queue.push_back(frame);
+        free_cv.notify_one();
+    }
+}
+
+size_t PresentManager::MaxExtraFrames() const {
+    return image_count - 1;
+}
+
+void PresentManager::RecreateFrame(Frame* frame, u32 width, u32 height, VkFormat image_view_format,
+                                   VkRenderPass rd) {
+    auto& dld = device.GetLogical();
+
+    frame->width = width;
+    frame->height = height;
+
+    const VkImageUsageFlags storage_usage =
+        storage_supported ? static_cast<VkImageUsageFlags>(VK_IMAGE_USAGE_STORAGE_BIT) : 0;
+
+    frame->image = memory_allocator.CreateImage({
+        .sType = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO,
+        .pNext = nullptr,
+        .flags = VK_IMAGE_CREATE_MUTABLE_FORMAT_BIT | VK_IMAGE_CREATE_EXTENDED_USAGE_BIT,
+        .imageType = VK_IMAGE_TYPE_2D,
+        .format = swapchain.GetImageFormat(),
+        .extent =
+            {
+                .width = width,
+                .height = height,
+                .depth = 1,
+            },
+        .mipLevels = 1,
+        .arrayLayers = 1,
+        .samples = VK_SAMPLE_COUNT_1_BIT,
+        .tiling = VK_IMAGE_TILING_OPTIMAL,
+        .usage = VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT |
+                 VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_SAMPLED_BIT | storage_usage,
+        .sharingMode = VK_SHARING_MODE_EXCLUSIVE,
+        .queueFamilyIndexCount = 0,
+        .pQueueFamilyIndices = nullptr,
+        .initialLayout = VK_IMAGE_LAYOUT_UNDEFINED,
+    });
+
+    frame->image_view = dld.CreateImageView({
+        .sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO,
+        .pNext = nullptr,
+        .flags = 0,
+        .image = *frame->image,
+        .viewType = VK_IMAGE_VIEW_TYPE_2D,
+        .format = image_view_format,
+        .components =
+            {
+                .r = VK_COMPONENT_SWIZZLE_IDENTITY,
+                .g = VK_COMPONENT_SWIZZLE_IDENTITY,
+                .b = VK_COMPONENT_SWIZZLE_IDENTITY,
+                .a = VK_COMPONENT_SWIZZLE_IDENTITY,
+            },
+        .subresourceRange =
+            {
+                .aspectMask = VK_IMAGE_ASPECT_COLOR_BIT,
+                .baseMipLevel = 0,
+                .levelCount = 1,
+                .baseArrayLayer = 0,
+                .layerCount = 1,
+            },
+    });
+
+    frame->storage_view = vk::ImageView{};
+    if (storage_supported) {
+        frame->storage_view = dld.CreateImageView({
+            .sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO,
+            .pNext = nullptr,
+            .flags = 0,
+            .image = *frame->image,
+            .viewType = VK_IMAGE_VIEW_TYPE_2D,
+            .format = swapchain.GetImageFormat(),
+            .components =
+                {
+                    .r = VK_COMPONENT_SWIZZLE_IDENTITY,
+                    .g = VK_COMPONENT_SWIZZLE_IDENTITY,
+                    .b = VK_COMPONENT_SWIZZLE_IDENTITY,
+                    .a = VK_COMPONENT_SWIZZLE_IDENTITY,
+                },
+            .subresourceRange =
+                {
+                    .aspectMask = VK_IMAGE_ASPECT_COLOR_BIT,
+                    .baseMipLevel = 0,
+                    .levelCount = 1,
+                    .baseArrayLayer = 0,
+                    .layerCount = 1,
+                },
+        });
+    }
+
+    const VkImageView image_view{*frame->image_view};
+    frame->framebuffer = dld.CreateFramebuffer({
+        .sType = VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO,
+        .pNext = nullptr,
+        .flags = 0,
+        .renderPass = rd,
+        .attachmentCount = 1,
+        .pAttachments = &image_view,
+        .width = width,
+        .height = height,
+        .layers = 1,
+    });
+}
+
+void PresentManager::WaitPresent() {
+    if (!use_present_thread) {
+        return;
+    }
+
+    // Wait for the present queue to be empty
+    {
+        std::unique_lock queue_lock{queue_mutex};
+        frame_cv.wait(queue_lock, [this] { return present_queue.empty(); });
+    }
+
+    // The above condition will be satisfied when the last frame is taken from the queue.
+    // To ensure that frame has been presented as well take hold of the swapchain
+    // mutex.
+    std::scoped_lock swapchain_lock{swapchain_mutex};
+}
+
+void PresentManager::PresentThread(std::stop_token token) {
+    Common::SetCurrentThreadName("VulkanPresent");
+    Common::SetCurrentThreadPriority(Common::ThreadPriority::High);
+    Common::SetCurrentThreadToPerformanceCores();
+    while (!token.stop_requested()) {
+        std::unique_lock lock{queue_mutex};
+        // Wait for presentation frames
+        frame_cv.wait(lock, token, [this] { return !present_queue.empty(); });
+        if (!token.stop_requested()) {
+            // Take the frame and notify anyone waiting
+            Frame* frame = present_queue.front();
+            present_queue.pop_front();
+            frame_cv.notify_one();
+
+            // By exchanging the lock ownership we take the swapchain lock
+            // before the queue lock goes out of scope. This way the swapchain
+            // lock in WaitPresent is guaranteed to occur after here.
+            std::exchange(lock, std::unique_lock{swapchain_mutex});
+
+            CopyToSwapchain(frame);
+
+            // Free the frame for reuse
+            std::scoped_lock fl{free_mutex};
+            free_queue.push_back(frame);
+            free_cv.notify_one();
+        }
+    }
+}
+
+void PresentManager::RecreateSwapchain(Frame* frame) {
+    const auto& layout = render_window.GetFramebufferLayout();
+    const u32 target_w = (layout.width > 0) ? layout.width : (frame ? frame->width : 0);
+    const u32 target_h = (layout.height > 0) ? layout.height : (frame ? frame->height : 0);
+    swapchain.Create(*surface, target_w, target_h); // Pass raw pointer
+#ifdef __ANDROID__
+    const auto actual_extent = swapchain.GetExtent();
+    if (actual_extent.width > 0 && actual_extent.height > 0 &&
+        (actual_extent.width != layout.width || actual_extent.height != layout.height)) {
+        render_window.UpdateCurrentFramebufferLayout(actual_extent.width, actual_extent.height);
+    }
+#endif
+    if (swapchain.GetImageViewFormat() != VK_FORMAT_UNDEFINED) {
+        blit_supported = CanBlitToSwapchain(device.GetPhysical(), swapchain.GetImageViewFormat());
+    }
+    if (swapchain.GetImageFormat() != VK_FORMAT_UNDEFINED) {
+        storage_supported = CanStoreToFrame(device.GetPhysical(), swapchain.GetImageFormat());
+    }
+    SetImageCount();
+}
+
+void PresentManager::SetImageCount() {
+    // We cannot have more than 7 images in flight at any given time.
+    // FRAMES_IN_FLIGHT is 8, and the cache TICKS_TO_DESTROY is 8.
+    // Mali drivers will give us 6.
+    if (Settings::values.frame_gen.GetValue() || Settings::values.enable_frame_interpolation.GetValue()) {
+        const size_t generations = Settings::FrameGenMaxGenerations();
+        const size_t queued_composites = Settings::values.frame_gen_queue_target.GetValue() + 1;
+        image_count =
+            std::clamp<size_t>((generations + 1) * queued_composites, swapchain.GetImageCount(),
+                               MAX_FRAMES_IN_FLIGHT);
+        // Clamp images-in-flight safely on Mali and tile-based mobile GPUs
+        if (device.GetDriverID() == VK_DRIVER_ID_ARM_PROPRIETARY || device.IsTiler()) {
+            image_count = std::min(image_count, size_t{6});
+        }
+    } else {
+        const size_t min_count = use_present_thread ? 4ULL : swapchain.GetImageCount();
+        const size_t target_count = use_present_thread ? (swapchain.GetImageCount() + 1) : swapchain.GetImageCount();
+        image_count = std::clamp<size_t>((std::max)(target_count, min_count), swapchain.GetImageCount(), MAX_FRAMES_IN_FLIGHT);
+#ifdef __ANDROID__
+        if (use_present_thread && Settings::values.vsync_mode.GetValue() == Settings::VSyncMode::Mailbox) {
+            image_count = std::min(image_count, size_t{2});
+        }
+#endif
+    }
+
+    if (frames.size() < image_count && cmdpool) {
+        std::unique_lock lock{free_mutex};
+        const size_t old_size = frames.size();
+        const size_t diff = image_count - old_size;
+        auto& dld = device.GetLogical();
+        auto cmdbuffers = cmdpool.Allocate(diff);
+        for (size_t i = 0; i < diff; i++) {
+            const size_t idx = old_size + i;
+            frames.emplace_back();
+            Frame& frame = frames.back();
+            frame.index = static_cast<u32>(idx);
+            frame.cmdbuf = vk::CommandBuffer{cmdbuffers[i], device.GetDispatchLoader()};
+            frame.render_ready = dld.CreateSemaphore({
+                .sType = VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO,
+                .pNext = nullptr,
+                .flags = 0,
+            });
+            frame.present_done = dld.CreateFence({
+                .sType = VK_STRUCTURE_TYPE_FENCE_CREATE_INFO,
+                .pNext = nullptr,
+                .flags = VK_FENCE_CREATE_SIGNALED_BIT,
+            });
+            free_queue.push_back(&frame);
+        }
+        free_cv.notify_all();
+    }
+}
+
+void PresentManager::DrainSkippedFrame(Frame* frame) {
+    if (!frame || scheduler.IsLost()) {
+        return;
+    }
+    vk::CommandBuffer cmdbuf{frame->cmdbuf};
+    cmdbuf.Begin({
+        .sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO,
+        .pNext = nullptr,
+        .flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT,
+        .pInheritanceInfo = nullptr,
+    });
+    cmdbuf.End();
+    const VkSemaphore wait_sem = *frame->render_ready;
+    static constexpr VkPipelineStageFlags wait_stage = VK_PIPELINE_STAGE_ALL_COMMANDS_BIT;
+    const VkSubmitInfo submit_info{
+        .sType = VK_STRUCTURE_TYPE_SUBMIT_INFO,
+        .pNext = nullptr,
+        .waitSemaphoreCount = 1,
+        .pWaitSemaphores = &wait_sem,
+        .pWaitDstStageMask = &wait_stage,
+        .commandBufferCount = 1,
+        .pCommandBuffers = cmdbuf.address(),
+        .signalSemaphoreCount = 0,
+        .pSignalSemaphores = nullptr,
+    };
+    std::scoped_lock submit_lock{scheduler.submit_mutex};
+    if (device.GetGraphicsQueue().Submit(submit_info, *frame->present_done) == VK_SUCCESS) {
+        frame->is_submitted = true;
+    }
+}
+
+void PresentManager::CopyToSwapchain(Frame* frame) {
+    if (Settings::values.enable_frame_skipping.GetValue()) {
+        static u32 skip_counter = 0;
+        if ((++skip_counter % 2) != 0) {
+            vk::CommandBuffer cmdbuf{frame->cmdbuf};
+            cmdbuf.Begin({
+                .sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO,
+                .flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT,
+            });
+            cmdbuf.End();
+            const VkSemaphore wait_sem = *frame->render_ready;
+            static constexpr VkPipelineStageFlags wait_stage = VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT;
+            const VkSubmitInfo submit_info{
+                .sType = VK_STRUCTURE_TYPE_SUBMIT_INFO,
+                .waitSemaphoreCount = 1U,
+                .pWaitSemaphores = &wait_sem,
+                .pWaitDstStageMask = &wait_stage,
+                .commandBufferCount = 1U,
+                .pCommandBuffers = cmdbuf.address(),
+            };
+            {
+                std::scoped_lock submit_lock{scheduler.submit_mutex};
+                if (device.GetGraphicsQueue().Submit(submit_info, *frame->present_done) == VK_SUCCESS) {
+                    frame->is_submitted = true;
+                    return;
+                }
+            }
+        }
+    }
+
+    const bool current_fg = Settings::values.frame_gen.GetValue() || Settings::values.enable_frame_interpolation.GetValue();
+    bool requires_recreation = (current_fg != last_frame_gen_enabled) || surface_was_lost || !surface;
+    if (current_fg != last_frame_gen_enabled) {
+        last_frame_gen_enabled = current_fg;
+    }
+
+    int retry_count = 0;
+    while (true) {
+        if (scheduler.IsLost()) {
+            return;
+        }
+        if (use_present_thread && present_thread.get_stop_token().stop_requested()) {
+            return;
+        }
+#ifdef __ANDROID__
+        if (render_window.GetWindowInfo().render_surface == nullptr) {
+            surface_was_lost = true;
+            DrainSkippedFrame(frame);
+            return;
+        }
+#endif
+        try {
+            // Recreate surface and swapchain if needed.
+            if (requires_recreation) {
+#ifdef __ANDROID__
+                // Must tear down existing VkSwapchainKHR and VkSurfaceKHR BEFORE calling
+                // vkCreateAndroidSurfaceKHR, because Android allows only one connected Vulkan
+                // surface per ANativeWindow (otherwise VK_ERROR_INITIALIZATION_FAILED is thrown).
+                device.GetLogical().WaitIdle();
+                swapchain.Create(nullptr, 0, 0);
+                surface.reset();
+                if (render_window.GetWindowInfo().render_surface == nullptr) {
+                    surface_was_lost = true;
+                    DrainSkippedFrame(frame);
+                    return;
+                }
+                surface = CreateSurface(instance, render_window.GetWindowInfo());
+#endif
+                RecreateSwapchain(frame);
+                requires_recreation = false;
+                surface_was_lost = false;
+            }
+
+            // Draw to swapchain.
+            return CopyToSwapchainImpl(frame);
+        } catch (const vk::Exception& except) {
+            const auto res = except.GetResult();
+            if (res == VK_ERROR_DEVICE_LOST) {
+                LOG_CRITICAL(Render_Vulkan, "STORM Vulkan Device Recovery: Device lost detected, stopping present thread safely...");
+                return;
+            }
+            requires_recreation = true;
+            surface_was_lost = true;
+            if (++retry_count >= 3) {
+                LOG_WARNING(Render_Vulkan, "Deferring frame presentation until Android surface stabilizes ({})", except.what());
+                DrainSkippedFrame(frame);
+                return;
+            }
+            if (res != VK_ERROR_SURFACE_LOST_KHR &&
+                res != VK_ERROR_OUT_OF_DATE_KHR &&
+                res != VK_SUBOPTIMAL_KHR &&
+                res != VK_ERROR_NATIVE_WINDOW_IN_USE_KHR) {
+                LOG_ERROR(Render_Vulkan, "Unexpected Vulkan exception in present: {}", except.what());
+                std::this_thread::sleep_for(std::chrono::milliseconds(8));
+            }
+        }
+    }
+}
+
+void PresentManager::CopyToSwapchainImpl(Frame* frame) {
+
+    // If the size of the incoming frames has changed, recreate the swapchain
+    // to account for that.
+    const bool current_fg_impl = Settings::values.frame_gen.GetValue() || Settings::values.enable_frame_interpolation.GetValue();
+    const bool fg_changed = (current_fg_impl != last_frame_gen_enabled);
+    if (fg_changed) {
+        last_frame_gen_enabled = current_fg_impl;
+    }
+    const bool is_suboptimal = swapchain.NeedsRecreation() || fg_changed;
+    const auto& fb_layout = render_window.GetFramebufferLayout();
+    const u32 target_w = (fb_layout.width > 0) ? fb_layout.width : frame->width;
+    const u32 target_h = (fb_layout.height > 0) ? fb_layout.height : frame->height;
+    const bool size_changed = swapchain.GetWidth() != target_w || swapchain.GetHeight() != target_h;
+    if (is_suboptimal || size_changed) {
+        RecreateSwapchain(frame);
+    }
+
+    while (swapchain.AcquireNextImage(!use_present_thread)) {
+        RecreateSwapchain(frame);
+    }
+
+    const VkExtent2D extent = swapchain.GetExtent();
+#ifdef __ANDROID__
+    if (extent.width > 0 && extent.height > 0) {
+        const auto& cur_layout = render_window.GetFramebufferLayout();
+        if (extent.width != cur_layout.width || extent.height != cur_layout.height) {
+            render_window.UpdateCurrentFramebufferLayout(extent.width, extent.height);
+        }
+    }
+#endif
+
+    vk::CommandBuffer cmdbuf{frame->cmdbuf};
+    cmdbuf.Begin({
+        .sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO,
+        .pNext = nullptr,
+        .flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT,
+        .pInheritanceInfo = nullptr,
+    });
+
+    const VkImage image{swapchain.CurrentImage()};
+    const std::array pre_barriers{
+        VkImageMemoryBarrier{
+            .sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER,
+            .pNext = nullptr,
+            .srcAccessMask = 0,
+            .dstAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT,
+            .oldLayout = VK_IMAGE_LAYOUT_UNDEFINED,
+            .newLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
+            .srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
+            .dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
+            .image = image,
+            .subresourceRange{
+                .aspectMask = VK_IMAGE_ASPECT_COLOR_BIT,
+                .baseMipLevel = 0,
+                .levelCount = 1,
+                .baseArrayLayer = 0,
+                .layerCount = VK_REMAINING_ARRAY_LAYERS,
+            },
+        },
+        VkImageMemoryBarrier{
+            .sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER,
+            .pNext = nullptr,
+            .srcAccessMask = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT,
+            .dstAccessMask = VK_ACCESS_TRANSFER_READ_BIT,
+            .oldLayout = VK_IMAGE_LAYOUT_GENERAL,
+            .newLayout = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
+            .srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
+            .dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
+            .image = *frame->image,
+            .subresourceRange{
+                .aspectMask = VK_IMAGE_ASPECT_COLOR_BIT,
+                .baseMipLevel = 0,
+                .levelCount = 1,
+                .baseArrayLayer = 0,
+                .layerCount = VK_REMAINING_ARRAY_LAYERS,
+            },
+        },
+    };
+    const std::array post_barriers{
+        VkImageMemoryBarrier{
+            .sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER,
+            .pNext = nullptr,
+            .srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT,
+            .dstAccessMask = VK_ACCESS_MEMORY_READ_BIT,
+            .oldLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
+            .newLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR,
+            .srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
+            .dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
+            .image = image,
+            .subresourceRange{
+                .aspectMask = VK_IMAGE_ASPECT_COLOR_BIT,
+                .baseMipLevel = 0,
+                .levelCount = 1,
+                .baseArrayLayer = 0,
+                .layerCount = VK_REMAINING_ARRAY_LAYERS,
+            },
+        },
+        VkImageMemoryBarrier{
+            .sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER,
+            .pNext = nullptr,
+            .srcAccessMask = VK_ACCESS_TRANSFER_READ_BIT,
+            .dstAccessMask = VK_ACCESS_MEMORY_WRITE_BIT,
+            .oldLayout = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
+            .newLayout = VK_IMAGE_LAYOUT_GENERAL,
+            .srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
+            .dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
+            .image = *frame->image,
+            .subresourceRange{
+                .aspectMask = VK_IMAGE_ASPECT_COLOR_BIT,
+                .baseMipLevel = 0,
+                .levelCount = 1,
+                .baseArrayLayer = 0,
+                .layerCount = VK_REMAINING_ARRAY_LAYERS,
+            },
+        },
+    };
+
+    cmdbuf.PipelineBarrier(vk::PIPELINE_STAGE_GRAPHICS_COMPUTE_TRANSFER, VK_PIPELINE_STAGE_TRANSFER_BIT, {},
+                           {}, {}, pre_barriers);
+
+    const bool can_blit = blit_supported ||
+                          (swapchain.GetImageFormat() != VK_FORMAT_UNDEFINED &&
+                           CanBlitToSwapchain(device.GetPhysical(), swapchain.GetImageFormat()));
+    if (can_blit && !blit_supported) {
+        blit_supported = true;
+    }
+
+    if (!can_blit || frame->width != extent.width || frame->height != extent.height) {
+        static constexpr VkClearColorValue black_clear{{0.0f, 0.0f, 0.0f, 1.0f}};
+        static constexpr std::array<VkImageSubresourceRange, 1> clear_ranges{{
+            VkImageSubresourceRange{
+                .aspectMask = VK_IMAGE_ASPECT_COLOR_BIT,
+                .baseMipLevel = 0,
+                .levelCount = 1,
+                .baseArrayLayer = 0,
+                .layerCount = VK_REMAINING_ARRAY_LAYERS,
+            },
+        }};
+        cmdbuf.ClearColorImage(image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, black_clear, clear_ranges);
+        const std::array clear_barriers{
+            VkImageMemoryBarrier{
+                .sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER,
+                .pNext = nullptr,
+                .srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT,
+                .dstAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT,
+                .oldLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
+                .newLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
+                .srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
+                .dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
+                .image = image,
+                .subresourceRange{
+                    .aspectMask = VK_IMAGE_ASPECT_COLOR_BIT,
+                    .baseMipLevel = 0,
+                    .levelCount = 1,
+                    .baseArrayLayer = 0,
+                    .layerCount = VK_REMAINING_ARRAY_LAYERS,
+                },
+            },
+        };
+        cmdbuf.PipelineBarrier(VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT, {},
+                               {}, {}, clear_barriers);
+    }
+
+    if (can_blit) {
+        cmdbuf.BlitImage(*frame->image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, image,
+                         VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
+                         MakeImageBlit(frame->width, frame->height, extent.width, extent.height),
+                         VK_FILTER_LINEAR);
+    } else {
+        cmdbuf.CopyImage(*frame->image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, image,
+                         VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
+                         MakeImageCopy(frame->width, frame->height, extent.width, extent.height));
+    }
+
+    cmdbuf.PipelineBarrier(VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_ALL_GRAPHICS_BIT, {},
+                           {}, {}, post_barriers);
+
+    cmdbuf.End();
+
+    const VkSemaphore present_semaphore = swapchain.CurrentPresentSemaphore();
+    const VkSemaphore render_semaphore = swapchain.CurrentRenderSemaphore();
+    const std::array wait_semaphores = {present_semaphore, *frame->render_ready};
+
+    static constexpr std::array<VkPipelineStageFlags, 2> wait_stage_masks{
+        VK_PIPELINE_STAGE_TRANSFER_BIT,
+        VK_PIPELINE_STAGE_TRANSFER_BIT,
+    };
+
+    const VkSubmitInfo submit_info{
+        .sType = VK_STRUCTURE_TYPE_SUBMIT_INFO,
+        .pNext = nullptr,
+        .waitSemaphoreCount = 2U,
+        .pWaitSemaphores = wait_semaphores.data(),
+        .pWaitDstStageMask = wait_stage_masks.data(),
+        .commandBufferCount = 1,
+        .pCommandBuffers = cmdbuf.address(),
+        .signalSemaphoreCount = 1U,
+        .pSignalSemaphores = &render_semaphore,
+    };
+
+    // Submit the image copy/blit to the swapchain
+    {
+        std::scoped_lock submit_lock{scheduler.submit_mutex};
+        switch (const VkResult result =
+                    device.GetGraphicsQueue().Submit(submit_info, *frame->present_done)) {
+        case VK_SUCCESS:
+            frame->is_submitted = true;
+            break;
+        case VK_ERROR_DEVICE_LOST:
+            device.ReportLoss("PresentManager::Submit");
+            [[fallthrough]];
+        default:
+            vk::Check(result);
+            break;
+        }
+    }
+
+    // Present
+    swapchain.Present(render_semaphore);
+}
+
+} // namespace Vulkan

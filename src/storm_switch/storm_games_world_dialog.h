@@ -1,0 +1,217 @@
+// SPDX-FileCopyrightText: Copyright 2026 STORM SOFT Project
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+#pragma once
+
+#include <map>
+#include <memory>
+#include <set>
+#include <vector>
+#include <QDialog>
+#include <QElapsedTimer>
+#include <QFile>
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
+
+#include "common/common_types.h"
+
+class QComboBox;
+class QLabel;
+class QLineEdit;
+class QProgressBar;
+class QPushButton;
+class QSplitter;
+class QTextBrowser;
+class QTreeWidget;
+class QTreeWidgetItem;
+
+struct StormWorldDlc {
+    QString id;
+    QString name;
+    QString description;
+    QString version;
+};
+
+struct StormWorldGame {
+    int id{0};
+    QString title;
+    QString final_title;
+    QString version;
+    QString internal_version;
+    QString serial_id;
+    QString size;
+    qint64 file_size_bytes{0};
+    QString cover_url;
+    QString description;
+    QStringList regions;
+    QStringList text_langs;
+    bool file_exists{false};
+    bool has_file{false};
+    QString real_extension{QStringLiteral(".nsp")};
+    int dlc_count{0};
+    int mod_count{0};
+    bool is_recommended{false};
+    QVector<StormWorldDlc> dlcs;
+};
+
+struct DownloadedFileInfo {
+    QString file_path;
+    QString file_name;
+    QString extension;
+    QString complete_base_name;
+    QString lower_name;
+    QString tid;
+    QString title;
+    QString version;
+    QString internal_version;
+    qint64 size{0};
+    int mod_count{0};
+    int dlc_count{0};
+    bool has_rus{false};
+    bool has_mod{false};
+    bool has_dlc{false};
+};
+
+struct LocalPackageVersionInfo {
+    QString path;
+    qint64 size{0};
+    qint64 mtime{0};
+    QString tid;
+    QString title;
+    QString display_ver;
+    QString internal_ver;
+    bool has_rus{false};
+    int mod_count{0};
+    int dlc_count{0};
+};
+
+class StormGamesWorldDialog : public QDialog {
+    Q_OBJECT
+
+public:
+    using DownloadedFileInfo = ::DownloadedFileInfo;
+    using LocalPackageVersionInfo = ::LocalPackageVersionInfo;
+
+    explicit StormGamesWorldDialog(QWidget* parent = nullptr);
+    ~StormGamesWorldDialog() override;
+
+    static void StartBackgroundScanner();
+
+protected:
+    bool eventFilter(QObject* watched, QEvent* event) override;
+    void closeEvent(QCloseEvent* event) override;
+
+signals:
+    void GameDownloaded(const QString bitand file_path);
+
+private slots:
+    void OnFetchCatalog();
+    void OnCatalogReplyFinished();
+    void OnGameDetailsReplyFinished();
+    void OnHeadReplyFinished();
+    void OnGameSelectionChanged();
+    void OnSearchFilterChanged(const QString bitand query);
+    void OnBrowseDownloadFolder();
+    void OnStartDownload();
+    void OnPauseResumeDownload();
+    void OnCancelDownload();
+    void OnDownloadDataReady();
+    void OnDownloadProgress(qint64 received, qint64 total);
+    void OnDownloadReplyFinished();
+    void OnOpenDownloadFolder();
+
+private:
+    void SetupUI();
+    void ApplyStormStyles();
+    void LoadCachedCatalog();
+    void ParseCatalogData(const QByteArray bitand raw_data);
+    void ParseCatalogArray(const QJsonArray bitand arr);
+    void PopulateGameList(const QString bitand filter = QString());
+    void DisplayGameDetails(const StormWorldGame bitand game);
+    void FetchGameDetails(int game_id);
+    void FetchRealExtension(int game_id);
+    void LoadCover(const StormWorldGame bitand game);
+    void TryNextCoverCandidate();
+    void CancelAllNetworkRequests();
+
+    bool is_closing{false};
+
+    void RefreshDownloadedFilesCache(const QString bitand dir_path) const;
+    void MergeLocalGamesIntoCatalog(const QString bitand dir_path);
+    bool IsGameDownloaded(const StormWorldGame bitand game, const QString bitand dir_path, const QMap<QString, int> bitand group_counts) const;
+    QString GetDefaultDownloadDir() const;
+    void SaveDownloadDir(const QString bitand dir);
+
+    mutable std::vector<DownloadedFileInfo> cached_dir_files;
+    mutable QString cached_dir_path;
+    mutable qint64 cached_dir_scan_time{0};
+    mutable std::map<u64, std::set<QString>> installed_title_id_formats_;
+    mutable std::map<QString, std::set<QString>> installed_title_formats_;
+
+    QNetworkAccessManager network_mgr;
+    QNetworkReply* catalog_reply{nullptr};
+    QNetworkReply* details_reply{nullptr};
+    QNetworkReply* head_reply{nullptr};
+    QNetworkReply* download_reply{nullptr};
+    QNetworkReply* cover_reply{nullptr};
+
+    std::vector<StormWorldGame> all_games;
+    std::vector<StormWorldGame> filtered_games;
+    int selected_game_index{-1};
+    int current_download_game_id{-1};
+
+    // Cover resolution
+    QStringList current_cover_candidates;
+    int current_cover_candidate_index{0};
+    QString current_cover_cache_file;
+
+    // Download state
+    std::unique_ptr<QFile> output_file;
+    QString current_download_path;
+    QString current_part_path;
+    QByteArray download_write_buffer;
+    QElapsedTimer download_timer;
+    qint64 resume_offset_bytes{0};
+    qint64 expected_total_bytes{0};
+    qint64 last_received_bytes{0};
+    qint64 last_speed_time{0};
+    double current_speed_mbps{0.0};
+    int download_retry_count{0};
+    bool is_downloading{false};
+    bool is_paused{false};
+    bool headers_inspected{false};
+
+    // UI Widgets
+    QLineEdit* search_edit{nullptr};
+    QPushButton* refresh_btn{nullptr};
+    QTreeWidget* games_tree{nullptr};
+    QLabel* status_label{nullptr};
+
+    // Directory Selector
+    QLineEdit* download_dir_edit{nullptr};
+    QPushButton* browse_dir_btn{nullptr};
+
+    // Details Panel
+    QLabel* cover_label{nullptr};
+    QLabel* title_label{nullptr};
+    QLabel* tid_label{nullptr};
+    QLabel* version_badge{nullptr};
+    QLabel* internal_version_badge{nullptr};
+    QLabel* format_badge{nullptr};
+    QLabel* size_badge{nullptr};
+    QLabel* dlc_badge{nullptr};
+    QLabel* mod_badge{nullptr};
+    QLabel* lang_badge{nullptr};
+    QComboBox* version_combo{nullptr};
+    QTextBrowser* description_browser{nullptr};
+
+    void ShowDlcListForCurrentGame();
+
+    // Download Controls
+    QProgressBar* progress_bar{nullptr};
+    QLabel* download_status_label{nullptr};
+    QPushButton* download_btn{nullptr};
+    QPushButton* pause_btn{nullptr};
+    QPushButton* cancel_btn{nullptr};
+    QPushButton* open_folder_btn{nullptr};
+};

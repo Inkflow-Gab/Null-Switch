@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/text1"
+    style="@style/SynthwaveText.Body"
+    android:layout_width="match_parent"
+    android:layout_height="48dp"
+    android:ellipsize="marquee"
+    android:maxLines="2"
+    android:textSize="14sp"
+    android:textColor="?attr/colorOnSurface"
+    android:background="?attr/colorSurfaceVariant"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:gravity="center_vertical"
+    android:breakStrategy="simple"
+    android:hyphenationFrequency="none"/>

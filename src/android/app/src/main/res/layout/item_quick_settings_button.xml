@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="6dp">
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/quick_settings_btn"
+        style="@style/Widget.Material3.Button.TonalButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_profiles_title"
+        android:textSize="13.5sp"
+        android:textStyle="bold"
+
+        android:background="@drawable/storm_btn_3d_tonal"
+        app:backgroundTint="@null"
+        app:icon="@drawable/ic_folder_open"
+        app:iconSize="18dp"
+        app:iconTint="?attr/colorPrimary"
+        app:strokeWidth="0dp"
+        app:strokeColor="?attr/colorPrimary"
+    android:breakStrategy="simple"
+    android:hyphenationFrequency="none"
+    android:maxLines="1"
+    android:ellipsize="none"/>
+
+</LinearLayout>
