@@ -53,6 +53,13 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y glslang-tools
 
+      - name: Point AGP at CMake 3.31.6 (local.properties)
+        run: |
+          # AGP otherwise insists on its default CMake 3.22.1; cmake.dir
+          # forces the newer CMake this project's CPMUtil.cmake requires.
+          printf 'sdk.dir=%s\ncmake.dir=%s/cmake/3.31.6\n' "$ANDROID_HOME" "$ANDROID_HOME" > src/android/local.properties
+          cat src/android/local.properties
+
       - name: Create debug keystore (used to sign the test APK)
         run: |
           mkdir -p "$HOME/.android"
