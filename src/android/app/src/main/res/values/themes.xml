@@ -252,6 +252,34 @@
 
 
 
+    <!-- NULL MINIMAL (clean monochrome default) -->
+    <style name="Theme.Null.Minimal" parent="Theme.Yuzu.Main">
+        <item name="android:breakStrategy">simple</item>
+        <item name="android:hyphenationFrequency">none</item>
+        <item name="colorPrimary">@color/null_min_primary</item>
+        <item name="colorOnPrimary">#0A0A0B</item>
+        <item name="colorPrimaryContainer">@color/null_min_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/null_min_primary</item>
+        <item name="colorSecondary">@color/null_min_secondary</item>
+        <item name="colorOnSecondary">#0A0A0B</item>
+        <item name="colorSecondaryContainer">@color/null_min_surface_variant</item>
+        <item name="colorOnSecondaryContainer">@color/null_min_on_surface</item>
+        <item name="android:colorBackground">@color/null_min_background</item>
+        <item name="colorOnBackground">@color/null_min_on_surface</item>
+        <item name="colorSurface">@color/null_min_surface</item>
+        <item name="colorOnSurface">@color/null_min_on_surface</item>
+        <item name="colorSurfaceVariant">@color/null_min_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/null_min_on_surface</item>
+        <item name="colorOutline">@color/null_min_outline</item>
+        <item name="android:textColorPrimary">@color/null_min_on_surface</item>
+        <item name="android:textColorSecondary">@color/null_min_on_surface</item>
+        <item name="android:textColorTertiary">@color/null_min_on_surface</item>
+        <item name="android:textColorHint">@color/null_min_on_surface</item>
+        <item name="materialAlertDialogTheme">@style/EdenMaterialDialog</item>
+    </style>
+
+
+
     <!-- STORM DARK (Cyber Slate & Electric Cyan) -->
 
 

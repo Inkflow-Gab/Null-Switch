@@ -1393,6 +1393,7 @@
 
     <!-- Static Themes -->
     <string name="static_theme_color">Null Switch Theme</string>
+    <string name="theme_null_minimal">NULL MINIMAL</string>
     <string name="theme_storm_dark">STORM DARK</string>
     <string name="theme_storm_night">STORM NIGHT</string>
     <string name="theme_storm_day">STORM DAY</string>

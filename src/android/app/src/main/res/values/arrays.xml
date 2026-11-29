@@ -625,6 +625,7 @@
         <item>@string/theme_storm_warhammer_40k</item>
         <item>@string/theme_storm_elemental</item>
         <item>@string/theme_storm_flagship</item>
+        <item>@string/theme_null_minimal</item>
     </string-array>
     <integer-array name="staticThemeValues">
         <item>0</item>
@@ -637,6 +638,7 @@
         <item>7</item>
         <item>8</item>
         <item>9</item>
+        <item>10</item>
     </integer-array>
 
     <string-array name="uiDesignStyleNames">

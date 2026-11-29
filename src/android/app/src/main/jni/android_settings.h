@@ -56,7 +56,7 @@ namespace AndroidSettings {
                                                                     Settings::Category::GpuDriver};
 
         Settings::Setting<s32> theme{linkage, 0, "theme", Settings::Category::Android};
-        Settings::Setting<s32> theme_mode{linkage, 0, "theme_mode", Settings::Category::Android};
+        Settings::Setting<s32> theme_mode{linkage, 10, "theme_mode", Settings::Category::Android};
         Settings::Setting<s32> static_theme_color{linkage, 0, "static_theme_color", Settings::Category::Android};
         Settings::Setting<bool> black_backgrounds{linkage, false, "black_backgrounds",
                                                   Settings::Category::Android};
@@ -84,7 +84,7 @@ namespace AndroidSettings {
         Settings::Setting<s32> overlay_opacity{linkage, 60, "control_opacity",
                                                Settings::Category::Overlay,
                                                Settings::Specialization::Default, true, true};
-        Settings::Setting<s32> overlay_skin_theme{linkage, 15, "overlay_skin_theme",
+        Settings::Setting<s32> overlay_skin_theme{linkage, 5, "overlay_skin_theme",
                                                   Settings::Category::Overlay,
                                                   Settings::Specialization::Default, true, true};
 

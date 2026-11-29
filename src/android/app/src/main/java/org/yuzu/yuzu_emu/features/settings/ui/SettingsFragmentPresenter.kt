@@ -2579,7 +2579,7 @@ class SettingsFragmentPresenter(
 
 
 
-                override val defaultValue: Int = 3 // MIDNIGHT is Default
+                override val defaultValue: Int = 10 // NULL MINIMAL is Default
 
                 override fun reset() {
 

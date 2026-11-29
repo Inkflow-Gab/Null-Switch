@@ -1624,14 +1624,15 @@ class InputOverlay(context: Context, attrs: AttributeSet?) :
 
                 org.yuzu.yuzu_emu.overlay.model.OverlayRenderStyle.OLED_GHOST,
                 org.yuzu.yuzu_emu.overlay.model.OverlayRenderStyle.FLAT_MINIMAL -> {
-                    // Ultra clean flat minimalist ring
+                    // Null Minimal: flat translucent disc, crisp bold ring.
+                    // No gradients, glows or shadows.
                     paint.style = android.graphics.Paint.Style.FILL
-                    paint.color = if (isPressed) 0x60000000.toInt() else 0x30000000.toInt()
+                    paint.color = if (isPressed) targetColor else 0x4D000000.toInt()
                     canvas.drawCircle(cx, cy, radius * 0.88f, paint)
 
                     paint.style = android.graphics.Paint.Style.STROKE
-                    paint.strokeWidth = max(1.8f, radius * 0.045f)
-                    paint.color = if (isPressed) targetColor else ((0x66 shl 24) or (targetColor and 0x00FFFFFF))
+                    paint.strokeWidth = max(2.2f, radius * 0.055f)
+                    paint.color = if (isPressed) 0xFFFFFFFF.toInt() else ((0xB3 shl 24) or (targetColor and 0x00FFFFFF))
                     canvas.drawCircle(cx, cy, radius * 0.88f, paint)
                 }
 

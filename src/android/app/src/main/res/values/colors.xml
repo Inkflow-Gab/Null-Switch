@@ -2,7 +2,7 @@
 
 <resources>
 
-    <color name="ic_launcher_background">#1F143C</color>
+    <color name="ic_launcher_background">#0A0A0B</color>
 
 
 
@@ -63,6 +63,16 @@
     <color name="storm_night_on_surface">#FFFFFF</color>
 
     <color name="storm_night_outline">#374151</color>
+
+    <!-- NULL MINIMAL (monochrome) -->
+    <color name="null_min_primary">#FFFFFF</color>
+    <color name="null_min_primary_container">#26262B</color>
+    <color name="null_min_secondary">#A1A1AA</color>
+    <color name="null_min_background">#0A0A0B</color>
+    <color name="null_min_surface">#131316</color>
+    <color name="null_min_surface_variant">#1E1E22</color>
+    <color name="null_min_on_surface">#F5F5F4</color>
+    <color name="null_min_outline">#2C2C31</color>
 
 
 

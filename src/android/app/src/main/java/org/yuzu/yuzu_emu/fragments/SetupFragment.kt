@@ -770,8 +770,13 @@ class SetupFragment : Fragment() {
                 icon = ContextCompat.getDrawable(context, icons[i])
                 iconGravity = com.google.android.material.button.MaterialButton.ICON_GRAVITY_START
                 iconPadding = (12 * resources.displayMetrics.density).toInt()
-                cornerRadius = (12 * resources.displayMetrics.density).toInt()
+                cornerRadius = (20 * resources.displayMetrics.density).toInt()
                 strokeWidth = (1 * resources.displayMetrics.density).toInt()
+                typeface = android.graphics.Typeface.create(
+                    "sans-serif-medium",
+                    android.graphics.Typeface.BOLD
+                )
+                minHeight = (56 * resources.displayMetrics.density).toInt()
 
                 if (i == 0) {
                     strokeColor = android.content.res.ColorStateList.valueOf(primaryColor)
@@ -862,8 +867,13 @@ class SetupFragment : Fragment() {
                 icon = ContextCompat.getDrawable(context, icons[i])
                 iconGravity = com.google.android.material.button.MaterialButton.ICON_GRAVITY_START
                 iconPadding = (12 * resources.displayMetrics.density).toInt()
-                cornerRadius = (12 * resources.displayMetrics.density).toInt()
+                cornerRadius = (20 * resources.displayMetrics.density).toInt()
                 strokeWidth = (1 * resources.displayMetrics.density).toInt()
+                typeface = android.graphics.Typeface.create(
+                    "sans-serif-medium",
+                    android.graphics.Typeface.BOLD
+                )
+                minHeight = (56 * resources.displayMetrics.density).toInt()
 
                 if (i == 0) {
                     strokeColor = android.content.res.ColorStateList.valueOf(primaryColor)
