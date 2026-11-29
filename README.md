@@ -1,95 +1,162 @@
-# STORM SWITCH
+<div align="center">
 
-## **О проекте**
-**STORM SWITCH** — высокопроизводительный мультиплатформенный эмулятор гибридных игровых консолей **Nintendo Switch** и **Nintendo Switch 2** для платформ **Windows PC** и **Android**. Проект ориентирован на максимальную производительность, оптимизацию компиляторов JIT и NCE, универсальную стабильность конвейера Vulkan на всех настольных и мобильных видеочипах, потоковую поддержку сжатых игровых контейнеров (`NSZ / NCZ / XCZ` на лету), нативную поддержку пакетов нового поколения (`.nup`), архитектуру Tegra T239 (Ampere), сетевые сервисы NPLN, облачную синхронизацию сохранений **STORM SAVE SYNC**, расширенную базу автопрофилей **GameFix Database** и фирменную визуальную систему **STORM AURORA FLUID**.
+<img src="https://capsule-render.vercel.app/api?width=100%25&height=220&text=STORM%20SWITCH&fontSize=70&fontAlignY=35&fontColor=ffffff&animation=fadeIn&color=gradient&customColorList=0%2C102%2C255%2C0%2C204%2C255%2C128%2C0%2C255%2C255%2C0%2C128" alt="STORM SWITCH"/>
 
-## **Происхождение и форки**
-**STORM SWITCH** является высокопроизводительным форком эмулятора **Eden**, объединяющим и развивающим инженерные наработки проектов **Yuzu**, **Citron**, **Sudachi**, **Ryujinx**, **Lemon-Project**, **Skyline / Strato**, а также передовых исследовательских проектов архитектуры следующего поколения **Eglantine**, **Orchid**, **BananaNative**, **Lichii**, **playDB-CNT**, **Pound** и **Oboromi**.
+<br/>
 
-## **Технологический стек**
-- **Языки программирования**: C++20, C, Kotlin, Java, CMake
-- **Графический стек**: Vulkan (Desktop & Mobile), Qualcomm Adreno Turnip / Freedreno Extensions, ARM Mali / PanVK Optimizations, SPIRV-Cross, Sirit, Shader Recompiler, AMD FidelityFX (FSR / CAS), DLSS Active Rectangles, скалярная декомпозиция невыровненных SSBO в SPIR-V, транслятор микрокода Ampere
-- **Архитектура Switch 2**: Tegra T239 HLE/LLE, многоочередная изоляция `nvhost_tsg_gpu` VEID, синхронизация снапшотов GPFIFO, сервис системных шрифтов Switch 2 Font Service (`pl:u`)
-- **Компиляция кода и ЦП**: Dynarmic (ARM64/ARM32 JIT Recompiler), Native Code Execution (NCE) для Android ARM64, поддержка инструкций ARMv8-A / ARMv8.5-A PAC и BTI, аппаратная диспетчеризация P-ядер гибридных процессоров Windows
-- **Память и виртуализация**: Разреженное адресное пространство VMM (4 / 6 / 8 / 12 GiB) с ленивым выделением страниц и неблокирующим отслеживанием страниц GPU (`Nx2MayBeGpuWritten`)
-- **Аудио**: Cubeb, SDL Audio, OpenSL ES / Oboe
-- **Декомпрессия и форматы**: Контейнеры `.nup` (Nintendo Switch 2 Package), Zstandard (блочное и solid потоковое декодирование `NSZ / NCZ / XCZ` с кольцевым LRU-кэшем), `hactool`, LZ4
-- **Мультимедиа и видео**: Аппаратное и программное декодирование видеопотоков H.264 / VP9 / AV1 (FFmpeg)
-- **Сеть и экосистема**: Локальный мультиплеер, протокол NPLN (`playDB-CNT`), каталог **STORM GAMES WORLD**, облако **STORM SAVE SYNC**, интеграция **GameBanana Mods**, **TitleDB** и **AmiiboAPI**
-- **Пользовательский интерфейс**: Qt (Windows), Material / Native Android UI (Android), дизайн-система **STORM AURORA FLUID**
+<img src="dist/app_icon.png" width="120" alt="STORM SWITCH Icon"/>
 
-## **Ключевые возможности**
-- **Прямая потоковая работа со сжатыми архивами (`NSZ / NCZ / XCZ`)**: Мгновенный запуск сжатых дампов и объединённых контейнеров (`Base + Update + DLC`) на лету без предварительной распаковки на диск с кольцевым LRU-кэшем Zstandard.
-- **Расширенная база автопрофилей (`GameFix Database`)**: Более 450 проверенных профилей автоматической настройки памяти, точности компилятора CPU, синхронных/асинхронных шейдеров, барьеров обратной связи Vulkan и текстур ASTC под конкретные коммерческие игры и порты (*Super Mario Bros. Wonder*, *The Legend of Zelda: Tears of the Kingdom*, *Breath of the Wild*, *Diablo II: Resurrected*, *Castlevania: Belmont's Curse*, *Red Dead Redemption*, *Metroid Dread* и др.).
-- **Универсальная оптимизация Vulkan и предпрогрев шейдеров**: Многопоточная компиляция дискового кэша конвейеров Vulkan, барьеры compute-шейдеров и специализированные профили под Qualcomm Adreno (Turnip / Proprietary), ARM Mali (Bifrost / Valhall / Immortals), Samsung Xclipse, Imagination PowerVR, NVIDIA GeForce, AMD Radeon и Intel Arc / Iris Xe.
-- **Быстрые сохранения `Zstd` и внутриигровой сайдбар**: Мгновенные Quick Save / Quick Load с разреженным кодированием страниц памяти и быстрый вызов панели настроек и телеметрии прямо во время игры (`F10` на ПК и боковая панель на Android).
-- **Единый центр каталогов и модификаций**: Встроенные модули **STORM GAMES WORLD**, **STORM SAVE SYNC** (трёхстороннее разрешение конфликтов сохранений между ПК и Android), **Менеджер читов**, **Менеджер Amiibo** и **Моды GameBanana / LayeredFS**.
-- **Поддержка архитектуры Nintendo Switch 2 (Tegra T239 / Ampere)**: Изоляция очередей VEID, понижение инструкций шейдеров Ampere (`IMAD.HI`, `OUT`, `LEPC`, `MUFU`), выравнивание вершинных буферов `69B -> 72B`, контейнеры `.nup`, наследование DLC Switch 1, области апскейла DLSS, Sparse Tile Mapping и редирект NPLN.
+<br/>
 
-## **Поддерживаемые платформы и форматы**
-- **Операционные системы**: Windows 10 x64, Windows 11 x64, Android (ARM64-v8a: Snapdragon / MediaTek Dimensity / Exynos / Tensor)
-- **Поддерживаемые консоли**: Nintendo Switch, Nintendo Switch 2 (Horizon OS / NX2)
-- **Игровые форматы**: `NUP`, `NSP`, `NSZ`, `XCI`, `XCZ`, `NRO`, `NSO`
-- **Совместимая экосистема**: STORM SWITCH, Eden, Citron, Sudachi, Yuzu, Suyu, Torzu, Lemon-Project, Ryujinx
+<a href="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=00CCFF&center=true&vCenter=true&width=900&height=50&lines=High-Performance+Nintendo+Switch+%26+Switch+2+Emulator;Vulkan+Optimized+for+Desktop+%26+Mobile;On-the-Fly+NSZ+%2F+NCZ+%2F+XCZ+Streaming;STORM+AURORA+FLUID+Design+System" alt="Typing animation">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=00CCFF&center=true&vCenter=true&width=900&height=50&lines=High-Performance+Nintendo+Switch+%26+Switch+2+Emulator;Vulkan+Optimized+for+Desktop+%26+Mobile;On-the-Fly+NSZ+%2F+NCZ+%2F+XCZ+Streaming;STORM+AURORA+FLUID+Design+System" alt="STORM SWITCH"/>
+</a>
 
-## **Установка и запуск**
-1. Перейдите в раздел **Releases** репозитория GitHub или на страницу проекта в каталоге **STORM GAMES WORLD**.
-2. **Для Windows**:
-   - **Мастер установки**: скачайте подписанный автономный установщик `STORM_SWITCH_Setup.exe` и выберите стандартный или портативный режим установки.
-   - **Портативная сборка**: скачайте архив `STORM_SWITCH_Windows11.zip` (для Windows 11 x64) или `STORM_SWITCH_Windows10.zip` (для Windows 10 x64), распакуйте в любую папку и запустите `STORM_SWITCH.exe` (системные библиотеки MSVC CRT уже встроены).
-3. **Для Android**: скачайте подходящий подписанный пакет APK (поддерживается бесшовное обновление поверх предыдущих сборок по схеме APK Signature Scheme v3 Key Rotation):
-   - `STORM_SWITCH.apk` — основная сборка для современных устройств ARM64 с поддержкой кастомных драйверов Qualcomm / Turnip;
-   - `STORM_SWITCH_LEGACY.apk` — сборка расширенной совместимости для видеочипов ARM Mali, PowerVR, Xclipse и более ранних Adreno;
-   - `STORM_SWITCH_SDK27.apk` — сборка максимальной совместимости для устройств предыдущих поколений Android.
-4. Укажите папку с играми, установите системные ключи (`prod.keys`) и прошивку (Firmware) через меню настроек эмулятора.
+<br/>
+
+![Release](https://img.shields.io/badge/Release-17.5.0-00CCFF?style=for-the-badge)
+![License](https://img.shields.io/badge/License-GPLv3-green?style=for-the-badge)
+![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Android-orange?style=for-the-badge)
+![Language](https://img.shields.io/badge/Language-C%2B%2B20-blue?style=for-the-badge)
+![Graphics](https://img.shields.io/badge/Graphics-Vulkan-red?style=for-the-badge)
+
+</div>
 
 ---
 
-## **Благодарности (Credits & Acknowledgments)**
-Проект **STORM SWITCH** создан благодаря многолетнему труду, открытым исследованиям и инженерному мастерству разработчиков мирового сообщества эмуляции и свободного ПО. Выражаем глубокую признательность и уважение всем авторам, командам и участникам:
+## 📑 Table of Contents
 
-### **1. Базовые эмуляторы и фундамент архитектуры**
-- **Команда Eden Emulator (Camille LaVey, Crueter и все контрибьюторы Eden)** — за открытую кодовую базу, независимое развитие ядра, продвинутые оптимизации компилятора, графического стека и системных сервисов.
-- **Команда Yuzu и Citra (Bunnei, Lioncache, Subv, BreadFish64, Blinkhawk, Morph, Rodrigo, MerryMage, byte[], FearlessTobi, ogniK, german77, toastUnlimited и контрибьюторы)** — за создание фундаментальной открытой архитектуры эмуляции Nintendo Switch и Nintendo 3DS, заложившей основу всей современной сцены.
-- **Команда Ryujinx и Ryubing (gdkchan, Ac_K, Mary, riperiperi, Thog, LotP1, GreemDev и контрибьюторы)** — за эталонную точность эмуляции, фундаментальные исследования операционной системы Horizon OS, системных сервисов HLE, аудиоподсистемы и графического процессора Maxwell.
-- **jarrodnorwell и проект Sudachi** — за ключевые исправления совместимости современных игр, системных апплетов, сервисов HLE и актуальных ревизий прошивок.
-- **Команда Citron Emulator (zephyron, BignBooty, EmuGamer)** — за развитие мобильной и настольной платформ, улучшение диспетчеризации шейдеров и стабильности на Android.
-- **Ghael-V и команда Lemon-Project** — за исследования потоковой декомпрессии сжатых форматов `NSZ` и `XCZ`, барьеров синхронизации Vulkan и разреженных быстрых сохранений.
-- **Команды Suyu, Torzu, Uzuy и Sumi** — за сохранение, аудит и развитие независимых открытых ветвей эмуляции в сообществе.
+- [About the Project](#-about-the-project)
+- [Origins & Forks](#-origins--forks)
+- [Tech Stack](#-tech-stack)
+- [Key Features](#-key-features)
+- [Supported Platforms & Formats](#-supported-platforms--formats)
+- [Download](#-download)
+- [Credits & Acknowledgments](#-credits--acknowledgments)
+- [License](#-license)
 
-### **2. Исследования архитектуры Nintendo Switch 2 и Next-Gen проектов**
-- **Команда Eglantine** — за пионерские исследования низкоуровневых механизмов, системных вызовов и архитектурных принципов консоли нового поколения.
-- **MythosOfs и проект Orchid** — за глубокие изыскания в области архитектуры Tegra T239 (Ampere), трансляции шейдерного микрокода, HLE-сервисов и графических интерфейсов следующего поколения.
-- **zortos293 и проект Lichii** — за инновационные исследования структур ядра, сервиса системных шрифтов `pl:u`, метаданных NACP и формата контейнеров `.nup`.
-- **moceure (BananaNative & eden-nx2-android)** — за выдающиеся достижения в адаптации Native Code Execution (NCE), виртуальной памяти и мобильной эмуляции архитектуры NX2 на Android.
-- **sikoGD и проект playDB-CNT** — за разработку инфраструктуры сетевого протокола NPLN и stand-in серверов локального мультиплеера.
-- **Команда Pound (pound-emu)** — за открытые исследования, декомпиляцию и анализ алгоритмов графического конвейера, активных областей DLSS и тайловой памяти нового поколения.
-- **0xNikilite и проект Oboromi** — за неоценимый вклад в реверс-инжиниринг и анализ подсистем операционной системы NX2.
+---
 
-### **3. Графические драйверы, компиляторы ЦП и низкоуровневое ядро**
-- **Rob Clark, Danylo Piliaiev, Connor Abbott, Samuel Iglesias Gonsálvez и разработчики Mesa 3D / Turnip / Freedreno** — за открытый мобильный драйвер Vulkan под графические процессоры Qualcomm Adreno.
-- **Alyssa Rosenzweig, Boris Brezillon, Erik Faye-Lund, команда Collabora и разработчики PanVK / Panfrost** — за открытые драйверы и компиляторы шейдеров для графических архитектур ARM Mali (Bifrost, Valhall, Immortals).
-- **bylaws (Billy Laws)** — за создание библиотеки `libadrenotools`, открывшей возможность динамической загрузки пользовательских GPU-драйверов на Android без прав суперпользователя.
-- **K11MCH1, MrPurple666, Weab-chan, whitebelyash и мейнтейнеры сборок Turnip / Qualcomm** — за регулярную сборку, патчинг, профилирование и тестирование мобильных видеодрайверов для сообщества.
-- **MerryMage (merryhime) и контрибьюторы Dynarmic** — за высокоскоростной и эталонный динамический JIT-компилятор архитектур ARM64 и ARM32.
-- **Команда Skyline и Strato (Mark, Billy Laws, Lynx и контрибьюторы)** — за новаторские наработки по прямому исполнению гостевого кода ARM64 NCE (Native Code Execution) на Android.
-- **Mitsunari Shigeo (herumi / xbyak) и авторы Oak** — за высокопроизводительные генераторы машинного кода `x86_64` и `AArch64` в реальном времени.
-- **SciresM, TuxSH, fincs, hexkyz, mtheall и команды Atmosphère & Switchbrew** — за фундаментальную документацию аппаратной платформы, спецификации ядра Mesosphere, криптографии NCA и инструментарий `hactool` / `libnx`.
+## 🌩️ About the Project
 
-### **4. Форматы данных, графические технологии, аудио и системные библиотеки**
-- **nicoboss и контрибьюторы проекта NSZ** — за создание спецификации и алгоритмов потоково-совместимого сжатия игровых контейнеров `NSZ / NCZ / XCZ`.
-- **Yann Collet и команды Zstandard (Meta) & LZ4** — за эталонные сверхбыстрые алгоритмы сжатия и декомпрессии данных в реальном времени.
-- **Команда Khronos Group** — за развитие спецификаций графического стандарта Vulkan, байткода SPIR-V, `Vulkan-Headers`, `glslang` и транслятора шейдеров `SPIRV-Cross`.
-- **Команда AMD GPUOpen (FidelityFX & Vulkan Memory Allocator)** — за открытые технологии масштабирования изображения `FidelityFX Super Resolution (FSR)` / `CAS` и библиотеку управления видеопамятью `VMA`.
-- **Команда Sirit (Rodrigo и контрибьюторы)** — за компактную и быструю библиотеку динамической генерации модулей SPIR-V.
-- **The Qt Company и контрибьюторы проекта Qt** — за кроссплатформенный графический фреймворк настольного интерфейса.
-- **Sam Lantinga и команда Simple DirectMedia Layer (SDL), Mozilla (Cubeb) и Google Oboe / OpenAL** — за надёжный кроссплатформенный стек ввода геймпадов, датчиков движения, вибрации HD-Rumble и вывода аудио с минимальной задержкой.
-- **Команды FFmpeg, VideoLAN (`dav1d`) и Xiph (`Opus`)** — за высокопроизводительное декодирование мультимедийных видеопотоков (`H.264 / VP9 / AV1`) и многоканального звука.
-- **Авторы и мейнтейнеры библиотек Boost, `fmt` (Victor Zverovich), `nlohmann/json`, OpenSSL, MbedTLS, `libusb`, `enet` и Inno Setup (Jordan Russell)** — за надёжный фундамент системного программирования, сетевого обмена и системы установки.
+**STORM SWITCH** is a high-performance, cross-platform emulator for the hybrid **Nintendo Switch** and **Nintendo Switch 2** consoles, targeting **Windows PC** and **Android**. The project focuses on maximum performance, JIT compiler and NCE optimizations, universal stability of the Vulkan pipeline across all desktop and mobile GPUs, streaming support for compressed game containers (`NSZ / NCZ / XCZ` on the fly), native support for next-generation packages (`.nup`), Tegra T239 (Ampere) architecture, NPLN network services, **STORM SAVE SYNC** cloud save synchronization, the extended **GameFix Database** auto-profile base, and the signature **STORM AURORA FLUID** visual system.
 
-### **5. Модификации, базы метаданных, экосистема и сообщество**
-- **Платформа GameBanana и авторы модификаций сообщества** — за открытый API и крупнейший каталог пользовательских модов, графических улучшений и локализаций.
-- **blawar и контрибьюторы TitleDB, а также N3evin и проект AmiiboAPI** — за открытые базы идентификаторов игр, обложек, обновлений и метаданных фигурок Amiibo.
-- **Авторы технических патчей 60 FPS, Dynamic FPS и Ultrawide (ChanseyIsTheBest, StevensND, Fl4sh, KeatonTheBot, boy181 и др.)** — за развитие патчей производительности и совместимости для библиотеки игр Switch.
-- **Команда STORM TEAM & портал STORM GAMES WORLD** — за инженерное развитие эмулятора, облачную синхронизацию **STORM SAVE SYNC**, базу автопрофилей **GameFix Database**, визуальную систему **STORM AURORA FLUID** и инфраструктуру экосистемы.
-- **Участники сообщества, авторы баг-репортов и тестировщики с 4PDA, GitHub, Discord и профильных форумов** — за тестирование сотен игр на самых разных конфигурациях ПК и смартфонов, подробные отчёты, логи и неоценимую обратную связь.
+---
+
+## 🍴 Origins & Forks
+
+**STORM SWITCH** is a high-performance fork of the **Eden** emulator, combining and advancing the engineering work of **Yuzu**, **Citron**, **Sudachi**, **Ryujinx**, **Lemon-Project**, **Skyline / Strato**, as well as cutting-edge next-generation architecture research projects **Eglantine**, **Orchid**, **BananaNative**, **Lichii**, **playDB-CNT**, **Pound**, and **Oboromi**.
+
+---
+
+## ⚙️ Tech Stack
+
+- **Programming Languages**: C++20, C, Kotlin, Java, CMake
+- **Graphics Stack**: Vulkan (Desktop & Mobile), Qualcomm Adreno Turnip / Freedreno Extensions, ARM Mali / PanVK Optimizations, SPIRV-Cross, Sirit, Shader Recompiler, AMD FidelityFX (FSR / CAS), DLSS Active Rectangles, scalar decomposition of unaligned SSBOs into SPIR-V, Ampere microcode translator
+- **Switch 2 Architecture**: Tegra T239 HLE/LLE, multi-queue isolation of `nvhost_tsg_gpu` VEID, GPFIFO snapshot synchronization, Switch 2 Font Service (`pl:u`)
+- **Code Compilation & CPU**: Dynarmic (ARM64/ARM32 JIT Recompiler), Native Code Execution (NCE) for Android ARM64, ARMv8-A / ARMv8.5-A PAC and BTI instruction support, hardware dispatching of Windows hybrid processor P-cores
+- **Memory & Virtualization**: Sparse VMM address space (4 / 6 / 8 / 12 GiB) with lazy page allocation and non-blocking GPU page tracking (`Nx2MayBeGpuWritten`)
+- **Audio**: Cubeb, SDL Audio, OpenSL ES / Oboe
+- **Decompression & Formats**: `.nup` containers (Nintendo Switch 2 Package), Zstandard (block and solid streaming decoding of `NSZ / NCZ / XCZ` with a ring LRU cache), `hactool`, LZ4
+- **Multimedia & Video**: Hardware and software decoding of H.264 / VP9 / AV1 video streams (FFmpeg)
+- **Network & Ecosystem**: Local multiplayer, NPLN protocol (`playDB-CNT`), **STORM GAMES WORLD** catalog, **STORM SAVE SYNC** cloud, **GameBanana Mods** integration, **TitleDB**, and **AmiiboAPI**
+- **User Interface**: Qt (Windows), Material / Native Android UI (Android), **STORM AURORA FLUID** design system
+
+---
+
+## ✨ Key Features
+
+- **Direct streaming of compressed archives (`NSZ / NCZ / XCZ`)**: Instant launch of compressed dumps and merged containers (`Base + Update + DLC`) on the fly, without prior unpacking to disk, with a Zstandard ring LRU cache.
+- **Extended auto-profile database (`GameFix Database`)**: Over 450 verified profiles for automatic tuning of memory, CPU compiler accuracy, synchronous/asynchronous shaders, Vulkan feedback barriers, and ASTC textures for specific commercial games and ports (*Super Mario Bros. Wonder*, *The Legend of Zelda: Tears of the Kingdom*, *Breath of the Wild*, *Diablo II: Resurrected*, *Castlevania: Belmont's Curse*, *Red Dead Redemption*, *Metroid Dread*, and more).
+- **Universal Vulkan optimization & shader pre-warming**: Multi-threaded compilation of the Vulkan pipeline disk cache, compute shader barriers, and specialized profiles for Qualcomm Adreno (Turnip / Proprietary), ARM Mali (Bifrost / Valhall / Immortals), Samsung Xclipse, Imagination PowerVR, NVIDIA GeForce, AMD Radeon, and Intel Arc / Iris Xe.
+- **Fast `Zstd` saves & in-game sidebar**: Instant Quick Save / Quick Load with sparse memory page encoding, plus quick access to the settings and telemetry panel right during gameplay (`F10` on PC and a side panel on Android).
+- **Unified catalog & mods hub**: Built-in **STORM GAMES WORLD** and **STORM SAVE SYNC** modules (three-way save conflict resolution between PC and Android), **Cheat Manager**, **Amiibo Manager**, and **GameBanana / LayeredFS mods**.
+- **Nintendo Switch 2 architecture support (Tegra T239 / Ampere)**: VEID queue isolation, lowering of Ampere shader instructions (`IMAD.HI`, `OUT`, `LEPC`, `MUFU`), vertex buffer alignment `69B -> 72B`, `.nup` containers, Switch 1 DLC inheritance, DLSS upscale regions, Sparse Tile Mapping, and NPLN redirect.
+
+---
+
+## 🎮 Supported Platforms & Formats
+
+- **Operating Systems**: Windows 10 x64, Windows 11 x64, Android (ARM64-v8a: Snapdragon / MediaTek Dimensity / Exynos / Tensor)
+- **Supported Consoles**: Nintendo Switch, Nintendo Switch 2 (Horizon OS / NX2)
+- **Game Formats**: `NUP`, `NSP`, `NSZ`, `XCI`, `XCZ`, `NRO`, `NSO`
+- **Compatible Ecosystem**: STORM SWITCH, Eden, Citron, Sudachi, Yuzu, Suyu, Torzu, Lemon-Project, Ryujinx
+
+---
+
+## ⬇️ Download
+
+Grab the latest build from the [Releases](https://github.com/Inkflow-Gab/Null-Switch/releases) page.
+
+---
+
+## 🙏 Credits & Acknowledgments
+
+**STORM SWITCH** exists thanks to the years of work, open research, and engineering skill of developers from the worldwide emulation and free software community. We express our deepest gratitude and respect to all authors, teams, and contributors:
+
+### 1. Base Emulators & Architecture Foundation
+
+- **The Eden Emulator Team (Camille LaVey, Crueter, and all Eden contributors)** — for the open codebase, independent core development, advanced compiler optimizations, graphics stack, and system services.
+- **The Yuzu & Citra Team (Bunnei, Lioncache, Subv, BreadFish64, Blinkhawk, Morph, Rodrigo, MerryMage, byte[], FearlessTobi, ogniK, german77, toastUnlimited, and contributors)** — for creating the fundamental open architecture of Nintendo Switch and Nintendo 3DS emulation that laid the foundation for the entire modern scene.
+- **The Ryujinx & Ryubing Team (gdkchan, Ac_K, Mary, riperiperi, Thog, LotP1, GreemDev, and contributors)** — for reference emulation accuracy, fundamental research into the Horizon OS, HLE system services, audio subsystem, and the Maxwell GPU.
+- **jarrodnorwell and the Sudachi project** — for key compatibility fixes for modern games, system applets, HLE services, and current firmware revisions.
+- **The Citron Emulator Team (zephyron, BignBooty, EmuGamer)** — for developing the mobile and desktop platform, improving shader dispatching, and stability on Android.
+- **Ghael-V and the Lemon-Project Team** — for research into streaming decompression of compressed `NSZ` and `XCZ` formats, Vulkan synchronization barriers, and sparse quick saves.
+- **The Suyu, Torzu, Uzuy, and Sumi Teams** — for preserving, auditing, and developing independent open branches of emulation in the community.
+
+### 2. Nintendo Switch 2 Architecture & Next-Gen Research
+
+- **The Eglantine Team** — for pioneering research into low-level mechanisms, system calls, and architectural principles of the next-generation console.
+- **MythosOfs and the Orchid project** — for deep research into the Tegra T239 (Ampere) architecture, shader microcode translation, HLE services, and next-generation graphics interfaces.
+- **zortos293 and the Lichii project** — for innovative research into kernel structures, the `pl:u` system font service, NACP metadata, and the `.nup` container format.
+- **moceure (BananaNative & eden-nx2-android)** — for outstanding achievements in adapting Native Code Execution (NCE), virtual memory, and mobile emulation of the NX2 architecture on Android.
+- **sikoGD and the playDB-CNT project** — for developing the NPLN network protocol infrastructure and stand-in local multiplayer servers.
+- **The Pound Team (pound-emu)** — for open research, decompilation, and analysis of graphics pipeline algorithms, DLSS active regions, and next-generation tiled memory.
+- **0xNikilite and the Oboromi project** — for invaluable contributions to reverse engineering and analysis of NX2 OS subsystems.
+
+### 3. Graphics Drivers, CPU Compilers & Low-Level Core
+
+- **Rob Clark, Danylo Piliaiev, Connor Abbott, Samuel Iglesias Gonsálvez, and the Mesa 3D / Turnip / Freedreno developers** — for the open mobile Vulkan driver for Qualcomm Adreno GPUs.
+- **Alyssa Rosenzweig, Boris Brezillon, Erik Faye-Lund, the Collabora team, and the PanVK / Panfrost developers** — for open drivers and shader compilers for ARM Mali graphics architectures (Bifrost, Valhall, Immortals).
+- **bylaws (Billy Laws)** — for creating the `libadrenotools` library, which enabled dynamic loading of custom GPU drivers on Android without root access.
+- **K11MCH1, MrPurple666, Weab-chan, whitebelyash, and the Turnip / Qualcomm build maintainers** — for regular building, patching, profiling, and testing of mobile video drivers for the community.
+- **MerryMage (merryhime) and the Dynarmic contributors** — for the high-speed, reference dynamic JIT compiler for ARM64 and ARM32 architectures.
+- **The Skyline & Strato Teams (Mark, Billy Laws, Lynx, and contributors)** — for pioneering work on direct execution of guest ARM64 code via NCE (Native Code Execution) on Android.
+- **Mitsunari Shigeo (herumi / xbyak) and the Oak authors** — for high-performance real-time `x86_64` and `AArch64` machine code generators.
+- **SciresM, TuxSH, fincs, hexkyz, mtheall, and the Atmosphère & Switchbrew teams** — for fundamental documentation of the hardware platform, Mesosphere kernel specifications, NCA cryptography, and the `hactool` / `libnx` tooling.
+
+### 4. Data Formats, Graphics Technologies, Audio & System Libraries
+
+- **nicoboss and the NSZ project contributors** — for creating the specification and algorithms for streaming-compatible compression of `NSZ / NCZ / XCZ` game containers.
+- **Yann Collet and the Zstandard (Meta) & LZ4 teams** — for reference ultra-fast real-time data compression and decompression algorithms.
+- **The Khronos Group** — for developing the Vulkan graphics standard specification, SPIR-V bytecode, `Vulkan-Headers`, `glslang`, and the `SPIRV-Cross` shader translator.
+- **The AMD GPUOpen Team (FidelityFX & Vulkan Memory Allocator)** — for open image upscaling technologies `FidelityFX Super Resolution (FSR)` / `CAS` and the `VMA` video memory management library.
+- **The Sirit Team (Rodrigo and contributors)** — for the compact, fast library for dynamic SPIR-V module generation.
+- **The Qt Company and the Qt project contributors** — for the cross-platform desktop interface framework.
+- **Sam Lantinga and the Simple DirectMedia Layer (SDL) team, Mozilla (Cubeb), and Google Oboe / OpenAL** — for the reliable cross-platform stack of gamepad input, motion sensors, HD-Rumble vibration, and low-latency audio output.
+- **The FFmpeg, VideoLAN (`dav1d`), and Xiph (`Opus`) teams** — for high-performance decoding of multimedia video streams (`H.264 / VP9 / AV1`) and multichannel audio.
+- **The authors and maintainers of Boost, `fmt` (Victor Zverovich), `nlohmann/json`, OpenSSL, MbedTLS, `libusb`, `enet`, and Inno Setup (Jordan Russell)** — for the reliable foundation of system programming, network exchange, and the installer system.
+
+### 5. Mods, Metadata Databases, Ecosystem & Community
+
+- **The GameBanana platform and community mod authors** — for the open API and the largest catalog of user mods, graphics enhancements, and localizations.
+- **blawar and the TitleDB contributors, as well as N3evin and the AmiiboAPI project** — for open databases of game identifiers, covers, updates, and Amiibo figure metadata.
+- **The authors of technical 60 FPS, Dynamic FPS, and Ultrawide patches (ChanseyIsTheBest, StevensND, Fl4sh, KeatonTheBot, boy181, and others)** — for developing performance and compatibility patches for the Switch game library.
+- **The STORM TEAM & the STORM GAMES WORLD portal** — for engineering development of the emulator, **STORM SAVE SYNC** cloud synchronization, the **GameFix Database** auto-profile base, the **STORM AURORA FLUID** visual system, and ecosystem infrastructure.
+- **Community members, bug reporters, and testers from 4PDA, GitHub, Discord, and specialized forums** — for testing hundreds of games on the most diverse PC and smartphone configurations, detailed reports, logs, and invaluable feedback.
+
+---
+
+## 📜 License
+
+This project is licensed under the **GNU General Public License v3.0** — see the [LICENSE.txt](LICENSE.txt) file for details.
+
+---
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?width=100%25&height=120&text=STORM%20SWITCH&fontSize=40&fontAlignY=60&fontColor=ffffff&animation=fadeIn&color=gradient&customColorList=255%2C0%2C128%2C128%2C0%2C255%2C0%2C204%2C255%2C0%2C102%2C255" alt="Footer"/>
+
+**STORM SWITCH** — High-Performance Nintendo Switch & Switch 2 Emulation
+
+</div>
