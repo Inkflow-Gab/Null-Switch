@@ -95,9 +95,9 @@ jobs:
               text = f"no build.log: {e}"
           m = re.search(r"FAILURE: Build failed.*", text, re.S)
           body = m.group(0) if m else text[-6000:]
-          errs = [mm.start() for mm in re.finditer(r"CMake Error|error:|Error:", body)]
+          errs = [mm.start() for mm in re.finditer(r"CMake Error", body)]
           if errs:
-              i = errs[-1]
+              i = errs[0]
               snippet = body[:1200] + "\n...[snip]...\n" + body[max(0, i - 500):i + 3500]
           else:
               snippet = body[:6000]
