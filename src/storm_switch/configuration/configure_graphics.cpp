@@ -559,14 +559,17 @@ void ConfigureGraphics::Setup(const ConfigurationShared::Builder& builder) {
     make_preset_btn(
         QStringLiteral("presetBtnMaxFps"),
         StormLang(QStringLiteral("Максимум FPS"), QStringLiteral("Maximum FPS")),
-        StormLang(QStringLiteral("Максимальная скорость: точность ГП «Низкая», асинхронные шейдеры"),
-                  QStringLiteral("Maximum speed: Low GPU accuracy, async shaders")),
+        StormLang(QStringLiteral("Максимальная скорость: точность ГП «Низкая», асинхронные шейдеры, пропуск кадров, динамический масштаб"),
+                  QStringLiteral("Maximum speed: Low GPU accuracy, async shaders, frame skipping, dynamic scaling")),
         [set_preset]() {
             set_preset(Settings::values.gpu_accuracy, Settings::GpuAccuracy::Low);
             set_preset(Settings::values.use_asynchronous_shaders, true);
             set_preset(Settings::values.async_presentation, true);
             set_preset(Settings::values.use_reactive_flushing, false);
             set_preset(Settings::values.storm_lowend_turbo, true);
+            set_preset(Settings::values.enable_frame_skipping, true);
+            set_preset(Settings::values.dynamic_performance_scaler, true);
+            set_preset(Settings::values.use_fast_gpu_time, true);
         });
 
     make_preset_btn(
