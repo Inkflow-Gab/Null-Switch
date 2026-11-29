@@ -171,67 +171,11 @@ object StormUpdateManager {
             .followSslRedirects(true)
             .build()
 
-        // Source 1: Official STORM GAMES WORLD API (fast direct endpoint in RU & Worldwide)
-        try {
-            val sgwReq = Request.Builder()
-                .url("https://stormgamesworld.ru/api/programs?repo=STORM_SWITCH")
-                .header("User-Agent", "STORM-SWITCH-Android/${BuildConfig.VERSION_NAME}")
-                .header("Accept", "application/json")
-                .build()
-            client.newCall(sgwReq).execute().use { resp ->
-                if (resp.isSuccessful) {
-                    val bodyStr = resp.body?.string().orEmpty()
-                    val root = JSONObject(bodyStr)
-                    val rels = root.optJSONArray("releases")
-                    if (rels != null && rels.length() > 0) {
-                        for (idx in 0 until minOf(5, rels.length())) {
-                            val rel = rels.getJSONObject(idx)
-                            val ver = rel.optString("version", "").trim().removePrefix("v").removePrefix("V")
-                            if (ver.isNotEmpty()) {
-                                val title = rel.optString("title", "Null Switch $ver")
-                                val notes = rel.optString("notes", rel.optString("body", ""))
-                                val assets = mutableListOf<String>()
-                                val assetsArr = rel.optJSONArray("assets")
-                                if (assetsArr != null) {
-                                    for (j in 0 until assetsArr.length()) {
-                                        val dlUrl = assetsArr.getJSONObject(j).optString("downloadUrl", "")
-                                        if (dlUrl.isNotEmpty()) assets.add(dlUrl)
-                                    }
-                                }
-                                val ghBase = "https://github.com/ReiKatari/STORM_SWITCH/releases/download/$ver"
-                                val sgwBase = "https://stormgamesworld.ru/uploads/programs/STORM_SWITCH"
-                                assets.addAll(
-                                    listOf(
-                                        "$sgwBase/STORM_SWITCH_$ver.apk",
-                                        "$sgwBase/STORM_SWITCH_${ver}_LEGACY.apk",
-                                        "$sgwBase/STORM_SWITCH_${ver}_SDK27.apk",
-                                        "$ghBase/STORM_SWITCH_$ver.apk",
-                                        "$ghBase/STORM_SWITCH_${ver}_LEGACY.apk",
-                                        "$ghBase/STORM_SWITCH_${ver}_SDK27.apk"
-                                    )
-                                )
-                                candidates.add(
-                                    NativeLibrary.UpdateResult(
-                                        tag = ver,
-                                        title = title,
-                                        body = notes,
-                                        url = "https://github.com/ReiKatari/STORM_SWITCH/releases/tag/$ver",
-                                        assets = assets.distinct().toMutableList()
-                                    )
-                                )
-                                break
-                            }
-                        }
-                    }
-                }
-            }
-        } catch (_: Throwable) {}
-
-        // Source 2: GitHub REST API (/releases/latest)
+        // Null Switch releases on GitHub (REST API /releases/latest)
         try {
             val req = Request.Builder()
-                .url("https://api.github.com/repos/ReiKatari/STORM_SWITCH/releases/latest")
-                .header("User-Agent", "STORM-SWITCH-Updater/${BuildConfig.VERSION_NAME}")
+                .url("https://api.github.com/repos/Inkflow-Gab/Null-Switch/releases/latest")
+                .header("User-Agent", "NullSwitch-Updater/${BuildConfig.VERSION_NAME}")
                 .header("Accept", "application/vnd.github.v3+json")
                 .build()
             client.newCall(req).execute().use { resp ->
@@ -241,7 +185,7 @@ object StormUpdateManager {
                     val tag = json.optString("tag_name", "").trim().removePrefix("v").removePrefix("V")
                     if (tag.isNotEmpty()) {
                         val title = json.optString("name", "Null Switch $tag")
-                        val htmlUrl = json.optString("html_url", "https://github.com/ReiKatari/STORM_SWITCH/releases/tag/$tag")
+                        val htmlUrl = json.optString("html_url", "https://github.com/Inkflow-Gab/Null-Switch/releases/tag/$tag")
                         val assetsArr = json.optJSONArray("assets")
                         val assetList = mutableListOf<String>()
                         if (assetsArr != null) {
@@ -250,14 +194,6 @@ object StormUpdateManager {
                                 if (u.isNotEmpty()) assetList.add(u)
                             }
                         }
-                        val sgwBase = "https://stormgamesworld.ru/uploads/programs/STORM_SWITCH"
-                        assetList.addAll(
-                            listOf(
-                                "$sgwBase/STORM_SWITCH_$tag.apk",
-                                "$sgwBase/STORM_SWITCH_${tag}_LEGACY.apk",
-                                "$sgwBase/STORM_SWITCH_${tag}_SDK27.apk"
-                            )
-                        )
                         candidates.add(
                             NativeLibrary.UpdateResult(
                                 tag = tag,
@@ -272,11 +208,11 @@ object StormUpdateManager {
             }
         } catch (_: Throwable) {}
 
-        // Source 3: GitHub HTML redirect fallback (immune to REST API rate limits)
+        // GitHub HTML redirect fallback (immune to REST API rate limits)
         if (candidates.isEmpty()) {
             try {
                 val webReq = Request.Builder()
-                    .url("https://github.com/ReiKatari/STORM_SWITCH/releases/latest")
+                    .url("https://github.com/Inkflow-Gab/Null-Switch/releases/latest")
                     .header("User-Agent", "Mozilla/5.0")
                     .build()
                 client.newCall(webReq).execute().use { resp ->
@@ -285,15 +221,11 @@ object StormUpdateManager {
                     if (match != null) {
                         val rawTag = match.groupValues[1]
                         val cleanVer = rawTag.removePrefix("v").removePrefix("V")
-                        val baseDl = "https://github.com/ReiKatari/STORM_SWITCH/releases/download/$rawTag"
-                        val sgwDl = "https://stormgamesworld.ru/uploads/programs/STORM_SWITCH"
+                        val baseDl = "https://github.com/Inkflow-Gab/Null-Switch/releases/download/$rawTag"
                         val assets = mutableListOf(
-                            "$baseDl/STORM_SWITCH_$cleanVer.apk",
-                            "$baseDl/STORM_SWITCH_${cleanVer}_LEGACY.apk",
-                            "$baseDl/STORM_SWITCH_${cleanVer}_SDK27.apk",
-                            "$sgwDl/STORM_SWITCH_$cleanVer.apk",
-                            "$sgwDl/STORM_SWITCH_${cleanVer}_LEGACY.apk",
-                            "$sgwDl/STORM_SWITCH_${cleanVer}_SDK27.apk"
+                            "$baseDl/NullSwitch_$cleanVer.apk",
+                            "$baseDl/NullSwitch_${cleanVer}_LEGACY.apk",
+                            "$baseDl/NullSwitch_${cleanVer}_SDK27.apk"
                         )
                         candidates.add(
                             NativeLibrary.UpdateResult(

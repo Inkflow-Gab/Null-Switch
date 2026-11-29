@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Minimalist flat pill button with subtle press ripple -->
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
-    android:color="#4000F0FF">
+    android:color="#33FFFFFF">
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="#201E293B" />
-            <corners android:radius="14dp" />
+            <solid android:color="#26FFFFFF" />
+            <corners android:radius="999dp" />
         </shape>
     </item>
 </ripple>

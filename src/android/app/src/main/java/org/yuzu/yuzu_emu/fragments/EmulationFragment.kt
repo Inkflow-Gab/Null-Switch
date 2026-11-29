@@ -822,6 +822,8 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
 
         val showSaveLoadOverlay = BooleanSetting.SHOW_QUICK_SAVE_LOAD_OVERLAY.getBoolean()
         binding.inGameMenu.menu.findItem(R.id.menu_toggle_quick_save_load_overlay)?.isChecked = showSaveLoadOverlay
+        binding.inGameMenu.menu.findItem(R.id.menu_toggle_fps)?.isChecked =
+            BooleanSetting.SHOW_FPS.getBoolean()
         binding.layoutFloatingSaveLoad.visibility = if (showSaveLoadOverlay) View.VISIBLE else View.GONE
         binding.btnFloatingQuickSave.setOnClickListener { quickSaveSlot(1) }
         binding.btnFloatingQuickLoad.setOnClickListener { quickLoadSlot(1) }
@@ -955,6 +957,14 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
                     NativeConfig.saveGlobalConfig()
                     it.isChecked = newState
                     binding.layoutFloatingSaveLoad.visibility = if (newState) View.VISIBLE else View.GONE
+                    true
+                }
+                R.id.menu_toggle_fps -> {
+                    val newState = !BooleanSetting.SHOW_FPS.getBoolean()
+                    BooleanSetting.SHOW_FPS.setBoolean(newState)
+                    NativeConfig.saveGlobalConfig()
+                    it.isChecked = newState
+                    binding.fpsChip.visibility = if (newState) View.VISIBLE else View.GONE
                     true
                 }
                 R.id.menu_pause_emulation -> {
@@ -2630,6 +2640,15 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
 
                 val currentShowPerfOverlay = BooleanSetting.SHOW_PERFORMANCE_OVERLAY.getBoolean(needsGlobal)
                 binding.showStatsOverlayText.setVisible(currentShowPerfOverlay)
+
+                // Minimalist FPS chip: visible whenever Show FPS is on,
+                // even if the full performance overlay is off.
+                val showFpsChip = BooleanSetting.SHOW_FPS.getBoolean(needsGlobal)
+                binding.fpsChip.setVisible(showFpsChip)
+                if (showFpsChip) {
+                    binding.fpsChip.text =
+                        String.format(java.util.Locale.US, "%.0f FPS", actualFps)
+                }
                 if (currentShowPerfOverlay) {
                     sb.setLength(0)
 

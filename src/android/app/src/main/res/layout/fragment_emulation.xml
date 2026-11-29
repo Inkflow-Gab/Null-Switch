@@ -244,6 +244,25 @@
     android:breakStrategy="simple"
     android:hyphenationFrequency="none"/>
 
+            <!-- Minimalist FPS chip (always-on when Show FPS is enabled) -->
+            <TextView
+                android:id="@+id/fps_chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="14dp"
+                android:layout_marginEnd="14dp"
+                android:background="@drawable/bg_fps_chip"
+                android:fontFamily="sans-serif-black"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="5dp"
+                android:textColor="@android:color/white"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                tools:text="60 FPS"
+                tools:ignore="HardcodedText" />
+
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/show_soc_overlay_text"
                 style="@style/TextAppearance.Material3.BodySmall"

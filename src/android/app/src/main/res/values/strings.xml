@@ -512,7 +512,7 @@
     <string name="stoat_link" translatable="false">https://git.eden-emu.dev/eden-emu/eden</string>
     <string name="x_link" translatable="false">https://nitter.poast.org/edenemuofficial</string>
     <string name="website_link" translatable="false">https://stormgamesworld.ru/</string>
-    <string name="github_link" translatable="false">https://github.com/ReiKatari/STORM_SWITCH</string>
+    <string name="github_link" translatable="false">https://github.com/Inkflow-Gab/Null-Switch</string>
 
     <!-- General settings strings -->
     <string name="frame_limit_enable">Limit speed</string>

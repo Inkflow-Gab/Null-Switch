@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Minimalist flat pill: translucent black, fully rounded, no border -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="#D00F172A" />
-    <corners android:radius="20dp" />
+    <solid android:color="#B3000000" />
+    <corners android:radius="999dp" />
 </shape>

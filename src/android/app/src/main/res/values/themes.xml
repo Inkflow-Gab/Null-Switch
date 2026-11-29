@@ -75,6 +75,15 @@
 
 
     <style name="Theme.Yuzu.Main" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="fontFamily">sans-serif-medium</item>
+        <item name="textAppearanceHeadlineMedium">@style/NullText.Headline</item>
+        <item name="textAppearanceHeadlineSmall">@style/NullText.Headline</item>
+        <item name="textAppearanceTitleLarge">@style/NullText.Title</item>
+        <item name="textAppearanceTitleMedium">@style/NullText.Title</item>
+        <item name="textAppearanceLabelLarge">@style/NullText.Label</item>
+        <item name="textAppearanceBodyMedium">@style/NullText.Body</item>
+        <item name="textAppearanceBodyLarge">@style/NullText.Body</item>
         <item name="android:windowAnimationStyle">@style/StormDialogAnimation</item>
         <item name="android:breakStrategy">simple</item>
         <item name="android:hyphenationFrequency">none</item>

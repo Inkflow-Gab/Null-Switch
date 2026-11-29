@@ -29,6 +29,12 @@
             android:title="@string/menu_toggle_quick_save_load_overlay" />
 
         <item
+            android:id="@+id/menu_toggle_fps"
+            android:checkable="true"
+            android:icon="@drawable/ic_storm_hud_fps"
+            android:title="@string/show_fps" />
+
+        <item
             android:id="@+id/menu_pause_emulation"
             android:icon="@drawable/ic_pause"
             android:title="@string/emulation_pause" />
