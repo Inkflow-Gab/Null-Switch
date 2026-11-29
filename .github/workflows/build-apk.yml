@@ -89,7 +89,13 @@ jobs:
           except Exception as e:
               text = f"no build.log: {e}"
           m = re.search(r"FAILURE: Build failed.*", text, re.S)
-          snippet = (m.group(0) if m else text[-6000:])
+          body = m.group(0) if m else text[-6000:]
+          errs = [mm.start() for mm in re.finditer(r"CMake Error|error:|Error:", body)]
+          if errs:
+              i = errs[-1]
+              snippet = body[:1200] + "\n...[snip]...\n" + body[max(0, i - 500):i + 3500]
+          else:
+              snippet = body[:6000]
           snippet = snippet[:6000]
           enc = snippet.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
           print(f"::error title=Gradle failure::{enc}")
