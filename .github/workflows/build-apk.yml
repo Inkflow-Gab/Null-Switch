@@ -47,6 +47,11 @@ jobs:
           # needs >= 3.25 (return(PROPAGATE)). Remove the old one.
           rm -rf "$ANDROID_HOME/cmake/3.22.1"
 
+      - name: Install host build tools (glslangValidator)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y glslang-tools
+
       - name: Create debug keystore (used to sign the test APK)
         run: |
           mkdir -p "$HOME/.android"
