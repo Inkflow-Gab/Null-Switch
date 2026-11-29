@@ -159,6 +159,10 @@ android {
 
             cmake {
 
+                // CPMUtil.cmake requires CMake >= 3.25 (return(PROPAGATE));
+                // AGP's default 3.22.1 fails to configure the native build.
+                version = "3.31.6"
+
                 val extraCMakeArgs =
 
                     (project.findProperty("YUZU_ANDROID_ARGS") as String?)?.split("\\s+".toRegex())
