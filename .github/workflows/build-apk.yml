@@ -40,6 +40,9 @@ jobs:
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
           yes | sdkmanager --licenses > /dev/null || true
           sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;28.0.13004108" "cmake;3.31.6"
+          # AGP defaults to CMake 3.22.1 when present, but CPMUtil.cmake
+          # needs >= 3.25 (return(PROPAGATE)). Remove the old one.
+          rm -rf "$ANDROID_HOME/cmake/3.22.1"
 
       - name: Create debug keystore (used to sign the test APK)
         run: |
