@@ -11,6 +11,9 @@ on:
     paths:
       - "src/android/**"
       - "src/**"
+      - "CMakeLists.txt"
+      - "CMakeModules/**"
+      - "cpmfile.json"
       - ".github/workflows/build-apk.yml"
 
 permissions:
