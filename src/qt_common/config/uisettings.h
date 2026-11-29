@@ -370,7 +370,7 @@ struct Values {
 
     QStringList recent_files;
 
-    Setting<std::string> language{linkage, {}, "language", Category::Paths};
+    Setting<std::string> language{linkage, "en", "language", Category::Paths};
 
 
 
