@@ -185,7 +185,8 @@ class TouchOverlayStyleDialogFragment : DialogFragment() {
                 OverlayRenderStyle.NEON_GLOW,
                 OverlayRenderStyle.CYBERPUNK_EDGE -> context.getString(R.string.overlay_style_neon_glow)
                 OverlayRenderStyle.SWITCH_JOYCON,
-                OverlayRenderStyle.SWITCH_2_MAGNETIC -> context.getString(R.string.overlay_style_switch_joycon)
+                OverlayRenderStyle.SWITCH_2_MAGNETIC,
+                OverlayRenderStyle.NULL_JOYCON -> context.getString(R.string.overlay_style_switch_joycon)
                 OverlayRenderStyle.FROST_GLASS_3D,
                 OverlayRenderStyle.AURORA_GLASS_3D -> context.getString(R.string.overlay_style_frost_glass)
                 OverlayRenderStyle.TITANIUM_MECHA,
