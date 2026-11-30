@@ -22,7 +22,7 @@
         app:cardElevation="0dp"
         app:cardBackgroundColor="?attr/colorSurface"
         app:strokeWidth="1dp"
-        app:strokeColor="?attr/colorOutline"
+        app:strokeColor="@color/game_tile_stroke"
         android:foreground="?android:attr/selectableItemBackground">
 
         <androidx.constraintlayout.widget.ConstraintLayout

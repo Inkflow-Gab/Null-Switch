@@ -107,7 +107,7 @@ object OverlayControlIconRenderer {
         isPressed: Boolean,
         isRightSide: Boolean
     ) {
-        val primaryColor = if (theme == OverlayTheme.SWITCH_2_PRO_MAGNETIC) {
+        val primaryColor = if (theme == OverlayTheme.SWITCH_2_PRO_MAGNETIC || theme == OverlayTheme.NULL_SWITCH_OS) {
             if (isPressed) {
                 if (isRightSide) 0xFFFF6B5B.toInt() else 0xFF4DE8FF.toInt()
             } else {
@@ -178,6 +178,26 @@ object OverlayControlIconRenderer {
                 canvas.drawLine(cx + radius * 0.74f, cy, cx + radius * 0.88f, cy, strokePaint)
                 canvas.drawLine(cx, cy - radius * 0.88f, cx, cy - radius * 0.74f, strokePaint)
                 canvas.drawLine(cx, cy + radius * 0.74f, cx, cy + radius * 0.88f, strokePaint)
+            }
+
+            // Matte button plastic, with a small Joy-Con colored rim and white glyph.
+            OverlayRenderStyle.NULL_JOYCON -> {
+                shadowPaint.color = 0x50000000
+                canvas.drawCircle(cx, cy + radius * 0.06f, radius * 0.93f, shadowPaint)
+                fillPaint.shader = RadialGradient(
+                    cx, cy - radius * 0.3f, radius * 1.2f,
+                    intArrayOf(if (isPressed) 0xFF454B53.toInt() else 0xFF353A42.toInt(), 0xFF171A1F.toInt()),
+                    null, Shader.TileMode.CLAMP
+                )
+                canvas.drawCircle(cx, cy, radius * 0.9f, fillPaint)
+                fillPaint.shader = null
+                strokePaint.strokeWidth = max(1.5f, radius * 0.045f)
+                strokePaint.color = if (isPressed) 0xFFFFFFFF.toInt() else primaryColor
+                canvas.drawCircle(cx, cy, radius * 0.88f, strokePaint)
+                strokePaint.strokeWidth = max(1f, radius * 0.025f)
+                strokePaint.color = 0x55FFFFFF
+                rectF1.set(cx - radius * 0.72f, cy - radius * 0.72f, cx + radius * 0.72f, cy + radius * 0.72f)
+                canvas.drawArc(rectF1, 210f, 120f, false, strokePaint)
             }
 
             // 3. CYBERPUNK EDGE NEON: 45° chamfered octagonal techno-frame

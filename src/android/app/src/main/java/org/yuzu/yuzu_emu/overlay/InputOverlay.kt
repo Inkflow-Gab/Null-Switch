@@ -1510,7 +1510,7 @@ class InputOverlay(context: Context, attrs: AttributeSet?) :
             } else {
                 if (isPressed) currentTheme.colorPressed else currentTheme.colorDefault
             }
-            vectorDrawable.setTint(targetColor)
+            vectorDrawable.setTint(if (currentTheme == org.yuzu.yuzu_emu.overlay.model.OverlayTheme.NULL_SWITCH_OS) 0xFFF8FAFC.toInt() else targetColor)
 
             val bitmap = Bitmap.createBitmap(
                 (vectorDrawable.intrinsicWidth * scale).toInt().coerceAtLeast(1),
@@ -1728,6 +1728,24 @@ class InputOverlay(context: Context, attrs: AttributeSet?) :
                     paint.style = android.graphics.Paint.Style.STROKE
                     paint.strokeWidth = max(2.2f, radius * 0.06f)
                     paint.color = if (isPressed) 0xFFE11D48.toInt() else 0x88BE123C.toInt()
+                    canvas.drawCircle(cx, cy, radius * 0.88f, paint)
+                }
+
+                org.yuzu.yuzu_emu.overlay.model.OverlayRenderStyle.NULL_JOYCON -> {
+                    // The directional pad and sticks use the same matte Joy-Con finish.
+                    paint.style = android.graphics.Paint.Style.FILL
+                    paint.color = 0x50000000
+                    canvas.drawCircle(cx, cy + radius * 0.06f, radius * 0.93f, paint)
+                    paint.shader = android.graphics.RadialGradient(
+                        cx, cy - radius * 0.3f, radius * 1.2f,
+                        intArrayOf(if (isPressed) 0xFF454B53.toInt() else 0xFF353A42.toInt(), 0xFF171A1F.toInt()),
+                        null, android.graphics.Shader.TileMode.CLAMP
+                    )
+                    canvas.drawCircle(cx, cy, radius * 0.9f, paint)
+                    paint.shader = null
+                    paint.style = android.graphics.Paint.Style.STROKE
+                    paint.strokeWidth = max(1.5f, radius * 0.045f)
+                    paint.color = if (isPressed) 0xFFFFFFFF.toInt() else targetColor
                     canvas.drawCircle(cx, cy, radius * 0.88f, paint)
                 }
 

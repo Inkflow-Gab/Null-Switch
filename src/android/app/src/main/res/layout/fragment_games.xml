@@ -7,7 +7,7 @@
     android:background="?attr/colorSurface"
     android:clipChildren="false">
 
-    <!-- Responsive Centered Header: Title scales font dynamically and stays vertically centered with logo and buttons -->
+    <!-- Two-row header keeps the title and clock readable on narrow screens. -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/header"
         android:layout_width="match_parent"
@@ -24,8 +24,7 @@
             android:src="@mipmap/ic_launcher"
             android:contentDescription="@string/app_name"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/buttons_container"
-            app:layout_constraintBottom_toBottomOf="@+id/buttons_container" />
+            app:layout_constraintTop_toTopOf="parent" />
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/title"
@@ -47,11 +46,26 @@
             app:autoSizeMaxTextSize="22sp"
             app:autoSizeStepGranularity="1sp"
             app:layout_constraintStart_toEndOf="@+id/app_logo"
-            app:layout_constraintEnd_toStartOf="@+id/buttons_container"
-            app:layout_constraintTop_toTopOf="@+id/buttons_container"
-            app:layout_constraintBottom_toBottomOf="@+id/buttons_container"
+            app:layout_constraintEnd_toStartOf="@+id/header_clock"
+            app:layout_constraintTop_toTopOf="@+id/app_logo"
+            app:layout_constraintBottom_toBottomOf="@+id/app_logo"
     android:breakStrategy="simple"
     android:hyphenationFrequency="none"/>
+
+        <TextClock
+                android:id="@+id/header_clock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-black"
+                android:format12Hour="h:mm"
+                android:format24Hour="HH:mm"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/app_logo"
+                app:layout_constraintBottom_toBottomOf="@id/app_logo" />
+
 
         <LinearLayout
             android:id="@+id/buttons_container"
@@ -59,21 +73,11 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/app_logo"
             app:layout_constraintBottom_toBottomOf="parent">
-
-            <TextClock
-                android:id="@+id/header_clock"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="10dp"
-                android:fontFamily="sans-serif-black"
-                android:format12Hour="h:mm"
-                android:format24Hour="HH:mm"
-                android:textColor="?attr/colorOnSurface"
-                android:textSize="15sp"
-                android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/view_button"

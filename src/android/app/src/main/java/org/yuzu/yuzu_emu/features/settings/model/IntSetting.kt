@@ -182,7 +182,7 @@ enum class IntSetting(override val key: String) : AbstractIntSetting {
 
     override val defaultValue: Int by lazy {
         if (this == OVERLAY_SKIN_THEME) {
-            15
+            25
         } else {
             NativeConfig.getDefaultToString(key).toInt()
         }
