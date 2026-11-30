@@ -254,6 +254,9 @@
 
     <!-- NULL MINIMAL (clean monochrome default) -->
     <style name="Theme.Null.Minimal" parent="Theme.Yuzu.Main">
+        <item name="android:statusBarColor">@color/null_min_background</item>
+        <item name="android:navigationBarColor">@color/null_min_background</item>
+        <item name="android:windowLightStatusBar">false</item>
         <item name="android:breakStrategy">simple</item>
         <item name="android:hyphenationFrequency">none</item>
         <item name="colorPrimary">@color/null_min_primary</item>

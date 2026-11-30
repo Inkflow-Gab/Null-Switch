@@ -18,10 +18,10 @@
         android:clipToPadding="true"
         android:focusable="true"
         android:transitionName="card_game"
-        app:cardCornerRadius="16dp"
+        app:cardCornerRadius="20dp"
         app:cardElevation="0dp"
-        app:cardBackgroundColor="?attr/colorSurfaceVariant"
-        app:strokeWidth="0dp"
+        app:cardBackgroundColor="?attr/colorSurface"
+        app:strokeWidth="1dp"
         app:strokeColor="?attr/colorOutline"
         android:foreground="?android:attr/selectableItemBackground">
 
@@ -43,7 +43,7 @@
                     android:id="@+id/image_game_screen"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Medium"
+                    app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Large"
                     android:scaleType="centerCrop"
                     tools:src="@drawable/default_icon" />
 
@@ -135,11 +135,12 @@
                 android:gravity="start|top"
                 android:textAlignment="viewStart"
                 android:textSize="13sp"
+                android:fontFamily="sans-serif-medium"
                 android:textStyle="bold"
                 android:textColor="?attr/colorOnSurface"
-                android:lines="3"
-                android:minLines="3"
-                android:maxLines="3"
+                android:lines="2"
+                android:minLines="2"
+                android:maxLines="2"
                 android:ellipsize="end"
                 android:breakStrategy="simple"
                 android:hyphenationFrequency="none"

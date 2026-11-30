@@ -1498,7 +1498,8 @@ class InputOverlay(context: Context, attrs: AttributeSet?) :
 
             val currentTheme = org.yuzu.yuzu_emu.overlay.model.OverlayTheme.fromId(IntSetting.OVERLAY_SKIN_THEME.getInt())
             val targetColor = if (currentTheme == org.yuzu.yuzu_emu.overlay.model.OverlayTheme.CLASSIC_SWITCH ||
-                currentTheme == org.yuzu.yuzu_emu.overlay.model.OverlayTheme.SWITCH_2_PRO_MAGNETIC) {
+                currentTheme == org.yuzu.yuzu_emu.overlay.model.OverlayTheme.SWITCH_2_PRO_MAGNETIC ||
+                currentTheme == org.yuzu.yuzu_emu.overlay.model.OverlayTheme.NULL_SWITCH_OS) {
                 if (isPressed) {
                     if (isRightSide) 0xFFFF6B5B.toInt() else 0xFF4DE8FF.toInt()
                 } else if (isRightSide) {

@@ -18,6 +18,9 @@ enum class OverlayRenderStyle {
     LIQUID_QUARTZ,
     RETRO_PIXEL,
 
+    // Null Switch Joy-Con style
+    NULL_JOYCON,
+
     // 17.3.2 legacy styles
     NEON_GLOW,
     SWITCH_JOYCON,
@@ -153,7 +156,10 @@ enum class OverlayTheme(
     OLED_STEALTH(11, R.string.skin_oled_stealth, 0, 0xFF64748B.toInt(), 0xFFFFFFFF.toInt(), OverlayRenderStyle.FLAT_MINIMAL, false),
     GOLDEN_ZELDA(12, R.string.skin_golden_zelda, 0, 0xFFF59E0B.toInt(), 0xFFFB923C.toInt(), OverlayRenderStyle.GOLDEN_ORNATE, false),
     GAMEBOY_COLOR_PURPLE(13, R.string.skin_gameboy_color_purple, 0, 0xFFA855F7.toInt(), 0xFFEC4899.toInt(), OverlayRenderStyle.FROST_GLASS_3D, false),
-    GAMEBOY_DMG_RETRO(14, R.string.skin_gameboy_dmg_retro, 0, 0xFF84CC16.toInt(), 0xFF991B1B.toInt(), OverlayRenderStyle.RETRO_CLASSIC, false);
+    GAMEBOY_DMG_RETRO(14, R.string.skin_gameboy_dmg_retro, 0, 0xFF84CC16.toInt(), 0xFF991B1B.toInt(), OverlayRenderStyle.RETRO_CLASSIC, false),
+
+    // Null Switch default: authentic Joy-Con look (neon blue left / coral red right)
+    NULL_SWITCH_OS(25, R.string.skin_null_switch_os, 0, 0xFF00C3E3.toInt(), 0xFFFF3C28.toInt(), OverlayRenderStyle.NULL_JOYCON, true);
 
     companion object {
         fun fromId(id: Int): OverlayTheme = values().firstOrNull { it.id == id } ?: STORM_AURORA_GLASS_3D

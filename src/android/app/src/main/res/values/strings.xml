@@ -2066,6 +2066,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     <string name="skin_titanium_mecha">Titanium Mecha (Brushed Steel / Cyan Bevel)</string>
     <string name="skin_arcade_candy_3d">Arcade Candy 3D (Convex Gloss / Amber Highlight)</string>
     <string name="skin_flat_minimal">Flat Minimalist (Crisp Vector / Outline Accent)</string>
+    <string name="skin_null_switch_os">Null Switch OS (Authentic Joy-Con)</string>
     <string name="skin_storm_ds_classic">STORM Classic (Platinum / Cyan)</string>
     <string name="skin_ds_lite_white">DS Lite Pearl White (White / Sky Blue)</string>
     <string name="skin_dsi_xl_blue">DSi XL Midnight Blue (Navy / Bright Aqua)</string>
